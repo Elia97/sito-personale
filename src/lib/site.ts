@@ -20,7 +20,6 @@ export const SITE = {
   ],
   cta: { key: 'nav.cta', href: '/contatti' },
   legal: [
-    { key: 'legal.terms', href: '/termini' },
     { key: 'legal.privacy', href: '/privacy' },
     { key: 'legal.cookies', href: '/cookie-policy' },
   ],

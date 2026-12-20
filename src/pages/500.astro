@@ -6,7 +6,7 @@ import Section from '@/components/ui/section.astro'
 
 import MainLayout from '@/layouts/main.astro'
 
-import { DEFAULT_LOCALE } from '@/lib/site'
+import { DEFAULT_LOCALE, SITE } from '@/lib/site'
 
 import { localizedHref } from '@/i18n/href'
 import { useTranslations } from '@/i18n/translate'
@@ -17,6 +17,7 @@ export const prerender = false
 
 const t = useTranslations(Astro.currentLocale)
 const home = localizedHref(Astro.currentLocale, '/')
+const contact = localizedHref(Astro.currentLocale, SITE.cta.href)
 ---
 
 <MainLayout title={`500 — ${t('error.500title')}`} description={t('error.500description')} locales={[DEFAULT_LOCALE]}>
@@ -26,7 +27,10 @@ const home = localizedHref(Astro.currentLocale, '/')
         <p class="font-display font-semibold text-7xl text-foreground">500</p>
         <Heading as="h1" size="h4">{t('error.500title')}</Heading>
         <p class="text-muted-foreground text-sm leading-relaxed">{t('error.500description')}</p>
-        <Button as="a" href={home} variant="outline" size="lg">{t('error.backHome')}</Button>
+        <div class="flex flex-wrap justify-center gap-3">
+          <Button as="a" href={home} size="lg">{t('error.backHome')}</Button>
+          <Button as="a" href={contact} variant="outline" size="lg">{t(SITE.cta.key)}</Button>
+        </div>
       </div>
     </Container>
   </Section>

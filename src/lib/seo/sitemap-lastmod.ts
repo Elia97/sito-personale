@@ -10,7 +10,6 @@ type LastmodSources = (pathname: string) => readonly string[] | undefined
 const PAGE_SOURCES: Readonly<Record<string, readonly string[]>> = {
   '/': ['src/pages/index.astro', 'src/content/homepage'],
   '/contatti': ['src/pages/contatti.astro'],
-  '/termini': ['src/pages/termini.astro'],
 }
 
 export const lastmodSources: LastmodSources = (pathname) => PAGE_SOURCES[pathname]

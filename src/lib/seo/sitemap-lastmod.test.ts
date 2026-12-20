@@ -19,10 +19,9 @@ afterEach(() => {
 })
 
 describe('lastmodSources', () => {
-  it('lega la homepage alla pagina e ai suoi contenuti, contatti e termini al loro .astro', () => {
+  it('lega la homepage alla pagina e ai suoi contenuti, contatti al suo .astro', () => {
     expect(lastmodSources('/')).toEqual(['src/pages/index.astro', 'src/content/homepage'])
     expect(lastmodSources('/contatti')).toEqual(['src/pages/contatti.astro'])
-    expect(lastmodSources('/termini')).toEqual(['src/pages/termini.astro'])
   })
 
   it('non ha file per le pagine servite da iubenda', () => {
@@ -53,7 +52,7 @@ describe('createLastmodResolver', () => {
   })
 
   it('non data una pagina i cui file non hanno ancora un commit', () => {
-    expect(createLastmodResolver(lastmodSources, fakeGit({ log: '' }).run)(`${SITE_URL}/termini/`)).toBeUndefined()
+    expect(createLastmodResolver(lastmodSources, fakeGit({ log: '' }).run)(`${SITE_URL}/contatti/`)).toBeUndefined()
   })
 
   it('in un clone shallow non data niente, e lo avvisa una volta sola', () => {

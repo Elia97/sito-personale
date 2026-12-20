@@ -168,11 +168,10 @@ la CI, con `pnpm run check:links` sulla build.
 - **Stack del form di contatto**: Astro Action, schema zod, rate limiting, fornitore Brevo (che in
   sviluppo non fa niente e in produzione rifiuta), email transazionali e interfaccia accessibile
   (`/contatti`). Le convenzioni sono in `docs/guides/forms-email.md`, la configurazione qui sotto.
-- **Pagine di errore e legali**: 404 e 500, più `privacy`, `cookie-policy` e `termini`. Le prime due
-  arrivano da iubenda — scaricate e ripulite in fase di build una volta impostato un id di policy, e
-  fino ad allora dicono che il documento non è disponibile invece di mostrare una bozza che sembra
-  una policy vera. `termini` non ha un corrispettivo ospitato, quindi porta sezioni segnaposto
-  scritte a mano dietro un avviso «bozza, da rivedere legalmente».
+- **Pagine di errore e legali**: 404 e 500, in prima persona con «Torna alla home» e «Scrivimi», più
+  `privacy` e `cookie-policy`. Le due policy arrivano da iubenda — scaricate e ripulite in fase di
+  build quando `IUBENDA_DOCUMENTS_API` è acceso, altrimenti, come sul piano Free, dicono che il
+  documento non è nel sito e portano a quello ospitato su iubenda.com. Il sito non ha termini d'uso.
 - **Consenso e analytics, spenti finché non li configuri**: CMP iubenda e GTM dietro un gate di
   consenso, con i default di Google Consent Mode v2 negati (§ Configurare consenso e analytics,
   sotto).

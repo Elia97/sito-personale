@@ -14,24 +14,20 @@ export const it = {
 
   'legal.privacy': 'Privacy',
   'legal.cookies': 'Cookie Policy',
-  'legal.terms': 'Termini e Condizioni',
   'legal.cookiePreferences': 'Preferenze cookie',
   'legal.privacyDescription':
     'Informativa sul trattamento dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR).',
   'legal.cookiesDescription': 'Informativa sull’uso di cookie e tecnologie di memorizzazione locale su questo sito.',
-  'legal.termsDescription': 'Termini e condizioni di utilizzo di questo sito.',
-  'legal.termsDraftNotice':
-    'Questo documento è una bozza segnaposto: va adattato al progetto e sottoposto a revisione legale prima della pubblicazione definitiva del sito.',
   'legal.privacyPolicyTitle': 'Privacy Policy',
   'legal.cookiePolicyTitle': 'Cookie Policy',
   'legal.unavailable': 'Il documento non è al momento disponibile.',
   'legal.hostedVersion': 'Puoi consultare la versione ufficiale, sempre aggiornata, alla pagina seguente.',
   'legal.openOnIubenda': 'Apri il documento su iubenda',
 
-  'error.404title': 'Pagina non trovata',
-  'error.404description': 'La pagina che cerchi non esiste o è stata spostata.',
-  'error.500title': 'Errore del server',
-  'error.500description': 'Si è verificato un problema imprevisto. Riprova tra poco.',
+  'error.404title': 'Questa pagina non c’è',
+  'error.404description': 'Forse l’ho spostata, o il link è sbagliato. Dalla home ritrovi tutto, o scrivimi.',
+  'error.500title': 'Qualcosa si è rotto',
+  'error.500description': 'Un errore dalla mia parte, non dalla tua. Riprova tra poco, o scrivimi.',
   'error.backHome': 'Torna alla home',
 
   'contact.pageTitle': 'Contatti',

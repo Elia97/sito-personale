@@ -179,7 +179,7 @@ del browser — e viene reso una volta sola da `head.astro`.
 - **`lastmod` viene dalla storia git.** Nella `serialize` della sitemap,
   `withLastmod(createLastmodResolver())` data ogni URL con l'ultimo commit fra i file che lo
   producono, e `lastmodSources()` in `src/lib/seo/sitemap-lastmod.ts` dice quali sono: `/` è
-  `src/pages/index.astro` più `src/content/homepage`, `/contatti` e `/termini` sono il loro `.astro`.
+  `src/pages/index.astro` più `src/content/homepage`, `/contatti` è il suo `.astro`.
   Un progetto ci aggiunge le sue rotte con i file che le producono: una pagina di dettaglio porta il
   suo `[slug].astro` e il file della voce, e le rotte di un'altra lingua portano i loro file.
 - **Non tutte le pagine hanno `lastmod`, e non sempre.** `/privacy` e `/cookie-policy` ne restano

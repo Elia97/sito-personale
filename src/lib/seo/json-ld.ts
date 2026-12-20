@@ -10,7 +10,7 @@ export interface ListEntry {
   url: string
 }
 
-function companyFields() {
+function identityFields() {
   return {
     name: COMPANY.legalName,
     url: SITE.url,
@@ -19,10 +19,35 @@ function companyFields() {
     address: { '@type': 'PostalAddress', ...postalAddressFields(COMPANY.address) },
     vatID: COMPANY.vatNumber,
     ...(SITE.social.length > 0 ? { sameAs: SITE.social.map(({ href }) => href) } : {}),
+  }
+}
+
+function companyFields() {
+  return {
+    ...identityFields(),
     ...(COMPANY.logo ? { logo: absoluteUrl(COMPANY.logo) } : {}),
   }
 }
 
+function personId(): string {
+  return `${SITE.url}/#person`
+}
+
+function personReference() {
+  return { '@type': 'Person', '@id': personId(), name: COMPANY.legalName }
+}
+
+export function buildPerson() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': personId(),
+    ...identityFields(),
+    jobTitle: COMPANY.jobTitle,
+  }
+}
+
+/** @public */
 export function buildOrganization() {
   return {
     '@context': 'https://schema.org',
@@ -53,6 +78,7 @@ export function buildWebSite() {
     '@type': 'WebSite',
     name: SITE.name,
     url: SITE.url,
+    publisher: personReference(),
   }
 }
 
@@ -74,8 +100,8 @@ export function buildArticle({ headline, description, url, datePublished, image 
     mainEntityOfPage: absoluteUrl(url),
     datePublished,
     ...(image ? { image: absoluteUrl(image) } : {}),
-    author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
-    publisher: { '@type': 'Organization', name: SITE.name, legalName: COMPANY.legalName, url: SITE.url },
+    author: personReference(),
+    publisher: personReference(),
   }
 }
 

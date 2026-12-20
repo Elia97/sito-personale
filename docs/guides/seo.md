@@ -69,22 +69,25 @@ anticipo l'elemento script. Non usare mai `set:html` sull'output grezzo di `JSON
 nessun'altra parte.
 
 I costruttori stanno tutti in `src/lib/seo/json-ld.ts`, rendono assoluti i loro URL rispetto a
-`SITE.url`, e un progetto ci aggiunge quelli delle proprie entità. Il template ne monta tre:
-`buildOrganization()` e `buildWebSite()` in `src/pages/index.astro`, che vivono solo sulla homepage,
+`SITE.url`, e un progetto ci aggiunge quelli delle proprie entità. Il sito ne monta tre:
+`buildPerson()` e `buildWebSite()` in `src/pages/index.astro`, che vivono solo sulla homepage,
 e `buildBreadcrumbList()` in `src/pages/contatti.astro`. Gli altri (`buildItemList()`,
-`buildArticle()`, `buildFaqPage()`, `buildLocalBusiness()`) aspettano le pagine che li chiedono.
+`buildArticle()`, `buildFaqPage()`, `buildOrganization()`, `buildLocalBusiness()`) aspettano le
+pagine che li chiedono.
 
-`Organization` e `LocalBusiness` portano gli stessi campi aziendali, da `COMPANY` e `SITE`: ragione
-sociale, telefono, email e indirizzo, la partita IVA come `vatID`, i profili di `SITE.social` come
-`sameAs` e, solo se `COMPANY.logo` è impostato, il `logo`. Come nodo principale della homepage se ne
-sceglie uno:
+Il nodo principale della homepage è **`Person`**: il sito porta il nome di una persona, non di
+un'azienda. Porta i dati di `COMPANY` — nome, `jobTitle`, email, la località
+come `PostalAddress`, la partita IVA come `vatID` — e i profili di `SITE.social` come `sameAs`;
+il telefono solo se pubblicato. Ha un `@id` stabile, `${SITE.url}/#person`, a cui rimandano il
+`publisher` di `WebSite` e l'`author` e il `publisher` di `Article` con un riferimento compatto.
+
+`Organization` e `LocalBusiness`, che il template porta per le aziende, restano disponibili con
+gli stessi campi aziendali e servono solo se il sito un giorno parla a nome di un'attività:
 
 - **`Organization`** per un'azienda che non riceve il pubblico in una sede, come un'agenzia o un
   servizio online;
 - **`LocalBusiness`** per un'attività con una sede che il pubblico raggiunge, come un negozio, uno
-  studio o un ristorante: porta anche `openingHours` e `geo`, che `Organization` non ha. In
-  `src/pages/index.astro` si sostituisce `buildOrganization()` con `buildLocalBusiness()`, a cui si
-  passano orari e coordinate.
+  studio o un ristorante: porta anche `openingHours` e `geo`, che `Organization` non ha.
 
 Un segnaposto rimasto in `COMPANY` o in `SITE.social` non arriva in produzione: lo ferma
 `check:placeholders` nel job di deploy (`deploy-ops.md` § La catena dei gate).
@@ -96,11 +99,11 @@ l'istanza autorevole appartiene al suo URL di dettaglio. Il percorso visibile lo
 (`src/components/ui/breadcrumb/`) con lo stesso elenco di voci passato a `buildBreadcrumbList()`,
 così il JSON-LD e la pagina non raccontano due percorsi diversi.
 
-### Una società, un'entità (quando un progetto ne aggiunge una seconda)
+### Un'entità, un `@id`
 
-Nel momento in cui la società compare in più di un posto — un `LocalBusiness` sulla pagina contatti,
-o un riferimento compatto usato come `author`, `publisher` o `provider` — i nodi hanno bisogno di
-`@id` stabili (`${SITE.url}/#organization`), e il secondario si aggancia al primo con
+Quando un'entità compare in più di un posto — un riferimento compatto usato come `author`,
+`publisher` o `provider` — i nodi hanno bisogno di `@id` stabili, come `${SITE.url}/#person`; per
+una società `${SITE.url}/#organization`, con il secondario agganciato al primo da
 `parentOrganization`.
 
 - **L'`@id` è un identificatore, non un URL navigabile.** Quel frammento non risolve a niente, ed è

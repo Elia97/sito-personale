@@ -8,6 +8,7 @@ interface CompanyAddress {
 
 export const COMPANY = {
   legalName: 'Elia Zarantonello',
+  jobTitle: 'Sviluppatore web',
   // E.164 senza spazi: un URI tel: non li ammette (RFC 3966).
   phone: null as string | null,
   phoneDisplay: null as string | null,

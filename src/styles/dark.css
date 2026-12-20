@@ -29,7 +29,7 @@
 
   /* Vedi la nota in light.css: un divisorio e il confine di un controllo sono due ruoli. */
   --border: var(--neutral-800);
-  --input: var(--neutral-500);
+  --input: var(--neutral-400);
   --ring: var(--brand-300);
 
   --control-outline-border-color: var(--border);

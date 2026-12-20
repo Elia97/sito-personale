@@ -9,7 +9,7 @@ export const SITE = {
   defaultOgImage: '/og-default.png',
   defaultOgImageSize: { width: 1200, height: 630 },
   // In esadecimale, non oklch: `<meta name="theme-color">` lo interpreta lo strato di interfaccia del browser, non il motore CSS.
-  themeColor: { light: '#fafafa', dark: '#0a0a0a' },
+  themeColor: { light: '#f5f1ea', dark: '#12110f' },
   // Le chiavi devono corrispondere ai codici di lingua in `i18n.locales` (astro.config.mjs):
   // per una voce oggetto è `codes[0]`, non `path`; lo verifica src/i18n/locale-config.test.ts.
   localeTags: { it: 'it-IT' },

@@ -22,7 +22,7 @@ describe('useTranslations', () => {
 
   it('falls back to the default dictionary for unregistered locales', () => {
     const t = useTranslations('zz')
-    expect(t('footer.legalHeading')).toBe('Legale')
+    expect(t('footer.legalHeading')).toBe('Note legali')
   })
 })
 

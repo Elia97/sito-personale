@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { stylesheet, utility } from '../../test/helpers/css-tokens.ts'
 
-const BREAKPOINTS = ['sm', 'md', 'lg', 'xl', '2xl'] as const
+const BREAKPOINTS = ['sm', 'md', 'lg'] as const
 
 const atBreakpoint = (breakpoint: string) => {
   const css = stylesheet('tokens.css')
@@ -19,8 +19,12 @@ describe('i token del container', () => {
     expect(atBreakpoint(breakpoint)).toContain(`--container-max-width: var(--breakpoint-${breakpoint});`)
   })
 
-  it('il margine laterale cresce da sm', () => {
-    expect(atBreakpoint('sm')).toContain('--container-gutter:')
+  it('da xl la larghezza massima è la griglia della grafica, 1232 px', () => {
+    expect(atBreakpoint('xl')).toContain('--container-max-width: 77rem;')
+  })
+
+  it('il margine laterale cresce da md', () => {
+    expect(atBreakpoint('md')).toContain('--container-gutter: 2rem;')
   })
 
   it('container prende margine e larghezza massima dai token', () => {

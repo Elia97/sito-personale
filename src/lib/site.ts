@@ -9,23 +9,20 @@ export const SITE = {
   defaultOgImage: '/og-default.png',
   defaultOgImageSize: { width: 1200, height: 630 },
   // In esadecimale, non oklch: `<meta name="theme-color">` lo interpreta lo strato di interfaccia del browser, non il motore CSS.
-  themeColor: { light: '#f5f1ea', dark: '#12110f' },
+  themeColor: { light: '#f5f1ea', dark: '#1c1a17' },
   // Le chiavi devono corrispondere ai codici di lingua in `i18n.locales` (astro.config.mjs):
   // per una voce oggetto è `codes[0]`, non `path`; lo verifica src/i18n/locale-config.test.ts.
   localeTags: { it: 'it-IT' },
   // `href` è il percorso nella lingua di default: localizedHref() aggiunge il prefisso per lingua.
-  nav: [
-    { key: 'nav.home', href: '/' },
-    { key: 'nav.contact', href: '/contatti' },
-  ],
+  nav: [{ key: 'nav.contact', href: '/contatti' }],
   cta: { key: 'nav.cta', href: '/contatti' },
   legal: [
     { key: 'legal.privacy', href: '/privacy' },
     { key: 'legal.cookies', href: '/cookie-policy' },
   ],
   social: [
-    { label: 'GitHub', href: 'https://github.com/Elia97' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/elia-zarantonello-b30aab268/' },
+    { label: 'GitHub', href: 'https://github.com/Elia97' },
   ] as readonly { label: string; href: string }[],
 } as const
 

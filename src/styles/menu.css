@@ -1,0 +1,46 @@
+/* Il bagliore del menu a 390, `bagliore — Raycast` della grafica: 760 × 560 px, sfocato di 30 px,
+   centrato su «Scrivimi». */
+.menu-light {
+  top: calc(50% - 17.5rem);
+  left: calc(50% - 23.75rem);
+  width: 47.5rem;
+  height: 35rem;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--brand-300) 70%, transparent),
+    color-mix(in oklab, var(--brand-500) 45%, transparent) 35%,
+    color-mix(in oklab, var(--brand-900) 12%, transparent) 70%,
+    transparent
+  );
+  filter: blur(30px);
+  transform: translate(var(--menu-light-x, 0px), var(--menu-light-y, 0px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-light {
+    transition: transform var(--duration-fast) var(--ease-emphasized);
+  }
+  [data-mobile-nav]:not([hidden]) {
+    animation: menu-curtain var(--duration-slow) var(--ease-emphasized);
+  }
+  [data-mobile-nav]:not([hidden]) [data-menu-item] {
+    animation: menu-item var(--duration-slow) var(--ease-emphasized) both;
+    animation-delay: calc(var(--i, 0) * var(--stagger-menu));
+  }
+}
+
+@keyframes menu-curtain {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes menu-item {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}

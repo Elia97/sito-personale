@@ -28,39 +28,56 @@ const t = useTranslations(Astro.currentLocale)
   role="dialog"
   aria-modal="true"
   aria-labelledby="mobile-nav-title"
-  class="fixed inset-0 z-overlay flex flex-col bg-background md:hidden"
+  class="dark fixed inset-0 z-overlay flex flex-col gap-10 overflow-hidden bg-ink px-6 pt-4 pb-12 text-foreground md:hidden"
 >
-  <div class="flex h-16 items-center justify-between gap-6 px-4">
+  <div class="relative flex items-center justify-between gap-6">
     <span id="mobile-nav-title" class="type-wordmark text-foreground">{SITE.name}</span>
     <Button
       type="button"
       variant="ghost"
-      size="icon-md"
+      size="icon-lg"
       data-mobile-nav-close
       aria-label={t('a11y.closeMenu')}
-      class="text-muted-foreground hover:text-foreground"
+      class="text-foreground hover:mix:bg-foreground/10 hover:text-foreground"
     >
       <X aria-hidden="true" class="size-5" />
     </Button>
   </div>
 
-  <nav aria-label={t('a11y.primaryNav')} class="flex flex-1 flex-col gap-1 px-4 pt-6">
+  <nav aria-label={t('a11y.primaryNav')} class="relative flex flex-col gap-2">
     {
-      SITE.nav.map((link) => (
+      SITE.nav.map((link, index) => (
         <NavLink
           href={link.href}
-          class="border-border/60 border-b py-4 font-display font-medium nav-link-mobile-size text-foreground underline-offset-4 transition-colors hover:text-primary aria-[current]:underline"
+          data-menu-item
+          style={`--i: ${index}`}
+          class="py-4.5 font-display font-medium nav-link-mobile-size text-muted-foreground transition-colors hover:text-foreground aria-[current]:text-primary"
         >
           {t(link.key)}
         </NavLink>
       ))
     }
-    <Button as="a" href={localizedHref(Astro.currentLocale, SITE.cta.href)} class="mt-6 w-full">{t(SITE.cta.key)}</Button>
   </nav>
 
-  <div class="flex items-center gap-3 px-4 pt-6 pb-10">
-    <ThemeToggle class="text-muted-foreground hover:text-foreground" />
-    <span class="text-muted-foreground text-sm">{t('a11y.toggleTheme')}</span>
+  <div class="relative">
+    <div data-menu-light aria-hidden="true" class="menu-light pointer-events-none absolute -z-10"></div>
+    <Button
+      as="a"
+      href={localizedHref(Astro.currentLocale, SITE.cta.href)}
+      variant="brand"
+      size="lg"
+      shape="pill"
+      data-menu-item
+      style={`--i: ${SITE.nav.length}`}
+      class="relative w-full"
+    >
+      {t(SITE.cta.key)}
+    </Button>
+  </div>
+
+  <div class="relative flex items-center gap-2" data-menu-item style={`--i: ${SITE.nav.length + 1}`}>
+    <ThemeToggle class="text-foreground hover:mix:bg-foreground/10 hover:text-foreground" />
+    <span aria-hidden="true" class="text-muted-foreground text-sm">{t('a11y.toggleTheme')}</span>
     <LanguageSwitcher
       {locales}
       prefetch={languagePrefetch}
@@ -71,7 +88,9 @@ const t = useTranslations(Astro.currentLocale)
 </div>
 
 <script>
+  import { bindMenuLight } from '@/lib/motion/menu-light'
   import { bindMobileNav } from '@/lib/motion/mobile-nav'
 
   bindMobileNav()
+  bindMenuLight()
 </script>

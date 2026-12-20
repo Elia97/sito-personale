@@ -69,11 +69,13 @@ describe('footer.astro', () => {
     expect(marked).toEqual([['/privacy', 'page']])
   })
 
-  it('porta ragione sociale, sede e partita IVA da COMPANY', async () => {
+  it('porta ragione sociale, mestiere, sede e partita IVA da COMPANY', async () => {
     const text = ((await renderFooter()).body.textContent ?? '').replace(/\s+/g, ' ')
     const address = formatAddress(COMPANY.address)
 
-    expect(text).toContain(`${COMPANY.legalName} · ${address} · ${dictionary['footer.vatNumber']} ${COMPANY.vatNumber}`)
+    expect(text).toContain(
+      `${COMPANY.legalName} · ${COMPANY.jobTitle.toLowerCase()} · ${address} · ${dictionary['footer.vatNumber']} ${COMPANY.vatNumber}`,
+    )
   })
 })
 

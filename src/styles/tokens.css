@@ -33,26 +33,27 @@
 
   --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-slower: 0.6s;
+  --duration-slow: 0.5s;
+  --duration-fast: 0.2s;
+  --stagger-menu: 40ms;
 
   --radius: 0.375rem;
 
-  --container-gutter: 1rem;
+  --container-gutter: 1.5rem;
   --container-max-width: none;
   @variant sm {
-    --container-gutter: 1.5rem;
     --container-max-width: var(--breakpoint-sm);
   }
   @variant md {
+    --container-gutter: 2rem;
     --container-max-width: var(--breakpoint-md);
   }
   @variant lg {
     --container-max-width: var(--breakpoint-lg);
   }
+  /* La griglia della grafica: 1232 px con 32 px di margine, i contenuti a 136 px su 1440 (D48). */
   @variant xl {
-    --container-max-width: var(--breakpoint-xl);
-  }
-  @variant 2xl {
-    --container-max-width: var(--breakpoint-2xl);
+    --container-max-width: 77rem;
   }
 
   --control-font-family: inherit;

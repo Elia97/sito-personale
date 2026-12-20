@@ -1,29 +1,29 @@
 :root {
-  --neutral-50: oklch(0.985 0 0);
-  --neutral-100: oklch(0.97 0 0);
-  --neutral-200: oklch(0.922 0 0);
-  --neutral-300: oklch(0.87 0 0);
-  --neutral-400: oklch(0.708 0 0);
-  --neutral-500: oklch(0.556 0 0);
-  --neutral-700: oklch(0.371 0 0);
-  --neutral-800: oklch(0.269 0 0);
-  --neutral-900: oklch(0.205 0 0);
-  --neutral-950: oklch(0.145 0 0);
+  --neutral-50: oklch(0.959 0.01 81.795);
+  --neutral-100: oklch(0.924 0.019 83.064);
+  --neutral-200: oklch(0.906 0.023 84.593);
+  --neutral-300: oklch(0.851 0.024 82.113);
+  --neutral-400: oklch(0.758 0.021 77.275);
+  --neutral-500: oklch(0.464 0.018 76.917);
+  --neutral-700: oklch(0.347 0.012 78.162);
+  --neutral-800: oklch(0.275 0.008 75.236);
+  --neutral-900: oklch(0.219 0.007 78.185);
+  --neutral-950: oklch(0.178 0.004 84.592);
 
   /* `--primary`, `--accent` e `--ring` in light.css e dark.css si appoggiano a questa rampa. */
-  --brand-50: oklch(0.985 0 0);
-  --brand-100: oklch(0.97 0 0);
-  --brand-300: oklch(0.87 0 0);
-  --brand-500: oklch(0.556 0 0);
-  --brand-700: oklch(0.371 0 0);
-  --brand-900: oklch(0.205 0 0);
+  --brand-50: oklch(0.964 0.014 57.589);
+  --brand-100: oklch(0.918 0.033 57.117);
+  --brand-300: oklch(0.818 0.09 53.914);
+  --brand-500: oklch(0.553 0.174 38.402);
+  --brand-700: oklch(0.47 0.143 37.304);
+  --brand-900: oklch(0.408 0.116 38.172);
 
   --red-400: oklch(0.704 0.191 22.216);
   --red-700: oklch(0.505 0.213 27.518);
   --green-600: oklch(0.627 0.194 149.214);
-  --green-700: oklch(0.527 0.154 150.069);
+  --green-700: oklch(0.515 0.154 150.069);
   --amber-400: oklch(0.828 0.189 84.429);
-  --amber-700: oklch(0.555 0.163 48.998);
+  --amber-700: oklch(0.545 0.163 48.998);
 
   --z-raised: 10;
   --z-dropdown: 20;
@@ -34,7 +34,7 @@
   --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-slower: 0.6s;
 
-  --radius: 0.625rem;
+  --radius: 0.375rem;
 
   --container-gutter: 1rem;
   --container-max-width: none;
@@ -77,54 +77,57 @@
   --label-text-transform: inherit;
   --label-letter-spacing: inherit;
 
-  --badge-font-family: inherit;
-  --badge-font-weight: 500;
-  --badge-text-transform: inherit;
+  --badge-font-family: var(--font-mono);
+  --badge-font-weight: 400;
+  --badge-text-transform: uppercase;
   --badge-letter-spacing: inherit;
 
   --heading-font-family: var(--font-display);
-  --heading-font-weight: 500;
-  --heading-minor-font-weight: 500;
+  --heading-font-weight: 700;
+  --heading-minor-font-weight: 700;
   --heading-text-transform: inherit;
   --heading-letter-spacing: inherit;
   --heading-display-letter-spacing: var(--tracking-tight);
 
-  --heading-display-font-size: var(--text-4xl);
-  --heading-display-line-height: var(--text-4xl--line-height);
+  --heading-display-font-size: var(--text-5xl);
+  --heading-display-line-height: 1;
   --heading-h1-font-size: var(--text-4xl);
   --heading-h1-line-height: var(--text-4xl--line-height);
-  --heading-h2-font-size: var(--text-3xl);
-  --heading-h2-line-height: var(--text-3xl--line-height);
+  --heading-h2-font-size: var(--text-4xl);
+  --heading-h2-line-height: var(--text-4xl--line-height);
   --heading-h3-font-size: var(--text-2xl);
-  --heading-h3-line-height: var(--text-2xl--line-height);
-  --heading-h4-font-size: var(--text-lg);
-  --heading-h4-line-height: var(--text-lg--line-height);
+  --heading-h3-line-height: calc(30 / 24);
+  --heading-h4-font-size: var(--text-xl);
+  --heading-h4-line-height: calc(26 / 20);
   @variant sm {
-    --heading-display-font-size: var(--text-6xl);
-    --heading-display-line-height: var(--text-6xl--line-height);
+    --heading-display-font-size: var(--text-7xl);
+    --heading-display-line-height: calc(76 / 72);
     --heading-h1-font-size: var(--text-5xl);
-    --heading-h1-line-height: var(--text-5xl--line-height);
-    --heading-h2-font-size: var(--text-4xl);
-    --heading-h2-line-height: var(--text-4xl--line-height);
+    --heading-h1-line-height: calc(52 / 48);
+    --heading-h2-font-size: var(--text-6xl);
+    --heading-h2-line-height: calc(64 / 60);
     --heading-h3-font-size: var(--text-3xl);
     --heading-h3-line-height: var(--text-3xl--line-height);
-  }
-  @variant 2xl {
-    --heading-display-font-size: var(--text-7xl);
-    --heading-display-line-height: var(--text-7xl--line-height);
-    --heading-h1-font-size: var(--text-6xl);
-    --heading-h1-line-height: var(--text-6xl--line-height);
-    --heading-h2-font-size: var(--text-5xl);
-    --heading-h2-line-height: var(--text-5xl--line-height);
   }
 
   --eyebrow-font-family: inherit;
   --eyebrow-font-weight: 500;
-  --eyebrow-text-transform: inherit;
-  --eyebrow-letter-spacing: inherit;
+  --eyebrow-text-transform: uppercase;
+  --eyebrow-letter-spacing: 0.08em;
+  --eyebrow-font-size: var(--text-sm);
+  --eyebrow-line-height: var(--text-sm--line-height);
   --eyebrow-background: transparent;
   --eyebrow-padding: 0;
   --eyebrow-radius: 0;
+
+  --wordmark-font-family: var(--font-display);
+  --wordmark-font-weight: 700;
+  --wordmark-letter-spacing: normal;
+  --wordmark-font-size: var(--text-lg);
+  --wordmark-line-height: calc(24 / 18);
+
+  --nav-link-mobile-font-size: var(--text-3xl);
+  --nav-link-mobile-line-height: var(--text-3xl--line-height);
 
   --field-height: 2.5rem;
   --field-font-size: 0.875rem;

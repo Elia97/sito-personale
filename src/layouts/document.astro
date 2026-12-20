@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets'
 import { ClientRouter } from 'astro:transitions'
 
 import Head from '@/components/head/head.astro'
@@ -35,6 +36,9 @@ const lang = Astro.currentLocale ?? DEFAULT_LOCALE
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <JsFlag />
     <ThemeScript />
+    <Font cssVariable="--font-stack-base" preload />
+    <Font cssVariable="--font-stack-display" preload />
+    <Font cssVariable="--font-stack-mono" />
     <Head {title} {absoluteTitle} {description} {canonicalPath} {ogImage} {jsonLd} {locales} />
     <slot name="head" />
     {/* Solo sulle prerenderizzate: con ClientRouter le CSP in meta delle pagine visitate si

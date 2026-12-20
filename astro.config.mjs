@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap'
 import vercel from '@astrojs/vercel'
 import panel from '@elia97/pannello'
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig, envField } from 'astro/config'
+import { defineConfig, envField, fontProviders } from 'astro/config'
 
 import { cspIntegration } from './src/lib/csp/integration'
 import { PANEL_ROUTE } from './src/lib/panel/route'
@@ -24,6 +24,32 @@ export default defineConfig({
   // canonical concorrenti. localeAgnosticPath() in src/i18n/path.ts normalizza su questo valore.
   trailingSlash: 'never',
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Inter',
+      cssVariable: '--font-stack-base',
+      weights: [400, 500, 600],
+      styles: ['normal'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Space Grotesk',
+      cssVariable: '--font-stack-display',
+      weights: [500, 700],
+      styles: ['normal'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Space Mono',
+      cssVariable: '--font-stack-mono',
+      weights: [400],
+      styles: ['normal'],
+      fallbacks: ['ui-monospace', 'monospace'],
+    },
+  ],
 
   // Sopra REQUEST_TIMEOUT_MS di src/lib/vendor/brevo.ts e sotto il default di piattaforma, che è
   // di minuti. Vale per l'unica funzione `_render`, che serve anche /_image.

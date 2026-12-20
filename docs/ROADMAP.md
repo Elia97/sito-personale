@@ -30,7 +30,7 @@
 | # | Milestone | Fase | gg | Status |
 |---|---|:-:|:-:|---|
 | 1 | Fondamenta | 1 | 0,5 | 🟢 **done** — [milestone #1](https://github.com/Elia97/sito-personale/milestone/1), issue #3–#9 |
-| 2 | Le pagine della grafica approvata | 1 | 5,5 | 🔲 planned |
+| 2 | Le pagine della grafica approvata | 1 | 5,5 | 🟡 seeded |
 | | **TOTALE** | | **6** | |
 
 <!-- Legenda: 🔲 planned (non ancora seminata) · 🟡 seeded (issue aperte su GitHub) · 🟢 done (Milestone GitHub chiusa) -->
@@ -201,6 +201,7 @@ Checklist:
 ## Milestone 2 — Le pagine della grafica approvata
 
 **Fonte:** la grafica approvata, file Figma «portfolio — wireframe»
+**GitHub Milestone:** #2 (https://github.com/Elia97/sito-personale/milestone/2)
 **Fase 1** · **5,5 gg**
 
 Porta sul sito tutte le pagine della grafica approvata (D45–D58): da P1 a P8 e il menu, come stanno
@@ -214,7 +215,8 @@ sezione sta il più possibile in uno schermo (D54).
 sezioni da `pnpm gen:collection` e `pnpm gen:section`, con le etichette nello schema e la voce nei
 registri di `src/lib/panel/`; i lavori sono una collection piatta, lista e dettaglio. Così l'ultimo
 sotto-task accende il pannello su pagine vere, non sulla sezione Hero dello scaffold (D67). La
-sezione Hero dello scaffold esce con la home nuova.
+homepage è già una pagina a sezioni: la sua Hero, un esempio, si riscrive come la testata della
+grafica.
 
 **I segnaposto.** Lo sviluppo non aspetta i materiali (D59): la foto e il testo della persona, le
 schermate di PMLI, ABC Monitor e Buondy e i siti di prima arrivano dopo, e intanto al loro posto c'è
@@ -227,15 +229,15 @@ sotto-task aggiunge a `SITE.nav` la voce della pagina che porta.
 
 | Sotto-task | Issue |
 |---|---|
-| feat(ui): testata, menu e piè di pagina della grafica | — |
-| feat(content): i lavori, con la lista e il caso studio | — |
-| feat(content): il caso di Smoothie Communicate, con i siti dell'agenzia | — |
-| feat(content): la home | — |
-| feat(content): la pagina per le agenzie | — |
-| feat(content): la pagina Come lavoro | — |
-| feat(content): la pagina Software su misura | — |
-| feat(forms): Contatti e il messaggio inviato | — |
-| feat(ops): accendi il pannello dei contenuti | — |
+| feat(ui): testata, menu e piè di pagina della grafica | #24 |
+| feat(content): i lavori, con la lista e il caso studio | #25 |
+| feat(content): il caso di Smoothie Communicate, con i siti dell'agenzia | #26 |
+| feat(content): la home | #27 |
+| feat(content): la pagina per le agenzie | #28 |
+| feat(content): la pagina Come lavoro | #29 |
+| feat(content): la pagina Software su misura | #30 |
+| feat(forms): Contatti e il messaggio inviato | #31 |
+| feat(ops): accendi il pannello dei contenuti | #32 |
 
 ### 2.1 feat(ui): testata, menu e piè di pagina della grafica
 
@@ -243,11 +245,13 @@ La cornice di ogni pagina, prima delle pagine: il marchio, le voci, il menu a tu
 il piè di pagina, come li disegna la grafica, nei due temi. La luce del menu segue il puntatore a
 1440 e l'inclinazione del telefono a 390, anche su iPhone, dove l'accesso all'orientamento si chiede
 con un gesto (D53). La struttura è senza fili (D48): la griglia resta invisibile, con i contenuti a
-136 px a 1440.
+136 px a 1440. Il menu si ridisegna sul comportamento che c'è già in
+`src/lib/motion/mobile-nav.ts` — la trappola del fuoco, `inert` sulla pagina sotto, il ritorno del
+fuoco —, senza riscriverlo.
 
 Checklist:
 - [ ] Testata e piè di pagina sulla grafica, a 1440 e a 390, in chiaro e in scuro
-- [ ] Il menu a 390 apre, chiude e intrappola il fuoco; si chiude con Esc e torna al bottone che l'ha aperto
+- [ ] Il comportamento di `src/lib/motion/mobile-nav.ts` resta, verificato sul markup nuovo: il fuoco resta nel menu aperto e torna al bottone che l'ha aperto
 - [ ] La luce del menu segue il puntatore e l'inclinazione; senza permesso, o con il movimento ridotto, resta ferma
 - [ ] Le voci di `SITE.nav` sono solo quelle delle pagine che esistono
 - [ ] `pnpm run ci` e `pnpm run build` verdi
@@ -298,7 +302,7 @@ i servizi scorrono in orizzontale e i passi si sfogliano uno alla volta (D52, D5
 800 px (D50).
 
 Checklist:
-- [ ] La homepage a sezioni con le sezioni della grafica; la sezione Hero dello scaffold tolta, insieme alle sue voci nei registri
+- [ ] La Hero riscritta come la testata della grafica, e le altre sezioni aggiunte con `pnpm gen:section`, ciascuna nel registro del pannello
 - [ ] La lista dei lavori si apre una voce alla volta, accessibile come le card che si aprono della guida `docs/guides/ui-components.md`
 - [ ] Il momento immersivo della testata rispetta `prefers-reduced-motion` e non sposta il contenuto
 - [ ] Chi sono con la foto come segnaposto, la testimonianza assente
@@ -372,7 +376,7 @@ prova trova di sbagliato nel pacchetto o nel template si scrive come issue lì, 
 
 Checklist:
 - [ ] La GitHub App del sito, con Contents e Pull requests in scrittura e Deployments in lettura, installata sulla sola repo
-- [ ] Le variabili `PANEL_*` e `CLOUDINARY_URL` su Vercel, Plain, in produzione e nelle preview, e i loro nomi in `.env.example`
+- [ ] Le variabili `PANEL_*` e `CLOUDINARY_URL` su Vercel, Plain, in produzione e nelle preview
 - [ ] L'accesso con il link via email arriva solo agli indirizzi di `PANEL_ALLOWED_EMAILS`
 - [ ] Salva, anteprima, Pubblica e unione automatica provati su un testo e su una foto
 - [ ] La release di soli contenuti si unisce da sola, dal secondo tag

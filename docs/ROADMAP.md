@@ -30,7 +30,8 @@
 | # | Milestone | Fase | gg | Status |
 |---|---|:-:|:-:|---|
 | 1 | Fondamenta | 1 | 0,5 | 🟢 **done** — [milestone #1](https://github.com/Elia97/sito-personale/milestone/1), issue #3–#9 |
-| | **TOTALE** | | **0,5** | |
+| 2 | Le pagine della grafica approvata | 1 | 5,5 | 🔲 planned |
+| | **TOTALE** | | **6** | |
 
 <!-- Legenda: 🔲 planned (non ancora seminata) · 🟡 seeded (issue aperte su GitHub) · 🟢 done (Milestone GitHub chiusa) -->
 
@@ -38,7 +39,7 @@
 
 ```text
 1 (Fondamenta)
- └→ 2 (Le pagine della grafica approvata), da scrivere
+ └→ 2 (Le pagine della grafica approvata)
 ```
 
 ## Milestone 1 — Fondamenta
@@ -196,3 +197,183 @@ Checklist:
 - [ ] `/termini` rivisto, o il suo avviso di bozza lasciato lì di proposito
 - [ ] Le pagine 404 e 500 parlano di questo progetto, non di un template
 - [ ] `pnpm run check:placeholders` pulito: un segnaposto rimasto in `site.ts`, `company.ts` o nei dizionari ferma il deploy di produzione
+
+## Milestone 2 — Le pagine della grafica approvata
+
+**Fonte:** la grafica approvata, file Figma «portfolio — wireframe»
+**Fase 1** · **5,5 gg**
+
+Porta sul sito tutte le pagine della grafica approvata (D45–D58): da P1 a P8 e il menu, come stanno
+sulle pagine «Design — 1440» e «Design — 390» del file «portfolio — wireframe», con le note
+d'interazione accanto a ogni pagina e i quattro «Design — prototipo …» per ciò che si muove. I
+componenti vengono dal kit «portfolio — kit» (D55), già nei token con l'1.3; i testi sono quelli
+della grafica. Ogni pagina ha almeno un'interazione legata al suo messaggio (D49), e a 390 ogni
+sezione sta il più possibile in uno schermo (D54).
+
+**Ogni pagina nasce nel pannello.** Il contenuto di una pagina sta in `src/content/`, come pagina a
+sezioni da `pnpm gen:collection` e `pnpm gen:section`, con le etichette nello schema e la voce nei
+registri di `src/lib/panel/`; i lavori sono una collection piatta, lista e dettaglio. Così l'ultimo
+sotto-task accende il pannello su pagine vere, non sulla sezione Hero dello scaffold (D67). La
+sezione Hero dello scaffold esce con la home nuova.
+
+**I segnaposto.** Lo sviluppo non aspetta i materiali (D59): la foto e il testo della persona, le
+schermate di PMLI, ABC Monitor e Buondy e i siti di prima arrivano dopo, e intanto al loro posto c'è
+un segnaposto che si vede come tale, mai un testo o un'immagine finti che sembrino veri. Un
+materiale che arriva si cambia dal pannello, senza codice. La testimonianza della home non c'è
+finché non arriva.
+
+**Il menu cresce con le pagine.** `check:routes` rifiuta un link a una pagina che non esiste: ogni
+sotto-task aggiunge a `SITE.nav` la voce della pagina che porta.
+
+| Sotto-task | Issue |
+|---|---|
+| feat(ui): testata, menu e piè di pagina della grafica | — |
+| feat(content): i lavori, con la lista e il caso studio | — |
+| feat(content): il caso di Smoothie Communicate, con i siti dell'agenzia | — |
+| feat(content): la home | — |
+| feat(content): la pagina per le agenzie | — |
+| feat(content): la pagina Come lavoro | — |
+| feat(content): la pagina Software su misura | — |
+| feat(forms): Contatti e il messaggio inviato | — |
+| feat(ops): accendi il pannello dei contenuti | — |
+
+### 2.1 feat(ui): testata, menu e piè di pagina della grafica
+
+La cornice di ogni pagina, prima delle pagine: il marchio, le voci, il menu a tutto schermo a 390 e
+il piè di pagina, come li disegna la grafica, nei due temi. La luce del menu segue il puntatore a
+1440 e l'inclinazione del telefono a 390, anche su iPhone, dove l'accesso all'orientamento si chiede
+con un gesto (D53). La struttura è senza fili (D48): la griglia resta invisibile, con i contenuti a
+136 px a 1440.
+
+Checklist:
+- [ ] Testata e piè di pagina sulla grafica, a 1440 e a 390, in chiaro e in scuro
+- [ ] Il menu a 390 apre, chiude e intrappola il fuoco; si chiude con Esc e torna al bottone che l'ha aperto
+- [ ] La luce del menu segue il puntatore e l'inclinazione; senza permesso, o con il movimento ridotto, resta ferma
+- [ ] Le voci di `SITE.nav` sono solo quelle delle pagine che esistono
+- [ ] `pnpm run ci` e `pnpm run build` verdi
+
+### 2.2 feat(content): i lavori, con la lista e il caso studio
+
+dipende da: 2.1
+
+P2, la lista dei lavori, e P3, il caso studio, per PMLI, ABC Monitor e Buondy: una collection
+piatta a schema condiviso, `/lavori` e `/lavori/<slug>`, sul percorso del blueprint
+`content-section`. Il caso segue la grafica nell'ordine racconto, prove, dati: testata con la
+schermata, il problema, la soluzione, il risultato con un dato grande, i dati in fondo e il
+contatto. La lista ha l'interazione del suo prototipo. Il caso di Smoothie Communicate sta nella
+stessa collection, ma la sua pagina è la 2.3.
+
+Checklist:
+- [ ] Collection generata con `pnpm gen:collection`, schema con le etichette, voce in `src/lib/panel/collections.ts`
+- [ ] Le tre voci con i testi della grafica e le schermate come segnaposto
+- [ ] `/lavori` come la grafica, con l'interazione del prototipo della lista, a 1440 e a 390
+- [ ] `/lavori/<slug>` come la grafica, con `Breadcrumb` e il JSON-LD del percorso
+- [ ] Le pagine nella sitemap, con titolo e descrizione propri
+- [ ] `pnpm run ci` e `pnpm run build` verdi
+
+### 2.3 feat(content): il caso di Smoothie Communicate, con i siti dell'agenzia
+
+dipende da: 2.2
+
+Il caso della collaborazione con l'agenzia, che non ripete il sito dell'agenzia (D51): la testata
+con la schermata del suo sito, il problema, la soluzione, i tre numeri del risultato, i siti dei
+suoi clienti come galleria di schede, che a 390 scorre in orizzontale (D54), i dati e il contatto
+per le agenzie. Il lavoro per l'agenzia si cita con la committenza, mai con tariffe o importi, e
+nessun materiale riservato del cliente entra nel repository (D5).
+
+Checklist:
+- [ ] La voce `smoothie-communicate` della collection, con i campi in più che servono solo a lei facoltativi nello schema
+- [ ] I siti come schede con schermata, nome, servizio, una riga e link; la riga dei ruoli una volta sola sopra la galleria
+- [ ] A 390 la galleria scorre in orizzontale, con un fuoco da tastiera visibile su ogni scheda
+- [ ] `pnpm run ci` e `pnpm run build` verdi
+
+### 2.4 feat(content): la home
+
+dipende da: 2.2, 2.3
+
+P1: la testata con il suo solo momento immersivo (D45, D46), i tre servizi con la prova che rimanda
+al caso, i lavori come lista di righe che si apre una voce alla volta, con il caso di Smoothie
+Communicate come stato aperto della sua riga (D47), come lavoro, chi sono e il banner finale. A 390
+i servizi scorrono in orizzontale e i passi si sfogliano uno alla volta (D52, D54). La piega è a
+800 px (D50).
+
+Checklist:
+- [ ] La homepage a sezioni con le sezioni della grafica; la sezione Hero dello scaffold tolta, insieme alle sue voci nei registri
+- [ ] La lista dei lavori si apre una voce alla volta, accessibile come le card che si aprono della guida `docs/guides/ui-components.md`
+- [ ] Il momento immersivo della testata rispetta `prefers-reduced-motion` e non sposta il contenuto
+- [ ] Chi sono con la foto come segnaposto, la testimonianza assente
+- [ ] Lighthouse mobile ≥ 95 sulla preview
+- [ ] `pnpm run ci` e `pnpm run build` verdi
+
+### 2.5 feat(content): la pagina per le agenzie
+
+dipende da: 2.3
+
+P4, `/per-le-agenzie`: la testata «il cliente resta tuo», i quattro termini, i tre passi del lavoro
+insieme, il caso dell'agenzia, che porta alla sua pagina, e il banner.
+
+Checklist:
+- [ ] La pagina a sezioni con le sezioni della grafica, nel pannello
+- [ ] L'interazione della pagina dalla sua nota, a 1440 e a 390
+- [ ] `pnpm run ci` e `pnpm run build` verdi
+
+### 2.6 feat(content): la pagina Come lavoro
+
+dipende da: 2.1
+
+P5, `/come-lavoro`: i cinque passi che si accendono uno alla volta con la sezione ferma allo
+scorrimento, e «Chi aggiorna i contenuti» in inchiostro, con il titolo scritto nel pannello che
+sale nell'anteprima illuminata del sito (D49), come nel prototipo «Design — prototipo Come lavoro».
+A 390 i passi si sfogliano uno alla volta (D52).
+
+Checklist:
+- [ ] La pagina a sezioni con le sezioni della grafica, nel pannello
+- [ ] I passi che si accendono allo scorrimento; con il movimento ridotto, tutti accesi e niente sezione ferma
+- [ ] A 390 i passi si cambiano toccando il numero, con uno swipe o con le frecce
+- [ ] `pnpm run ci` e `pnpm run build` verdi
+
+### 2.7 feat(content): la pagina Software su misura
+
+dipende da: 2.2
+
+P8, `/software-su-misura`: le quattro situazioni in cui serve, i lavori come tre schede piccole che
+portano ai loro casi, i tre passi di come si comincia, che cosa resta a te e il banner. A 390 i
+lavori scorrono in orizzontale (D54); l'interazione è quella del suo prototipo.
+
+Checklist:
+- [ ] La pagina a sezioni con le sezioni della grafica, nel pannello
+- [ ] Le schede dei lavori lette dalla collection della 2.2, non ricopiate
+- [ ] L'interazione del prototipo, a 1440 e a 390
+- [ ] `pnpm run ci` e `pnpm run build` verdi
+
+### 2.8 feat(forms): Contatti e il messaggio inviato
+
+dipende da: 2.1
+
+P6 e P7 sulla grafica. Il modulo spedisce già dalla 1.5; qui prende la forma della grafica, con i
+suoi stati, e il tempo di risposta sotto il bottone d'invio. Dopo l'invio, P7: il titolo con il
+tempo di risposta, i due passi che seguono e l'invito a guardare i lavori.
+
+Checklist:
+- [ ] `/contatti` come la grafica, con gli stati del modulo: vuoto, errore, invio in corso, inviato
+- [ ] P7 come la grafica, raggiunto solo da un invio riuscito
+- [ ] L'interazione del prototipo di Contatti, a 1440 e a 390
+- [ ] Un invio vero dalla preview arriva in `email@eliazarantonello.dev`
+- [ ] `pnpm run ci` e `pnpm run build` verdi
+
+### 2.9 feat(ops): accendi il pannello dei contenuti
+
+dipende da: 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8
+
+Il pannello si accende dal vivo su tutte le pagine della milestone (D67), con Elia per gli account:
+la GitHub App del sito e le variabili, come in `docs/guides/content-collections.md` § Le variabili e
+la GitHub App di un sito. È il primo sito nato dal template con il pannello acceso: quello che la
+prova trova di sbagliato nel pacchetto o nel template si scrive come issue lì, non si aggira qui.
+
+Checklist:
+- [ ] La GitHub App del sito, con Contents e Pull requests in scrittura e Deployments in lettura, installata sulla sola repo
+- [ ] Le variabili `PANEL_*` e `CLOUDINARY_URL` su Vercel, Plain, in produzione e nelle preview, e i loro nomi in `.env.example`
+- [ ] L'accesso con il link via email arriva solo agli indirizzi di `PANEL_ALLOWED_EMAILS`
+- [ ] Salva, anteprima, Pubblica e unione automatica provati su un testo e su una foto
+- [ ] La release di soli contenuti si unisce da sola, dal secondo tag
+- [ ] `pnpm run ci` e `pnpm run build` verdi

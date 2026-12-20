@@ -1,3 +1,4 @@
+import { IUBENDA_DOCUMENTS_API } from 'astro:env/server'
 import { z } from 'astro/zod'
 
 import { iubendaPolicyId } from '@/lib/legal/policy-id'
@@ -37,7 +38,7 @@ export function sanitizeLegalHtml(html: string): string {
  *  errore invece di spedire come policy la bozza segnaposto "non ancora rivista legalmente". */
 export async function getLegalDoc(kind: LegalDocKind, locale?: string): Promise<string | null> {
   const id = iubendaPolicyId(locale)
-  if (id === '') return null
+  if (id === '' || !IUBENDA_DOCUMENTS_API) return null
   try {
     const res = await fetch(apiUrl(kind, id), { signal: AbortSignal.timeout(10_000) })
     if (!res.ok) throw new Error(`iubenda API ${String(res.status)}`)

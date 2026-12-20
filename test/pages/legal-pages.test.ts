@@ -44,6 +44,7 @@ describe.each(Object.keys(pages) as LegalPage[])('/en/%s con due lingue configur
     await renderEnglish(page, {
       PUBLIC_IUBENDA_COOKIE_POLICY_ID: POLICY_ID,
       PUBLIC_IUBENDA_COOKIE_POLICY_IDS: `en:${ENGLISH_POLICY_ID}`,
+      IUBENDA_DOCUMENTS_API: 'true',
     })
 
     expect(fetchSpy.mock.calls.map(([url]) => String(url))).toEqual([

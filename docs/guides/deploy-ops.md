@@ -438,9 +438,11 @@ andati alla deriva.
   `astro dev`.
 - **L'API dei documenti è una funzione a pagamento.** Sul piano gratuito
   `www.iubenda.com/api/privacy-policy/<id>/…/no-markup` risponde `403` con «To access this document
-  via API please upgrade to a higher tier» (verificato il 2026-09-16), quindi con un id di policy
-  impostato la regola qui sopra ferma ogni build di produzione, in locale come su un preview. Su un
-  piano senza API l'id non si imposta e le pagine legali restano il ripiego.
+  via API please upgrade to a higher tier» (verificato il 2026-09-16 e il 2026-12-20). Per questo il
+  download si accende a parte, con `IUBENDA_DOCUMENTS_API=true` (Plain su Vercel): spento, che è il
+  default, la build non chiama l'API e le pagine legali dicono che il documento non è nel sito e
+  portano a quello ospitato su iubenda.com, mentre l'id di policy resta impostato per il banner.
+  «Configurato», nella regola qui sopra, vuol dire id e interruttore insieme.
 
 ## Salute e monitoraggio
 

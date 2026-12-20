@@ -1,0 +1,135 @@
+:root {
+  --neutral-50: oklch(0.985 0 0);
+  --neutral-100: oklch(0.97 0 0);
+  --neutral-200: oklch(0.922 0 0);
+  --neutral-300: oklch(0.87 0 0);
+  --neutral-400: oklch(0.708 0 0);
+  --neutral-500: oklch(0.556 0 0);
+  --neutral-700: oklch(0.371 0 0);
+  --neutral-800: oklch(0.269 0 0);
+  --neutral-900: oklch(0.205 0 0);
+  --neutral-950: oklch(0.145 0 0);
+
+  /* `--primary`, `--accent` e `--ring` in light.css e dark.css si appoggiano a questa rampa. */
+  --brand-50: oklch(0.985 0 0);
+  --brand-100: oklch(0.97 0 0);
+  --brand-300: oklch(0.87 0 0);
+  --brand-500: oklch(0.556 0 0);
+  --brand-700: oklch(0.371 0 0);
+  --brand-900: oklch(0.205 0 0);
+
+  --red-400: oklch(0.704 0.191 22.216);
+  --red-700: oklch(0.505 0.213 27.518);
+  --green-600: oklch(0.627 0.194 149.214);
+  --green-700: oklch(0.527 0.154 150.069);
+  --amber-400: oklch(0.828 0.189 84.429);
+  --amber-700: oklch(0.555 0.163 48.998);
+
+  --z-raised: 10;
+  --z-dropdown: 20;
+  --z-header: 50;
+  --z-overlay: 60;
+  --z-skip-link: 100;
+
+  --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-slower: 0.6s;
+
+  --radius: 0.625rem;
+
+  --container-gutter: 1rem;
+  --container-max-width: none;
+  @variant sm {
+    --container-gutter: 1.5rem;
+    --container-max-width: var(--breakpoint-sm);
+  }
+  @variant md {
+    --container-max-width: var(--breakpoint-md);
+  }
+  @variant lg {
+    --container-max-width: var(--breakpoint-lg);
+  }
+  @variant xl {
+    --container-max-width: var(--breakpoint-xl);
+  }
+  @variant 2xl {
+    --container-max-width: var(--breakpoint-2xl);
+  }
+
+  --control-font-family: inherit;
+  --control-font-weight: 500;
+  --control-text-transform: none;
+  --control-letter-spacing: inherit;
+
+  --control-sm-height: 2.25rem;
+  --control-sm-font-size: 0.875rem;
+  --control-md-height: 2.5rem;
+  --control-md-font-size: 0.875rem;
+  --control-lg-height: 2.75rem;
+  --control-lg-font-size: 1rem;
+  --control-xl-height: 3rem;
+  --control-xl-font-size: 1rem;
+  --control-outline-border-width: 1px;
+  --control-hover-mix: transparent 10%;
+  --control-ring-offset: 0px;
+
+  --label-font-family: inherit;
+  --label-font-weight: 500;
+  --label-text-transform: inherit;
+  --label-letter-spacing: inherit;
+
+  --badge-font-family: inherit;
+  --badge-font-weight: 500;
+  --badge-text-transform: inherit;
+  --badge-letter-spacing: inherit;
+
+  --heading-font-family: var(--font-display);
+  --heading-font-weight: 500;
+  --heading-minor-font-weight: 500;
+  --heading-text-transform: inherit;
+  --heading-letter-spacing: inherit;
+  --heading-display-letter-spacing: var(--tracking-tight);
+
+  --heading-display-font-size: var(--text-4xl);
+  --heading-display-line-height: var(--text-4xl--line-height);
+  --heading-h1-font-size: var(--text-4xl);
+  --heading-h1-line-height: var(--text-4xl--line-height);
+  --heading-h2-font-size: var(--text-3xl);
+  --heading-h2-line-height: var(--text-3xl--line-height);
+  --heading-h3-font-size: var(--text-2xl);
+  --heading-h3-line-height: var(--text-2xl--line-height);
+  --heading-h4-font-size: var(--text-lg);
+  --heading-h4-line-height: var(--text-lg--line-height);
+  @variant sm {
+    --heading-display-font-size: var(--text-6xl);
+    --heading-display-line-height: var(--text-6xl--line-height);
+    --heading-h1-font-size: var(--text-5xl);
+    --heading-h1-line-height: var(--text-5xl--line-height);
+    --heading-h2-font-size: var(--text-4xl);
+    --heading-h2-line-height: var(--text-4xl--line-height);
+    --heading-h3-font-size: var(--text-3xl);
+    --heading-h3-line-height: var(--text-3xl--line-height);
+  }
+  @variant 2xl {
+    --heading-display-font-size: var(--text-7xl);
+    --heading-display-line-height: var(--text-7xl--line-height);
+    --heading-h1-font-size: var(--text-6xl);
+    --heading-h1-line-height: var(--text-6xl--line-height);
+    --heading-h2-font-size: var(--text-5xl);
+    --heading-h2-line-height: var(--text-5xl--line-height);
+  }
+
+  --eyebrow-font-family: inherit;
+  --eyebrow-font-weight: 500;
+  --eyebrow-text-transform: inherit;
+  --eyebrow-letter-spacing: inherit;
+  --eyebrow-background: transparent;
+  --eyebrow-padding: 0;
+  --eyebrow-radius: 0;
+
+  --field-height: 2.5rem;
+  --field-font-size: 0.875rem;
+
+  --alert-border-width: 1px;
+  --alert-border-start-width: 1px;
+  --alert-radius: var(--radius);
+}

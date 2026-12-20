@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { cva, type VariantProps } from 'class-variance-authority'
+
+import { cn } from '@/lib/utils'
+
+export const headingVariants = cva('text-balance', {
+  variants: {
+    size: {
+      display: 'type-heading-display heading-size-display',
+      h1: 'type-heading heading-size-h1',
+      h2: 'type-heading heading-size-h2',
+      h3: 'type-heading-minor heading-size-h3',
+      h4: 'type-heading-minor heading-size-h4',
+    },
+  },
+  defaultVariants: { size: 'h2' },
+})
+
+type Props = VariantProps<typeof headingVariants> & {
+  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'p'
+} & HTMLAttributes<'h2'>
+
+const { as: Tag = 'h2', size, class: className, ...rest } = Astro.props
+---
+
+<Tag class={cn(headingVariants({ size }), className)} {...rest}>
+  <slot />
+</Tag>

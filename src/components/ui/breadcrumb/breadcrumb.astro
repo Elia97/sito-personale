@@ -1,0 +1,46 @@
+---
+import { ChevronRight } from '@lucide/astro'
+import type { HTMLAttributes } from 'astro/types'
+
+import type { ListEntry } from '@/lib/seo/json-ld'
+import { cn } from '@/lib/utils'
+
+import { useTranslations } from '@/i18n/translate'
+
+interface Props extends HTMLAttributes<'nav'> {
+  items: readonly ListEntry[]
+  prefetch?: boolean
+  separator?: 'chevron' | 'slash'
+}
+
+const { items, prefetch = true, separator = 'chevron', class: className, ...rest } = Astro.props
+const t = useTranslations(Astro.currentLocale)
+const last = items.length - 1
+---
+
+<nav aria-label={t('a11y.breadcrumb')} class={cn('text-sm text-muted-foreground', className)} {...rest}>
+  <ol class="flex flex-wrap items-center gap-1.5">
+    {
+      items.map((item, index) => (
+        <li
+          class={cn(
+            'inline-flex items-center gap-1.5',
+            separator === 'slash' && "not-first:before:[content:'/'_/_'']",
+          )}
+        >
+          <a
+            href={item.url}
+            aria-current={index === last ? 'page' : undefined}
+            data-astro-prefetch={prefetch ? undefined : 'false'}
+            class="hover:text-foreground aria-[current]:text-foreground"
+          >
+            {item.name}
+          </a>
+          {index < last && separator === 'chevron' && (
+            <ChevronRight aria-hidden="true" class="size-3.5" stroke-width={1} />
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

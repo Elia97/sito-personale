@@ -1,0 +1,62 @@
+@utility type-control {
+  font-family: var(--control-font-family);
+  font-weight: var(--control-font-weight);
+  text-transform: var(--control-text-transform);
+  letter-spacing: var(--control-letter-spacing);
+}
+@utility type-label {
+  font-family: var(--label-font-family);
+  font-weight: var(--label-font-weight);
+  text-transform: var(--label-text-transform);
+  letter-spacing: var(--label-letter-spacing);
+}
+@utility type-badge {
+  font-family: var(--badge-font-family);
+  font-weight: var(--badge-font-weight);
+  text-transform: var(--badge-text-transform);
+  letter-spacing: var(--badge-letter-spacing);
+}
+@utility type-heading {
+  font-family: var(--heading-font-family);
+  font-weight: var(--heading-font-weight);
+  text-transform: var(--heading-text-transform);
+  letter-spacing: var(--heading-letter-spacing);
+}
+@utility type-heading-minor {
+  font-family: var(--heading-font-family);
+  font-weight: var(--heading-minor-font-weight);
+  text-transform: var(--heading-text-transform);
+  letter-spacing: var(--heading-letter-spacing);
+}
+@utility type-heading-display {
+  font-family: var(--heading-font-family);
+  font-weight: var(--heading-font-weight);
+  text-transform: var(--heading-text-transform);
+  letter-spacing: var(--heading-display-letter-spacing);
+}
+@utility type-eyebrow {
+  font-family: var(--eyebrow-font-family);
+  font-weight: var(--eyebrow-font-weight);
+  text-transform: var(--eyebrow-text-transform);
+  letter-spacing: var(--eyebrow-letter-spacing);
+}
+@utility heading-size-display {
+  font-size: var(--heading-display-font-size);
+  line-height: var(--tw-leading, var(--heading-display-line-height));
+}
+@utility heading-size-h1 {
+  font-size: var(--heading-h1-font-size);
+  line-height: var(--tw-leading, var(--heading-h1-line-height));
+}
+@utility heading-size-h2 {
+  font-size: var(--heading-h2-font-size);
+  line-height: var(--tw-leading, var(--heading-h2-line-height));
+}
+@utility heading-size-h3 {
+  font-size: var(--heading-h3-font-size);
+  line-height: var(--tw-leading, var(--heading-h3-line-height));
+}
+@utility heading-size-h4 {
+  font-size: var(--heading-h4-font-size);
+  line-height: var(--tw-leading, var(--heading-h4-line-height));
+}

@@ -40,7 +40,7 @@ export const it = {
   'contact.phone': 'Telefono',
   'contact.address': 'Sede',
   'contact.formTitle': 'Richiesta informazioni',
-  'contact.formIntro': 'Compila il form e ti ricontatteremo al più presto.',
+  'contact.formIntro': 'Compila il form e ti ricontatterò al più presto.',
   'contact.requiredHint': 'I campi contrassegnati con * sono obbligatori.',
   'contact.firstName': 'Nome',
   'contact.lastName': 'Cognome',
@@ -52,7 +52,7 @@ export const it = {
   'contact.sending': 'Invio…',
   'contact.noscript':
     'Per inviare il modulo serve JavaScript: puoi scriverci o chiamarci ai recapiti di questa pagina.',
-  'contact.success': 'Richiesta inviata. Ti ricontatteremo a breve.',
+  'contact.success': 'Richiesta inviata. Ti ricontatterò a breve.',
   'contact.error': 'Invio non riuscito. Riprova tra poco.',
   'contact.genericFieldError': 'Controlla i dati inseriti.',
 
@@ -79,10 +79,10 @@ export const it = {
   'email.emailLabel': 'Email',
   'email.localeLabel': 'Lingua',
   'email.messageLabel': 'Messaggio',
-  'email.autoreplyHeading': 'Grazie, ti abbiamo letto.',
-  'email.autoreplySubject': 'Abbiamo ricevuto la tua richiesta',
+  'email.autoreplyHeading': 'Grazie, ho letto il tuo messaggio.',
+  'email.autoreplySubject': 'Ho ricevuto la tua richiesta',
   'email.autoreplyBody':
-    'Abbiamo ricevuto la tua richiesta e ti ricontatteremo al più presto. Per qualsiasi urgenza puoi scriverci a {email}.',
+    'Ho ricevuto la tua richiesta e ti ricontatterò al più presto. Per qualsiasi urgenza puoi scrivermi a {email}.',
 
   'site.description': 'Siti e software su misura, dall’analisi alla messa online.',
 

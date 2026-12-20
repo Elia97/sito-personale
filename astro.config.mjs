@@ -100,17 +100,17 @@ export default defineConfig({
       CONTACT_FROM_EMAIL: envField.string({
         context: 'server',
         access: 'public',
-        default: 'no-reply@example.com',
+        default: 'no-reply@eliazarantonello.dev',
       }),
       CONTACT_FROM_NAME: envField.string({
         context: 'server',
         access: 'public',
-        default: '<PROJECT_NAME>',
+        default: 'Elia Zarantonello',
       }),
       CONTACT_TO_EMAIL: envField.string({
         context: 'server',
         access: 'public',
-        default: 'info@example.com',
+        default: 'email@eliazarantonello.dev',
       }),
       // Non è un interruttore: BotID classifica comunque, questo sceglie solo cosa
       // succede a una richiesta che chiama bot — false osserva e registra, true rifiuta.

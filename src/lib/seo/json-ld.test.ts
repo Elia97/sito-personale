@@ -11,6 +11,7 @@ import {
   buildItemList,
   buildLocalBusiness,
   buildOrganization,
+  buildPerson,
   buildWebSite,
 } from '@/lib/seo/json-ld'
 import { SITE } from '@/lib/site'
@@ -148,8 +149,13 @@ describe('buildLocalBusiness', () => {
 })
 
 describe('buildWebSite', () => {
-  it('names the site, not the company', () => {
-    expect(buildWebSite()).toMatchObject({ '@type': 'WebSite', name: SITE.name, url: SITE.url })
+  it('names the site and points its publisher at the Person node', () => {
+    expect(buildWebSite()).toMatchObject({
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: SITE.url,
+      publisher: { '@type': 'Person', '@id': buildPerson()['@id'], name: buildPerson().name },
+    })
   })
 })
 
@@ -161,14 +167,15 @@ describe('buildArticle', () => {
     datePublished: '2026-09-02',
   }
 
-  it('absolutizes mainEntityOfPage and credits the organization', () => {
+  it('absolutizes mainEntityOfPage and credits the person', () => {
     const schema = buildArticle(entry)
+    const person = { '@type': 'Person', '@id': buildPerson()['@id'], name: COMPANY.legalName }
 
     expect(schema).toMatchObject({
       '@type': 'Article',
       mainEntityOfPage: new URL('/news/titolo', SITE.url).href,
-      author: { '@type': 'Organization', name: SITE.name },
-      publisher: { legalName: COMPANY.legalName },
+      author: person,
+      publisher: person,
     })
   })
 

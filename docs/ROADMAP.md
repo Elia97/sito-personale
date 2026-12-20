@@ -29,107 +29,170 @@
 
 | # | Milestone | Fase | gg | Status |
 |---|---|:-:|:-:|---|
-| 1 | Il pannello dei contenuti | 1 | 8 | 🟢 done |
-| | **TOTALE** | | **8** | |
+| 1 | Fondamenta | 1 | 0,5 | 🟡 seeded |
+| | **TOTALE** | | **0,5** | |
 
 <!-- Legenda: 🔲 planned (non ancora seminata) · 🟡 seeded (issue aperte su GitHub) · 🟢 done (Milestone GitHub chiusa) -->
 
 ## Dipendenze
 
 ```text
-1 (Il pannello dei contenuti)
- └→ nessuna milestone dopo: chiusa questa, la roadmap torna impalcatura per i progetti
+1 (Fondamenta)
+ └→ 2 (Le pagine della grafica approvata), da scrivere
 ```
 
-## Milestone 1 — Il pannello dei contenuti
+## Milestone 1 — Fondamenta
 
-**Fonte:** bespoke, dalla sonda di #289
-**GitHub Milestone:** #3 (https://github.com/Elia97/vetrina/milestone/3)
-**Fase 1** · **8 gg**
+**Fonte:** template foundations
+**GitHub Milestone:** #1 (https://github.com/Elia97/sito-personale/milestone/1)
+**Fase 1** · **0,5 gg**
 
-Il template ha un pannello dei contenuti suo: chi scrive entra con un link via email, modifica testi,
-immagini, liste e voci delle collection in moduli generati dagli schemi Zod, salva su un ramo
-`content/` con la GitHub App del sito e pubblica con una PR che si unisce da sola a CI verde. Il
-codice sta in un pacchetto npm con la sua repo interna, e ogni sito nato dal template lo ha da subito.
+Porta lo scaffold appena creato dai segnaposto a un progetto con la sua identità, deployabile,
+indicizzabile e capace di ricevere un contatto. Ogni progetto ne ha bisogno esattamente una volta,
+come **Milestone 1**: non si costruisce niente sopra uno scaffold che si chiama ancora
+`vetrina`.
 
-Le issue nascono nella repo del codice. Qui si seminano la 1.1, che crea la repo del pacchetto, e la
-1.6, che porta il pannello nel template; le voci 1.2–1.5 sono codice del pacchetto, e si seminano
-nella sua repo dalla roadmap che la 1.1 le dà. I generatori `gen:section` e `gen:collection` stanno
-in officina (`officina gen …`): la loro parte è lavoro di officina, e la 1.6 ne aspetta la release.
-Le 8 giornate sono della milestone intera, in tutte e tre le repo.
+L'ordine non è arbitrario: il sotto-task 1 rinomina il progetto a cui tutti gli altri si
+riferiscono, e il 2 rende verdi le preview, così i rimanenti si rivedono su un deploy vero invece
+che in locale.
 
-### L'esito della sonda
-
-La sonda, sul ramo `sonda/289-pannello-contenuti` che non entra in `main`, ha provato le due parti
-più rischiose su una repo di prova con una GitHub App installata sulla sola repo. Si procede con il
-pannello e non si torna a Keystatic: entrambe reggono, e i difetti trovati si correggono nel
-pacchetto.
-
-- **Il modulo dallo schema.** I campi nascono dallo schema Zod 4 della hero e da `common.ts`: testo,
-  area di testo, scelta, immagine, CTA e liste di oggetti con aggiungi, togli e riordina, con le
-  etichette da `.meta()`. L'Action valida con lo stesso schema, e un collegamento `javascript:` si
-  ferma lì.
-- **Il YAML.** Con l'API Document di `yaml` un file salvato senza modifiche resta identico byte per
-  byte. Il solo `toString()` della libreria non basta: normalizza gli spazi prima di un commento in
-  coda alla riga, quindi un valore cambiato si sostituisce nel testo originale al suo intervallo, e
-  un elemento di lista uguale a uno esistente ne riusa il nodo, altrimenti quello spostato prende le
-  virgolette del vicino.
-- **Il salvataggio con la GitHub App.** Il commit su `content/pannello` lo firma GitHub, con autore
-  il bot dell'App; un salvataggio sullo SHA superato torna 409 e il pannello lo rifiuta. Lo stesso
-  SHA, quello del blob di git, protegge anche la scrittura locale.
-- **Pubblica.** La PR aperta dall'App fa partire `ci` sull'evento `pull_request`, e l'unione
-  automatica in squash la unisce a CI verde, 62 secondi dopo Pubblica con una CI di 49; il ramo si
-  cancella all'unione. L'unione automatica si
-  fida solo delle regole del ramo: con il ruleset sospeso la PR si è unita subito, senza CI.
-- **In locale** il pannello scrive sui file solo da loopback, con il criterio del `loopback-guard`
-  dei siti con Keystatic: un host esterno o un `X-Forwarded-For` hanno 403, anche sull'Action.
-
-I tempi, misurati sull'orologio della sessione con l'agente: il modulo e la validazione 5 minuti, il
-YAML 2, il salvataggio locale e il loopback 4, il collaudo locale 2, la repo di prova e l'App 6, il
-salvataggio remoto, il 409 e Pubblica 7. Misurano la sonda, non la versione da consegnare: la stima
-qui sotto è a giudizio, come vuole la regola delle funzionalità con logica. Il salvataggio remoto
-dura 4,5 s il primo e 1–2,5 s la lettura della pagina.
+Le pagine della grafica approvata (P1–P8 e il menu, file Figma «portfolio — wireframe») non stanno
+qui: sono la Milestone 2, con il copy della home e la navigazione vera. Il pannello dei contenuti
+resta spento, senza le variabili `PANEL_*`: i testi si aggiornano nel codice.
 
 | Sotto-task | Issue |
 |---|---|
-| feat(panel): il pacchetto del pannello, con la sua repo interna | #291 |
-| feat(panel): il pannello nel template, con i generatori | #292 |
+| chore(scaffold): personalizza il template per Elia Zarantonello | #3 |
+| ci(ops): ambienti, secret e deploy da tag di release | #4 |
+| feat(ui): traduci il design approvato in token e primitive | #5 |
+| feat(seo): canonical, sitemap e dati strutturati per eliazarantonello.dev | #6 |
+| feat(forms): collega il form di contatto alla casella vera | #7 |
+| feat(ops): consenso, analytics e la CSP che li lascia passare | #8 |
+| fix(content): pagine legali, pagine d'errore e gli ultimi segnaposto | #9 |
 
-### 1.1 feat(panel): il pacchetto del pannello, con la sua repo interna
+### 1.1 chore(scaffold): personalizza il template per Elia Zarantonello
 
-Il codice della sonda diventa un pacchetto npm in una repo interna nuova, con le sue release:
-generatore dei campi, riscrittura del YAML, archivio locale e GitHub, pagina e Action.
+Il repo nasce da `Elia97/vetrina` e porta ancora i suoi segnaposto. Qui si sostituiscono:
+non si riscrive lo scaffold. La superficie completa è `README.md` § Cosa tocca il rebranding, che
+questa milestone divide fra i sotto-task 1, 3 e 7. Il dominio è `eliazarantonello.dev`, e i dati
+della persona sono quelli del piè di pagina approvato, non di un brief: «Elia Zarantonello ·
+sviluppatore web · Susegana (TV) · P. IVA 05606550266» e `email@eliazarantonello.dev`. Telefono e
+via non ci sono: si chiedono a Elia, o si tolgono dove il piè di pagina non li mostra.
+
+Qui si riattiva dependabot: è in pausa dalla creazione del repo
+(`open-pull-requests-limit: 0`) proprio fino a questo sotto-task.
 
 Checklist:
-- [x] La repo interna con CI, release e il pacchetto pubblicato
-- [x] Il confine degli errori per un'Action che riceve un `FormData`, come `defineSafeAction` per il JSON
-- [x] I test della sonda portati nel pacchetto, con il YAML identico byte per byte
-- [x] La roadmap del pacchetto con le voci 1.2–1.5 qui sotto, da seminare nella sua repo
+- [ ] `package.json#name` e `release-please-config.json` rinominati — il nome trapela nel changelog
+- [ ] `src/lib/site.ts`: nome, descrizione, CTA e legali; le voci di nav restano sulle pagine che esistono, perché `check:routes` rifiuta un link a una pagina che non c'è; `SITE.social`, che arriva vuoto, con i profili di Elia o lasciato vuoto di proposito
+- [ ] `src/lib/company.ts` completo con i dati della persona: alimenta la riga legale del footer, `/contatti` e il JSON-LD
+- [ ] `SITE_URL=https://eliazarantonello.dev` nell'ambiente di produzione di Vercel, da cui `src/lib/site-url.ts` ricava `SITE.url`, e il redirect da `www.eliazarantonello.dev` in `vercel.json`
+- [ ] `DEFAULT_LOCALE` in `src/lib/site.ts` e `i18n.locales` in `astro.config.mjs` corrispondono alle lingue del progetto; se non si parte dall'italiano, anche la chiave di `SITE.localeTags` e il dizionario `src/i18n/strings/it.ts`
+- [ ] `public/favicon.svg` e `public/favicon.ico` sostituiti, poi `pnpm gen:icons` rigenera le tre icone PNG del manifest
+- [ ] `public/og-default.png` sostituito (1200×630), con `SITE.defaultOgImageSize` e l'alt `seo.defaultOgImageAlt`
+- [ ] Dependabot riattivato (rimosse le tre righe `open-pull-requests-limit: 0`: sul gruppo `officina` e sulle due voci fuori dal gruppo)
+- [ ] `pnpm run ci` e `pnpm run build` verdi
 
-### 1.6 feat(panel): il pannello nel template, con i generatori
+### 1.2 ci(ops): ambienti, secret e deploy da tag di release
 
 dipende da: 1.1
 
-Aspetta anche le voci 1.3, 1.4, 1.5 e 1.7 nella repo del pacchetto (Elia97/pannello#6–#9), la 1.7
-con le voci delle collection, e la release di officina in cui `gen:section` e `gen:collection`
-scrivono le etichette in `.meta()` e registrano nel pannello ciò che generano.
-
-Il template dipende dal pacchetto, e porta dal suo lato ciò che il pacchetto non può cambiare: lo
-schema delle variabili, la CSP, la sitemap, le etichette degli schemi che ha già. Gli schemi usano lo
-schema dell'immagine esportato dal pacchetto (Elia97/pannello#7), con l'indirizzo Cloudinary e il
-testo alternativo dove serve, al posto di `image()` di Astro, che accetta solo file locali e che il
-generatore dei campi non riconosce.
+Sviluppo, preview e produzione su Vercel, CI su ogni PR, produzione che esce **solo da un tag di
+release**. Il cancello (`README.md` § Come nasce un progetto, passi 7–10) non è ancora fatto: qui
+si fa, con Elia per gli account — il riallineamento al template, `bootstrap-github.sh`, che su un
+repository privato chiede GitHub Pro, il progetto Vercel, i secret e `gh workflow enable
+release-please.yml` — e poi si verifica che la catena regga davvero.
+Senza `RELEASE_PLEASE_TOKEN` la release PR non riceve mai il check `ci` e non si può mergiare: è
+l'unico secret la cui assenza sembra che vada tutto bene.
 
 Checklist:
-- [x] Il pacchetto nel template, con le variabili d'ambiente nello schema di `astro:env`
-- [x] Le etichette in `.meta()` su tutti gli schemi seed, che oggi non ne hanno
-- [x] Gli schemi seed con lo schema dell'immagine del pacchetto al posto di `image()`, con il testo alternativo dove serve
-- [x] La CSP del sito che ammette Cloudinary
-- [x] Il pannello fuori dalla sitemap
-- [x] officina alla release con i generatori del pannello, provati su una sezione e una collection nuove
-- [x] La guida dei contenuti spiega il pannello, la GitHub App da creare per un sito e i suoi permessi
+- [ ] Il template riallineato (passo 7: si leggono le differenze, non si fa merge)
+- [ ] Release-please riacceso con `gh workflow enable release-please.yml`
+- [ ] Progetto Vercel collegato; `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` e `RELEASE_PLEASE_TOKEN` presenti (`gh secret list`)
+- [ ] Nessun *Ignored Build Step* impostato dalla dashboard di Vercel: lo dichiara `ignoreCommand` in `vercel.json`, e due fonti per la stessa regola divergono
+- [ ] `bash scripts/bootstrap-github.sh` rieseguito e verde (ruleset, squash-only, permessi Actions)
+- [ ] Un push su un branch produce un deploy di preview verde, uno su `main` no: la produzione esce dal tag
 
-### Le voci del pacchetto
+### 1.3 feat(ui): traduci il design approvato in token e primitive
 
-Seminate e chiuse nella repo del pacchetto, Elia97/pannello#5–#9, con la 1.7 delle voci delle
-collection: la loro forma finale sta nella roadmap del pacchetto.
+Il design system reso in codice. **Non è lavoro di design**: è la trasposizione di un design
+approvato in `src/styles/tokens.css` e nelle primitive di interfaccia. `tokens.css` è l'unico file
+che il rebranding tocca — i nomi semantici in `light.css` e `dark.css` restano come sono. La fonte
+è il kit «portfolio — kit» in Figma (D55), con la direzione «da frontiera» (D45); i gradini
+`brand-300`, `neutral-300` e `neutral-400` esistono già nel template, e qui prendono i valori del
+kit. Le misure dei titoli sono un tratto dell'identità (D40): dove i ruoli di `Heading` le
+rimpiccioliscono, vince il kit.
+
+Checklist:
+- [ ] Palette del brand in `src/styles/tokens.css`; `SITE.themeColor` uguale a `--background` nei due temi (lo verifica `src/styles/theme-color.test.ts`)
+- [ ] Webfont collegato con l'API font di Astro su `--font-stack-base` e `--font-stack-display`, se ce n'è uno
+- [ ] Primitive coerenti col design system, nessun valore fisso fuori dai token
+- [ ] Le animazioni rispettano `prefers-reduced-motion`
+- [ ] Chiaro e scuro verificati sulla chrome vera, non solo su una pagina di componenti
+
+### 1.4 feat(seo): canonical, sitemap e dati strutturati per eliazarantonello.dev
+
+dipende da: 1.1
+
+Head, canonical, Open Graph, sitemap, `robots.txt` e il JSON-LD che descrive questa attività
+specifica. I deploy di preview devono mantenere il loro `X-Robots-Tag: noindex`: una preview che si
+posiziona fa concorrenza alla produzione.
+
+Checklist:
+- [ ] Canonical assoluti coerenti con `SITE.url`
+- [ ] Open Graph con il vero `og-default.png` come fallback
+- [ ] `sitemap.xml` e `robots.txt` corretti per le lingue del progetto
+- [ ] JSON-LD `Person` coi dati di Elia: il sito porta il nome di una persona, non di un'azienda (D9), e `src/lib/seo/json-ld.ts` oggi costruisce solo `Organization` e `LocalBusiness`
+- [ ] `hreflang` reciproci con `x-default`, se il progetto è multilingua
+- [ ] `*.vercel.app` ancora in `noindex`
+
+### 1.5 feat(forms): collega il form di contatto alla casella vera
+
+dipende da: 1.2
+
+In sviluppo il form funziona senza configurazione, perché il fornitore non fa niente ma lo dice.
+Qui si fa spedire davvero. Verifica DKIM, SPF e DMARC del dominio mittente **prima** del go-live:
+senza, la produzione rifiuta di spedire per costruzione, e un record DNS mancante si manifesta come
+silenzio invece che come errore. Qui si collega l'invio; i campi del modulo guidato di P6 e lo
+stato di P7 sono della Milestone 2.
+
+Checklist:
+- [ ] Valori `CONTACT_*` impostati; `BREVO_API_KEY` impostata in locale e nel progetto Vercel (solo server)
+- [ ] Dominio mittente verificato in Brevo (DKIM, SPF, DMARC)
+- [ ] Rate limiting provato sulla preview deployata, non solo negli unit test
+- [ ] Un invio vero arriva in `email@eliazarantonello.dev`, e il reply-to è utilizzabile
+
+### 1.6 feat(ops): consenso, analytics e la CSP che li lascia passare
+
+dipende da: 1.2
+
+Niente parte finché non è configurato: senza variabili d'ambiente il sito non mostra nessun banner,
+non carica nessun tag e non scrive nessun cookie non essenziale. **La CSP non si tocca**: la policy
+si genera in fase di build da `src/lib/csp/directives.ts`, che contiene già gli host di GTM e
+iubenda, e `vercel.json` porta solo `frame-ancestors` — allargarla lì fa fallire
+`src/vercel-headers.test.ts`. Un fornitore in più va in `directives.ts`
+(`docs/guides/deploy-ops.md` § Tracciamento e Consent Mode v2). Il passo che si sbaglia è un altro:
+una variabile Sensitive arriva alla build come la stringa letterale `[SENSITIVE]`.
+
+Il portfolio misura le visite con GA4, dietro il consenso di iubenda (D62): l'account iubenda e il
+contenitore GTM li apre Elia.
+
+Checklist:
+- [ ] `PUBLIC_GTM_ID`, `PUBLIC_IUBENDA_SITE_ID`, `PUBLIC_IUBENDA_COOKIE_POLICY_ID` impostate come variabili **Plain**, mai Sensitive
+- [ ] Verificato su una preview, accettando e rifiutando, con GA4 Realtime e la console aperti: prima del consenso a Google non arriva niente, e la CSP non blocca nessuna richiesta
+- [ ] I default di Consent Mode v2 restano negati
+
+### 1.7 fix(content): pagine legali, pagine d'errore e gli ultimi segnaposto
+
+dipende da: 1.1, 1.6
+
+Gli ultimi segnaposto: il passaggio di `/privacy` e `/cookie-policy` dalle bozze segnaposto ai
+documenti ospitati, e le pagine d'errore. Il copy della home è P1, nella Milestone 2; i dati della
+persona li ha già scritti l'1.1. `termini` non ha un corrispettivo ospitato e resta dietro il suo avviso «da rivedere
+legalmente» finché qualcuno non lo rivede.
+
+Checklist:
+- [ ] Id delle policy iubenda impostati — `/privacy` e `/cookie-policy` risolvono ai documenti ospitati
+- [ ] `/termini` rivisto, o il suo avviso di bozza lasciato lì di proposito
+- [ ] Le pagine 404 e 500 parlano di questo progetto, non di un template
+- [ ] `pnpm run check:placeholders` pulito: un segnaposto rimasto in `site.ts`, `company.ts` o nei dizionari ferma il deploy di produzione

@@ -29,7 +29,7 @@ export default defineConfig({
       provider: fontProviders.google(),
       name: 'Inter',
       cssVariable: '--font-stack-base',
-      weights: [400, 500],
+      weights: [400, 500, 600],
       styles: ['normal'],
       fallbacks: ['system-ui', 'sans-serif'],
     },

@@ -1,7 +1,5 @@
 ---
-import { COMPANY } from '@/lib/company'
-
-const { streetAddress, postalCode, addressLocality, addressRegion } = COMPANY.address
+import { COMPANY, formatAddress } from '@/lib/company'
 ---
 
-{streetAddress}, {postalCode} {addressLocality} ({addressRegion})
+{formatAddress(COMPANY.address)}

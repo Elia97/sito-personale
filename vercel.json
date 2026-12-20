@@ -11,8 +11,8 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www\\.example\\.com" }],
-      "destination": "https://example.com/:path*",
+      "has": [{ "type": "host", "value": "www\\.eliazarantonello\\.dev" }],
+      "destination": "https://eliazarantonello.dev/:path*",
       "permanent": true
     }
   ],

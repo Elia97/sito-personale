@@ -20,7 +20,11 @@ const TRAIL = [
   { name: 'Privacy', url: '/privacy' },
 ]
 
-async function importWith(social: readonly { label: string; href: string }[], logo: string | null) {
+async function importWith(
+  social: readonly { label: string; href: string }[],
+  logo: string | null,
+  company: Partial<typeof COMPANY> = {},
+) {
   vi.resetModules()
   vi.doMock('@/lib/site', async (importOriginal) => {
     const actual = await importOriginal<typeof import('@/lib/site')>()
@@ -28,7 +32,7 @@ async function importWith(social: readonly { label: string; href: string }[], lo
   })
   vi.doMock('@/lib/company', async (importOriginal) => {
     const actual = await importOriginal<typeof import('@/lib/company')>()
-    return { COMPANY: { ...actual.COMPANY, logo } }
+    return { ...actual, COMPANY: { ...actual.COMPANY, logo, ...company } }
   })
   return import('@/lib/seo/json-ld')
 }
@@ -69,6 +73,28 @@ describe('buildOrganization', () => {
       name: COMPANY.legalName,
       url: SITE.url,
       address: { '@type': 'PostalAddress' },
+    })
+  })
+
+  it('porta il telefono solo se pubblicato, e omette i campi nulli dell’indirizzo', async () => {
+    const address = {
+      streetAddress: null,
+      postalCode: null,
+      addressLocality: 'Susegana',
+      addressRegion: 'TV',
+      addressCountry: 'IT',
+    }
+    const organization = (await importWith([], null, { phone: null, address })).buildOrganization()
+
+    const withPhone = (await importWith([], null, { phone: '+390438000000', address })).buildOrganization()
+
+    expect(withPhone).toMatchObject({ telephone: '+390438000000' })
+    expect(organization).not.toHaveProperty('telephone')
+    expect(organization.address).toEqual({
+      '@type': 'PostalAddress',
+      addressLocality: 'Susegana',
+      addressRegion: 'TV',
+      addressCountry: 'IT',
     })
   })
 })

@@ -1,16 +1,33 @@
+interface CompanyAddress {
+  streetAddress: string | null
+  postalCode: string | null
+  addressLocality: string
+  addressRegion: string
+  addressCountry: string
+}
+
 export const COMPANY = {
-  legalName: '<LEGAL_NAME>',
+  legalName: 'Elia Zarantonello',
   // E.164 senza spazi: un URI tel: non li ammette (RFC 3966).
-  phone: '+390000000000',
-  phoneDisplay: '+39 000 0000000',
-  email: 'info@example.com',
+  phone: null as string | null,
+  phoneDisplay: null as string | null,
+  email: 'email@eliazarantonello.dev',
   address: {
-    streetAddress: '<STREET>',
-    postalCode: '00000',
-    addressLocality: '<CITY>',
-    addressRegion: '<PROVINCE>',
+    streetAddress: null,
+    postalCode: null,
+    addressLocality: 'Susegana',
+    addressRegion: 'TV',
     addressCountry: 'IT',
-  },
-  vatNumber: '<VAT_NUMBER>',
+  } as CompanyAddress,
+  vatNumber: '05606550266',
   logo: null as string | null,
 } as const
+
+export function formatAddress({ streetAddress, postalCode, addressLocality, addressRegion }: CompanyAddress): string {
+  const locality = [postalCode, addressLocality].filter(Boolean).join(' ')
+  return [streetAddress, `${locality} (${addressRegion})`].filter(Boolean).join(', ')
+}
+
+export function postalAddressFields(address: CompanyAddress): Record<string, string> {
+  return Object.fromEntries(Object.entries(address).filter(([, value]) => value !== null)) as Record<string, string>
+}

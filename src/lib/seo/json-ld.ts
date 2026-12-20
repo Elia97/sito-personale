@@ -1,4 +1,4 @@
-import { COMPANY } from '@/lib/company'
+import { COMPANY, postalAddressFields } from '@/lib/company'
 import { SITE } from '@/lib/site'
 
 function absoluteUrl(path: string): string {
@@ -14,9 +14,9 @@ function companyFields() {
   return {
     name: COMPANY.legalName,
     url: SITE.url,
-    telephone: COMPANY.phone,
+    ...(COMPANY.phone ? { telephone: COMPANY.phone } : {}),
     email: COMPANY.email,
-    address: { '@type': 'PostalAddress', ...COMPANY.address },
+    address: { '@type': 'PostalAddress', ...postalAddressFields(COMPANY.address) },
     vatID: COMPANY.vatNumber,
     ...(SITE.social.length > 0 ? { sameAs: SITE.social.map(({ href }) => href) } : {}),
     ...(COMPANY.logo ? { logo: absoluteUrl(COMPANY.logo) } : {}),

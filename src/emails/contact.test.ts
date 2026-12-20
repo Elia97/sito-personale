@@ -80,8 +80,8 @@ describe('renderContactAutoreply', () => {
 
   it('signs with the site name', () => {
     const { subject, html } = renderContactAutoreply('info@example.com', DEFAULT_LOCALE)
-    expect(subject).toContain('<PROJECT_NAME>')
-    expect(html).toContain('&lt;PROJECT_NAME&gt;')
+    expect(subject).toContain(SITE.name)
+    expect(html).toContain(SITE.name)
   })
 
   it("prende oggetto, titolo e corpo dal dizionario, con l'indirizzo al posto del segnaposto", () => {

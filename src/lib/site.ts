@@ -3,7 +3,7 @@ import { SITE_URL } from './site-url.ts'
 export const DEFAULT_LOCALE = 'it'
 
 export const SITE = {
-  name: '<PROJECT_NAME>',
+  name: 'Elia Zarantonello',
   // Alimenta `site` in astro.config.mjs e ogni URL assoluto canonical/OG/hreflang.
   url: SITE_URL,
   defaultOgImage: '/og-default.png',
@@ -24,7 +24,10 @@ export const SITE = {
     { key: 'legal.privacy', href: '/privacy' },
     { key: 'legal.cookies', href: '/cookie-policy' },
   ],
-  social: [] as readonly { label: string; href: string }[],
+  social: [
+    { label: 'GitHub', href: 'https://github.com/Elia97' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/elia-zarantonello-b30aab268/' },
+  ] as readonly { label: string; href: string }[],
 } as const
 
 /** @public */

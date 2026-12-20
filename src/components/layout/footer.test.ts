@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { COMPANY } from '@/lib/company'
+import { COMPANY, formatAddress } from '@/lib/company'
 import { SITE, type Site } from '@/lib/site'
 
 import { it as dictionary } from '@/i18n/strings/it'
@@ -71,8 +71,7 @@ describe('footer.astro', () => {
 
   it('porta ragione sociale, sede e partita IVA da COMPANY', async () => {
     const text = ((await renderFooter()).body.textContent ?? '').replace(/\s+/g, ' ')
-    const { streetAddress, postalCode, addressLocality, addressRegion } = COMPANY.address
-    const address = `${streetAddress}, ${postalCode} ${addressLocality} (${addressRegion})`
+    const address = formatAddress(COMPANY.address)
 
     expect(text).toContain(`${COMPANY.legalName} · ${address} · ${dictionary['footer.vatNumber']} ${COMPANY.vatNumber}`)
   })

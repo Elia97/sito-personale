@@ -10,7 +10,7 @@ export const it = {
 
   'nav.home': 'Home',
   'nav.contact': 'Contatti',
-  'nav.cta': 'Contattaci',
+  'nav.cta': 'Scrivimi',
 
   'legal.privacy': 'Privacy',
   'legal.cookies': 'Cookie Policy',
@@ -84,9 +84,9 @@ export const it = {
   'email.autoreplyBody':
     'Abbiamo ricevuto la tua richiesta e ti ricontatteremo al più presto. Per qualsiasi urgenza puoi scriverci a {email}.',
 
-  'site.description': '<DESCRIPTION>',
+  'site.description': 'Siti e software su misura, dall’analisi alla messa online.',
 
-  'seo.defaultOgImageAlt': '<OG_IMAGE_ALT>',
+  'seo.defaultOgImageAlt': 'Elia Zarantonello, sviluppatore web — eliazarantonello.dev',
 
   'footer.legalHeading': 'Legale',
   'footer.allRightsReserved': 'Tutti i diritti riservati.',

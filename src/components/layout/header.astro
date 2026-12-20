@@ -30,7 +30,7 @@ const href = (path: string) => localizedHref(Astro.currentLocale, path)
 
 const headerClass = heroOverlay
   ? 'absolute inset-x-0 top-0 z-header'
-  : 'sticky top-0 z-header border-border/60 border-b bg-background/80 backdrop-blur-sm supports-backdrop-filter:bg-background/60'
+  : 'sticky top-0 z-header bg-background/80 backdrop-blur-sm supports-backdrop-filter:bg-background/60'
 
 const wordmarkClass = lightChrome ? 'text-white' : 'text-foreground'
 
@@ -38,16 +38,19 @@ const navLinkClass = lightChrome
   ? 'text-white/85 hover:text-white aria-[current]:text-white'
   : heroOverlay
     ? 'text-foreground/80 hover:text-foreground aria-[current]:text-foreground'
-    : 'text-muted-foreground hover:text-foreground aria-[current]:text-foreground'
+    : 'text-primary hover:text-foreground aria-[current]:text-primary'
 
-const controlClass = lightChrome ? 'text-white hover:text-white/80' : 'text-muted-foreground hover:text-foreground'
+const controlClass = lightChrome
+  ? 'text-white hover:text-white/80'
+  : 'text-foreground hover:mix:bg-foreground/10 hover:text-foreground'
+const toggleClass = lightChrome ? controlClass : 'text-primary hover:mix:bg-foreground/10 hover:text-primary'
 ---
 
 <header transition:name="site-header" class={cn('w-full', headerClass)}>
-  <Container class="flex h-16 items-center justify-between">
-    <a href={href('/')} class={cn('type-wordmark', wordmarkClass)}>{SITE.name}</a>
+  <Container class="flex items-center justify-between py-4 md:grid md:grid-cols-[1fr_auto_1fr] md:py-6">
+    <a href={href('/')} class={cn('type-wordmark justify-self-start', wordmarkClass)}>{SITE.name}</a>
 
-    <nav aria-label={t('a11y.primaryNav')} class="hidden items-center gap-6 md:flex">
+    <nav aria-label={t('a11y.primaryNav')} class="hidden items-center gap-8 md:flex">
       {
         SITE.nav.map((link) => (
           <NavLink
@@ -63,14 +66,16 @@ const controlClass = lightChrome ? 'text-white hover:text-white/80' : 'text-mute
       }
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-3 justify-self-end">
       <LanguageSwitcher {locales} prefetch={languagePrefetch} class="hidden md:flex" itemClass={navLinkClass} />
-      <ThemeToggle class={cn('hidden md:inline-flex', controlClass)} />
-      <Button as="a" href={href(SITE.cta.href)} size="sm" class="hidden md:inline-flex">{t(SITE.cta.key)}</Button>
+      <ThemeToggle class={cn('hidden md:inline-flex', toggleClass)} />
+      <Button as="a" href={href(SITE.cta.href)} variant="brand" size="xl" shape="pill" class="hidden px-8 md:inline-flex">
+        {t(SITE.cta.key)}
+      </Button>
       <Button
         type="button"
         variant="ghost"
-        size="icon-md"
+        size="icon-lg"
         data-mobile-nav-toggle
         aria-haspopup="dialog"
         aria-expanded="false"

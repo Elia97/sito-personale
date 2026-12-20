@@ -35,6 +35,7 @@ const TEXT_PAIRS = [
   ['warning', 'card'],
   // Il testo delle varianti di stato di alert.astro sta sul loro fondo `muted`.
   ['foreground', 'muted'],
+  ['foreground', 'field'],
 ] as const
 
 // WCAG 1.4.11, confini di un componente di interfaccia.
@@ -44,6 +45,9 @@ const UI_PAIRS = [
   ['input', 'card'],
   ['ring', 'background'],
   ['ring', 'card'],
+  ['input', 'field'],
+  // `brand-display` è solo testo grande, a cui la WCAG 1.4.3 chiede 3:1.
+  ['brand-display', 'background'],
   // Bordo e icona delle varianti di stato di alert.astro, sul loro fondo `muted`.
   ['destructive', 'muted'],
   ['success', 'muted'],

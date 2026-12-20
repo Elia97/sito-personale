@@ -1,7 +1,7 @@
 export const it = {
   'a11y.skipToContent': 'Salta al contenuto',
   'a11y.primaryNav': 'Navigazione principale',
-  'a11y.toggleTheme': 'Cambia tema',
+  'a11y.toggleTheme': 'Tema scuro',
   'a11y.openMenu': 'Apri menu',
   'a11y.closeMenu': 'Chiudi menu',
   'a11y.legalNav': 'Link legali',
@@ -12,8 +12,8 @@ export const it = {
   'nav.contact': 'Contatti',
   'nav.cta': 'Scrivimi',
 
-  'legal.privacy': 'Privacy',
-  'legal.cookies': 'Cookie Policy',
+  'legal.privacy': 'Privacy policy',
+  'legal.cookies': 'Cookie policy',
   'legal.cookiePreferences': 'Preferenze cookie',
   'legal.privacyDescription':
     'Informativa sul trattamento dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR).',
@@ -84,9 +84,8 @@ export const it = {
 
   'seo.defaultOgImageAlt': 'Elia Zarantonello, sviluppatore web — eliazarantonello.dev',
 
-  'footer.legalHeading': 'Legale',
-  'footer.allRightsReserved': 'Tutti i diritti riservati.',
-  'footer.vatNumber': 'P.IVA',
+  'footer.legalHeading': 'Note legali',
+  'footer.vatNumber': 'P. IVA',
 } as const
 
 export type UIKey = keyof typeof it

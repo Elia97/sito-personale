@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import process from 'node:process'
 import { describe, expect, it } from 'vitest'
@@ -20,5 +20,12 @@ describe('SITE.defaultOgImageSize', () => {
     const png = readFileSync(join(process.cwd(), 'public', SITE.defaultOgImage))
     // Nel PNG larghezza e altezza sono interi big-endian a 32 bit ai byte 16 e 20, dentro l'IHDR.
     expect({ width: png.readUInt32BE(16), height: png.readUInt32BE(20) }).toEqual(SITE.defaultOgImageSize)
+  })
+})
+
+describe('SITE.nav', () => {
+  it.each(SITE.nav.map((link): [string] => [link.href]))('%s ha la sua pagina in src/pages', (href) => {
+    const page = join(process.cwd(), 'src', 'pages', `${href === '/' ? 'index' : href.slice(1)}.astro`)
+    expect(existsSync(page), page).toBe(true)
   })
 })

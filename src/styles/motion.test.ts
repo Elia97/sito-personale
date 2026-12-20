@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 // Forma eseguibile di docs/guides/ui-components.md § Token di design: tokens.css è l'unico
 // foglio a cui è permesso scrivere per esteso una curva o una durata.
 
-const EFFECT_SHEETS = ['globals.css', 'light.css', 'dark.css'] as const
+const EFFECT_SHEETS = ['globals.css', 'light.css', 'dark.css', 'menu.css'] as const
 
 function read(file: string): string {
   return readFileSync(new URL(`./${file}`, import.meta.url), 'utf8')

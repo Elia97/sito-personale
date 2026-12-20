@@ -3,6 +3,7 @@
 @import "./light.css";
 @import "./dark.css";
 @import "./typography.css";
+@import "./menu.css";
 @import "./sources.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -91,6 +92,8 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-brand-display: var(--brand-display);
+  --color-ink: var(--ink);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -104,6 +107,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-field: var(--field);
 
   /* `--font-stack-*` è la `cssVariable` dei webfont registrati in astro.config.mjs: README.md § Aggiungere un webfont. */
   --font-sans: var(--font-stack-base, ui-sans-serif, system-ui, sans-serif);

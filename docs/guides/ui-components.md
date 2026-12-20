@@ -16,8 +16,12 @@ head).
   L'anello di focus ha un gradino per tema: `--brand-500` nel chiaro, `--brand-300` nello scuro,
   perché un colore di marchio che regge 3:1 sul fondo chiaro di solito non lo regge sull'isola
   scura. Accanto a `--primary`, che è il gradino più scuro della rampa, il ruolo `--brand`, con
-  `--brand-foreground`, porta il colore del marchio come riempimento: `--brand-700` nel chiaro e
-  `--brand-300` nello scuro, ed è la variante `brand` di `Button`. Quando il design chiede un altro ruolo, come un primario che non è il
+  `--brand-foreground`, porta il colore del marchio come riempimento: `--brand-700` nei due temi, con
+  il testo `--neutral-50`, ed è la variante `brand` di `Button`. Tre ruoli sono del portfolio:
+  `--ink`, il fondo delle sezioni d'inchiostro, `--neutral-950` nei due temi, che le sezioni usano
+  con la classe `dark` (`dark bg-ink`) perché nel tema scuro `--background` è `--neutral-900`;
+  `--brand-display`, la ruggine dei numeri grandi, `--brand-500` nello scuro, che regge solo il
+  testo grande; `--field`, il fondo dei campi di `Input`, `Textarea` e `Select`. Quando il design chiede un altro ruolo, come un primario che non è il
   gradino scuro della rampa o un fondo bianco al posto del quasi bianco, un derivato sposta quel
   ruolo su un altro gradino in `light.css` e `dark.css`, e le chiavi restano quelle. Non serve un
   foglio a parte: `src/styles/contrast.test.ts` legge proprio quei due fogli, e verifica le coppie
@@ -48,10 +52,9 @@ head).
   margine laterale, e `--container-max-width`, la larghezza massima, e li ridefinisce per breakpoint
   con `@variant sm` … `@variant 2xl`. La utility `container` di `globals.css`, che
   `Container` applica, li legge e sostituisce l'aggancio ai breakpoint del `container` di Tailwind.
-  I valori della base sono quelli di Tailwind: margine di 1rem, poi 1.5rem da `sm`, e larghezza
-  massima pari al breakpoint raggiunto. Un progetto che allinea il contenuto al proprio header
-  cambia quei valori in `tokens.css`, per esempio un margine di 20, 32, 48 e 80px con una sola
-  larghezza massima da `sm` in su. `src/styles/container.test.ts` verifica token e utility.
+  Nel portfolio i valori sono quelli della griglia della grafica: margine di 1.5rem, poi 2rem da
+  `md`; larghezza massima pari al breakpoint raggiunto fino a `lg`, e da `xl` 77rem, cioè 1232 px,
+  così a 1440 il contenuto parte a 136 px. `src/styles/container.test.ts` verifica token e utility.
 - **La tipografia di controlli, etichette e badge è un token come i colori.** `tokens.css` porta tre
   ruoli, `--control-*` per `Button`, `--label-*` per `Label` di `field/` e `--badge-*` per `Badge`,
   ciascuno con `font-family`, `font-weight`, `text-transform` e `letter-spacing`

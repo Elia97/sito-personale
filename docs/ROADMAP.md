@@ -30,7 +30,7 @@
 | # | Milestone | Fase | gg | Status |
 |---|---|:-:|:-:|---|
 | 1 | Fondamenta | 1 | 0,5 | 🟢 **done** — [milestone #1](https://github.com/Elia97/sito-personale/milestone/1), issue #3–#9 |
-| 2 | Le pagine della grafica approvata | 1 | 5,5 | 🟡 seeded |
+| 2 | Le pagine della grafica approvata | 1 | 5,5 | 🟢 **done** — [milestone #2](https://github.com/Elia97/sito-personale/milestone/2), issue #24–#32 e #36 |
 | | **TOTALE** | | **6** | |
 
 <!-- Legenda: 🔲 planned (non ancora seminata) · 🟡 seeded (issue aperte su GitHub) · 🟢 done (Milestone GitHub chiusa) -->
@@ -238,6 +238,7 @@ sotto-task aggiunge a `SITE.nav` la voce della pagina che porta.
 | feat(content): la pagina Software su misura | #30 |
 | feat(forms): Contatti e il messaggio inviato | #31 |
 | feat(ops): accendi il pannello dei contenuti | #32 |
+| feat(ui): il sipario fra le pagine | #36 |
 
 ### 2.1 feat(ui): testata, menu e piè di pagina della grafica
 

@@ -41,6 +41,7 @@ const t = useTranslations(Astro.currentLocale)
                   sizes="(min-width: 1280px) 760px, (min-width: 1024px) 60vw, 100vw"
                   loading={open ? 'eager' : 'lazy'}
                   class="relative"
+                  data-case-source
                 />
               </div>
               <Button
@@ -50,6 +51,7 @@ const t = useTranslations(Astro.currentLocale)
                 size="lg"
                 shape="pill"
                 data-magnetic
+                data-case-link
                 class="relative z-raised order-last w-full self-start md:w-auto md:px-8 lg:col-start-2 lg:row-start-5"
               >
                 <span data-magnetic-label class="inline-block">

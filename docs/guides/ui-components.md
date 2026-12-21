@@ -463,6 +463,33 @@ Regole che evitano che si rompa:
   `transition:animate="none"` di Astro aiuta: emette dentro `@layer astro`, che perde contro i
   selettori jolly non stratificati.
 
+### Il sipario e il passaggio al caso
+
+Fra le pagine il sito ha due transizioni, scelte da `src/lib/motion/page-transition.ts` e disegnate
+in `src/styles/page-transition.css`:
+
+- **La modalità si scrive sul documento nuovo.** Il router sostituisce gli attributi di `<html>` con
+  quelli della pagina in arrivo, e gli pseudo-elementi della transizione si stilano dopo lo scambio:
+  `astro:before-preparation` decide la modalità, `astro:before-swap` la scrive come
+  `data-page-transition` su `event.newDocument`, e la fine della transizione la toglie. Le regole
+  del foglio valgono solo con l'attributo, così non toccano le transizioni della lista dei lavori.
+- **`curtain`, su ogni navigazione**, cronologia compresa: `[data-page-curtain]` di
+  `src/components/layout/page-curtain.astro`, nascosto fuori dal sipario, prende il nome `curtain`
+  ed è solo nuovo. Sale, si ferma con il nome della pagina (la prop `curtain` di `MainLayout`, o il
+  titolo) e si apre verso l'alto, 700 ms in tutto. Tutte le altre immagini, vecchie e nuove, e i
+  loro gruppi cambiano di colpo a metà, a sipario chiuso.
+- **`case`, da «Leggi il caso» della voce aperta della lista** (`[data-case-link]` dentro
+  `[data-work-open]`), quando la figura si vede: la figura cliccata (`[data-case-source]`) prende
+  `case-figure` prima dell'istantanea vecchia, quella della testata del caso (`[data-case-figure]`)
+  lo prende dal foglio, e la luce (`[data-case-light]`) si accende in 600 ms. Testo e arredo sono
+  quelli nuovi dal primo fotogramma.
+- **Il foglio non sta in `main.css`**: lo adotta lo script come foglio costruito, solo dove ci sono le
+  view transition, perché serve solo quando il router naviga e non deve bloccare il primo rendering
+  (il tetto del CSS è in `rendering-performance.md`). Pesa sul JS di ogni rotta.
+- Con il movimento ridotto lo script non sceglie nessuna modalità, e la regola globale spegne le
+  animazioni del router: la pagina nuova compare e basta. Fuoco e annuncio restano di
+  `route-focus.ts` e del router; il nome nel sipario è `aria-hidden`.
+
 ## Primitive di interfaccia (`src/components/ui/`)
 
 File `.astro` nativi che usano le varianti di `cva` più `cn()` (`src/lib/utils.ts`, clsx e

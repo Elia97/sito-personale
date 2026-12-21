@@ -1,0 +1,96 @@
+/* Lo adotta src/lib/motion/page-transition.ts, che scrive data-page-transition sul documento nuovo (700 ms in tutto, D83). */
+:root[data-page-transition="curtain"] [data-page-curtain] {
+  display: flex;
+  view-transition-name: curtain;
+}
+
+:root[data-page-transition="curtain"]::view-transition-group(*) {
+  animation-duration: 700ms;
+  animation-timing-function: steps(2, jump-none);
+}
+
+:root[data-page-transition="curtain"]::view-transition-old(*) {
+  animation: page-hide 700ms steps(2, jump-none) both;
+}
+
+:root[data-page-transition="curtain"]::view-transition-new(*) {
+  animation: page-show 700ms steps(2, jump-none) both;
+}
+
+:root[data-page-transition="curtain"]::view-transition-group(curtain) {
+  z-index: 1;
+  animation: none;
+}
+
+:root[data-page-transition="curtain"]::view-transition-new(curtain) {
+  animation: curtain-sweep 700ms both;
+}
+
+:root[data-page-transition="case"] [data-case-figure] {
+  view-transition-name: case-figure;
+}
+
+:root[data-page-transition="case"] [data-case-light] {
+  view-transition-name: case-light;
+}
+
+:root[data-page-transition="case"]::view-transition-group(site-header),
+:root[data-page-transition="case"]::view-transition-group(site-footer) {
+  animation: none;
+}
+
+:root[data-page-transition="case"]::view-transition-old(root),
+:root[data-page-transition="case"]::view-transition-old(site-header),
+:root[data-page-transition="case"]::view-transition-old(site-footer) {
+  animation: none;
+  opacity: 0;
+}
+
+:root[data-page-transition="case"]::view-transition-new(root),
+:root[data-page-transition="case"]::view-transition-new(site-header),
+:root[data-page-transition="case"]::view-transition-new(site-footer) {
+  animation: none;
+}
+
+:root[data-page-transition="case"]::view-transition-group(case-figure) {
+  z-index: 1;
+  animation-duration: var(--duration-slower);
+  animation-timing-function: var(--ease-emphasized);
+}
+
+:root[data-page-transition="case"]::view-transition-old(case-figure),
+:root[data-page-transition="case"]::view-transition-new(case-figure) {
+  height: 100%;
+  animation-duration: var(--duration-slower);
+}
+
+:root[data-page-transition="case"]::view-transition-new(case-light) {
+  animation: page-show var(--duration-slower) ease-out both;
+}
+
+@keyframes page-hide {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-show {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes curtain-sweep {
+  from {
+    translate: 0 100%;
+    animation-timing-function: var(--ease-emphasized);
+  }
+  45%,
+  55% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  to {
+    translate: 0 -100%;
+  }
+}

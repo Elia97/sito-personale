@@ -20,7 +20,7 @@ const t = useTranslations(Astro.currentLocale)
 const content = await getHomepageSections(Astro.currentLocale)
 ---
 
-<MainLayout title={SITE.name} description={t('site.description')} jsonLd={[buildPerson(), buildWebSite()]}>
+<MainLayout curtain={t('nav.home')} title={SITE.name} description={t('site.description')} jsonLd={[buildPerson(), buildWebSite()]}>
   <Hero {...content.hero} />
   <Services {...content.services} />
   <Works {...content.works} />

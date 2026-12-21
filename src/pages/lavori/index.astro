@@ -27,7 +27,7 @@ const jsonLd = [
 ]
 ---
 
-<MainLayout {title} {description} canonicalPath="/lavori" {jsonLd}>
+<MainLayout curtain={t('nav.works')} {title} {description} canonicalPath="/lavori" {jsonLd}>
   <section class="pt-6 pb-14 md:pt-12 md:pb-38">
     <Container class="flex flex-col gap-4 md:gap-5">
       <p class="type-eyebrow eyebrow-size text-primary">{t('page.lavori.title')}</p>

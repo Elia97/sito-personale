@@ -27,7 +27,7 @@ const jsonLd = [
 ]
 ---
 
-<MainLayout {title} {description} canonicalPath="/come-lavoro" {jsonLd}>
+<MainLayout curtain={t('nav.process')} {title} {description} canonicalPath="/come-lavoro" {jsonLd}>
   <Hero {...content.hero} titleClass="md:max-w-none" />
   <Steps {...content.steps} />
   <LivePanel {...content.livePanel} />

@@ -1,0 +1,43 @@
+---
+import Contact from '@/components/agencies/contact.astro'
+import Hero from '@/components/agencies/hero.astro'
+import Steps from '@/components/homepage/steps.astro'
+import Features from '@/components/software/features.astro'
+import Situations from '@/components/software/situations.astro'
+import Works from '@/components/software/works.astro'
+
+import MainLayout from '@/layouts/main.astro'
+
+import { buildBreadcrumbList } from '@/lib/seo/json-ld'
+import { assertSituationWorks, getSoftwareSections } from '@/lib/software'
+import { getWorks } from '@/lib/works'
+
+import { localizedHref } from '@/i18n/href'
+import { useTranslations } from '@/i18n/translate'
+
+// @gen:software-imports (i generatori inseriscono i nuovi import SOPRA questa riga)
+
+const locale = Astro.currentLocale
+const t = useTranslations(locale)
+const title = t('page.softwareSuMisura.title')
+const description = t('page.softwareSuMisura.description')
+const content = await getSoftwareSections(locale)
+assertSituationWorks(content)
+const workTitles = Object.fromEntries((await getWorks()).map((work) => [work.id, work.data.title]))
+const jsonLd = [
+  buildBreadcrumbList([
+    { name: t('nav.home'), url: localizedHref(locale, '/') },
+    { name: t('nav.software'), url: localizedHref(locale, '/software-su-misura') },
+  ]),
+]
+---
+
+<MainLayout {title} {description} canonicalPath="/software-su-misura" {jsonLd}>
+  <Hero {...content.hero} />
+  <Situations {...content.situations} {workTitles} />
+  <Works {...content.works} />
+  <Steps {...content.steps} />
+  <Features {...content.features} />
+  <Contact {...content.contact} />
+  {/* @gen:software-sections */}
+</MainLayout>

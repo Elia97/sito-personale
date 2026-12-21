@@ -1,14 +1,20 @@
 ---
+import { cn } from '@/lib/utils'
+
 interface Props {
   kind: string
   title: string
+  class?: string
 }
 
-const { kind, title } = Astro.props
+const { kind, title, class: className } = Astro.props
 ---
 
 <div
-  class="@container flex size-full flex-col gap-[4.4cqw] bg-(--neutral-50) px-[7.3cqw] pt-[6.6cqw] pb-[7.3cqw] text-(--brand-900)"
+  class={cn(
+    '@container flex size-full flex-col gap-[4.4cqw] bg-(--neutral-50) px-[7.3cqw] pt-[6.6cqw] pb-[7.3cqw] text-(--brand-900)',
+    className,
+  )}
 >
   <p class="font-mono text-[4.4cqw] leading-[5.85cqw] uppercase">{kind}</p>
   <p class="font-display font-bold text-[8.8cqw] leading-[11cqw]">{title}</p>

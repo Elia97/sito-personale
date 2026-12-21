@@ -12,6 +12,7 @@ export const it = {
   'nav.works': 'Lavori',
   'nav.agencies': 'Per le agenzie',
   'nav.process': 'Come lavoro',
+  'nav.software': 'Software e gestionali su misura',
   'nav.contact': 'Contatti',
   'nav.cta': 'Scrivimi',
 
@@ -123,6 +124,10 @@ export const it = {
   'page.comeLavoro.title': 'Come lavoro, e quanto costa un sito web',
   'page.comeLavoro.description':
     'Quanto costa un sito o un gestionale su misura: come arrivo alla stima a giornate, scritta prima di cominciare, e che cosa succede dopo.',
+  'page.softwareSuMisura.title': 'Software e gestionali su misura',
+  'page.softwareSuMisura.description':
+    'Quando il lavoro passa da fogli Excel e copie a mano: un gestionale fatto per la tua azienda, dall’analisi alla messa online.',
+  'situations.match': 'Sotto si accende {work}',
   'livePanel.label': 'Il tuo pannello · nuovo articolo',
   'livePanel.titleField': "Titolo dell'articolo",
   'livePanel.textField': 'Testo',

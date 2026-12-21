@@ -11,6 +11,8 @@ import { servicesSectionSchema } from '@/lib/schemas/homepage/services'
 import { stepsSectionSchema } from '@/lib/schemas/homepage/steps'
 import { worksSectionSchema } from '@/lib/schemas/homepage/works'
 import { livePanelSectionSchema } from '@/lib/schemas/process/live-panel'
+import { featuresSectionSchema } from '@/lib/schemas/software/features'
+import { situationsSectionSchema } from '@/lib/schemas/software/situations'
 
 export const pages = definePanelPages({
   homepage: {
@@ -49,6 +51,25 @@ export const pages = definePanelPages({
         schema: livePanelSectionSchema(),
       },
       contact: { title: 'Banner finale', file: 'src/content/process/contact.yml', schema: contactSectionSchema() },
+    },
+  },
+  software: {
+    title: 'Software su misura',
+    sections: {
+      hero: { title: 'Testata', file: 'src/content/software/hero.yml', schema: agenciesHeroSectionSchema() },
+      situations: {
+        title: 'Quando serve',
+        file: 'src/content/software/situations.yml',
+        schema: situationsSectionSchema(),
+      },
+      works: { title: 'I lavori', file: 'src/content/software/works.yml', schema: worksSectionSchema() },
+      steps: { title: 'Come si comincia', file: 'src/content/software/steps.yml', schema: stepsSectionSchema() },
+      features: {
+        title: 'Che cosa ti resta',
+        file: 'src/content/software/features.yml',
+        schema: featuresSectionSchema(),
+      },
+      contact: { title: 'Banner finale', file: 'src/content/software/contact.yml', schema: contactSectionSchema() },
     },
   },
 })

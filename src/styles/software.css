@@ -1,0 +1,49 @@
+.situation-button {
+  color: var(--foreground);
+  transition: color 150ms;
+  &:hover {
+    color: var(--primary);
+  }
+  html:not(.js) & {
+    pointer-events: none;
+  }
+}
+
+.situation:has(.situation-button:focus-visible) {
+  border-radius: var(--radius-md);
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.situation[data-chosen] .situation-button {
+  color: var(--primary);
+}
+
+[data-has-choice] .situation:not([data-chosen]),
+.situations-work[data-dimmed] {
+  opacity: 0.3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .situation,
+  .situations-work {
+    transition: opacity 300ms;
+  }
+}
+
+@media (width < 48rem) {
+  .js .situation:not([data-chosen]) .situation-text {
+    display: none;
+  }
+}
+
+.software-work-thumb {
+  aspect-ratio: 300 / 140;
+  @media (width >= 48rem) {
+    aspect-ratio: 357 / 200;
+  }
+}
+
+.software-work-link:hover {
+  color: var(--primary);
+}

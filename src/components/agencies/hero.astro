@@ -1,12 +1,15 @@
 ---
+import Button from '@/components/ui/button.astro'
 import Container from '@/components/ui/container.astro'
 
 import type { AgenciesSections } from '@/lib/agencies'
 import { cn } from '@/lib/utils'
 
+import { ctaHref } from '@/i18n/href'
+
 type Props = AgenciesSections['hero'] & { titleClass?: string }
 
-const { eyebrow, title, subtitle, titleClass } = Astro.props
+const { eyebrow, title, subtitle, button, titleClass } = Astro.props
 ---
 
 <section class="pt-6 pb-14 md:pt-12 md:pb-20">
@@ -14,5 +17,21 @@ const { eyebrow, title, subtitle, titleClass } = Astro.props
     {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
     <h1 class={cn('type-heading-display heading-size-display max-w-225 text-foreground', titleClass)}>{title}</h1>
     {subtitle && <p class="max-w-180 text-lg text-muted-foreground md:text-xl">{subtitle}</p>}
+    {
+      button && (
+        <Button
+          as="a"
+          href={ctaHref(Astro.currentLocale, button.url)}
+          size="lg"
+          shape="pill"
+          data-magnetic
+          class="w-full self-start md:w-auto md:px-8"
+        >
+          <span data-magnetic-label class="inline-block">
+            {button.label}
+          </span>
+        </Button>
+      )
+    }
   </Container>
 </section>

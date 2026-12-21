@@ -1,0 +1,21 @@
+section: situations
+eyebrow: Quando serve
+title: Ti riconosci in una di queste?
+hint: 'Scegline una: sotto si accende il lavoro che le risponde'
+items:
+  - title: I fogli Excel non tornano
+    text: Gli stessi dati stanno in più file, e ogni mese qualcuno li rimette d’accordo a mano.
+  - title: Le prenotazioni arrivano da più parti
+    text: 'Portali, email e telefono: le disponibilità si allineano a mano, e un errore costa una prenotazione doppia.'
+    work: buondy
+  - title: Copi i dati da un programma all’altro
+    text: Il gestionale c’è, ma per il sito o per i clienti i dati si ricopiano ogni volta.
+    work: pmli
+  - title: Un controllo che si ripete ogni settimana
+    text: Lo stesso giro su un portale o su un file, a mano, per trovare che cosa è cambiato.
+    work: abc-monitor
+empty:
+  text: 'Per questa non ho ancora un lavoro da mostrare:'
+  link:
+    label: scrivimi
+    url: /contatti

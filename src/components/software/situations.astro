@@ -1,0 +1,63 @@
+---
+import Container from '@/components/ui/container.astro'
+
+import type { SoftwareSections } from '@/lib/software'
+
+import { ctaHref } from '@/i18n/href'
+import { useTranslations } from '@/i18n/translate'
+
+import '@/styles/software.css'
+
+type Props = SoftwareSections['situations'] & { workTitles: Readonly<Record<string, string>> }
+
+const { eyebrow, title, hint, items, empty, workTitles } = Astro.props
+const t = useTranslations(Astro.currentLocale)
+---
+
+<section data-situations aria-labelledby="software-situations-title" class="bg-background py-14 md:py-30">
+  <Container class="flex flex-col gap-6 md:gap-12">
+    <div class="flex flex-col gap-2.5 md:gap-4">
+      {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
+      <h2 id="software-situations-title" class="type-heading heading-size-h1 text-foreground">
+        {title}
+      </h2>
+      <p aria-live="polite" class="font-mono text-primary text-xs uppercase">
+        <span data-situations-hint="default">{hint}</span>
+        <span data-situations-hint="match" data-template={t('situations.match')} hidden></span>
+        <span data-situations-hint="empty" hidden>
+          {empty.text}{' '}
+          <a href={ctaHref(Astro.currentLocale, empty.link.url)} class="underline underline-offset-4">
+            {empty.link.label}
+          </a>
+        </span>
+      </p>
+    </div>
+
+    <ul class="grid gap-6 md:grid-cols-4 md:gap-12">
+      {
+        items.map((item) => (
+          <li data-situation class="situation relative flex flex-col gap-2 md:gap-5">
+            <h3 class="type-heading heading-size-h3">
+              <button
+                type="button"
+                aria-pressed="false"
+                data-situation-work={item.work}
+                data-situation-work-title={item.work ? workTitles[item.work] : undefined}
+                class="situation-button cursor-pointer text-left outline-none after:absolute after:inset-0 after:content-['']"
+              >
+                {item.title}
+              </button>
+            </h3>
+            <p class="situation-text text-muted-foreground">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>
+
+<script>
+  import { bindSituations } from '@/lib/motion/situations'
+
+  bindSituations()
+</script>

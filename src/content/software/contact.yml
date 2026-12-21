@@ -1,0 +1,6 @@
+section: contact
+title: Hai un lavoro che si fa ancora a mano?
+text: 'Scrivimi come lo fai oggi: ti rispondo entro un giorno lavorativo.'
+action:
+  label: Scrivimi
+  url: /contatti

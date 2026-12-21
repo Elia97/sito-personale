@@ -8,37 +8,9 @@ import { useTranslations } from '@/i18n/translate'
 const t = useTranslations(Astro.currentLocale)
 ---
 
-<div class="grid gap-4 sm:grid-cols-2">
-  <Field>
-    <FieldLabel for="firstName" required>{t('contact.firstName')}</FieldLabel>
-    <Input
-      id="firstName"
-      type="text"
-      name="firstName"
-      autocomplete="given-name"
-      maxlength="100"
-      required
-      {...fieldErrorAttributes('firstName')}
-    />
-    <FieldError field="firstName" />
-  </Field>
-  <Field>
-    <FieldLabel for="lastName" required>{t('contact.lastName')}</FieldLabel>
-    <Input
-      id="lastName"
-      type="text"
-      name="lastName"
-      autocomplete="family-name"
-      maxlength="100"
-      required
-      {...fieldErrorAttributes('lastName')}
-    />
-    <FieldError field="lastName" />
-  </Field>
-</div>
-
 <Field>
   <FieldLabel for="email" required>{t('contact.email')}</FieldLabel>
+  {/* Il `pattern` vuole il punto dopo la chiocciola, come z.email() in src/lib/forms/form-fields.ts: type="email" da solo accetta nome@dominio. */}
   <Input
     id="email"
     type="email"
@@ -47,8 +19,26 @@ const t = useTranslations(Astro.currentLocale)
     spellcheck="false"
     autocapitalize="none"
     maxlength="254"
+    pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+    placeholder={t('contact.emailPlaceholder')}
     required
+    data-error-missing={t('forms.error.emailRequired')}
+    data-error-invalid={t('forms.error.emailInvalid')}
     {...fieldErrorAttributes('email')}
   />
   <FieldError field="email" />
+</Field>
+
+<Field>
+  <FieldLabel for="name">{t('contact.name')}</FieldLabel>
+  <Input
+    id="name"
+    type="text"
+    name="name"
+    autocomplete="name"
+    maxlength="100"
+    placeholder={t('contact.namePlaceholder')}
+    {...fieldErrorAttributes('name')}
+  />
+  <FieldError field="name" />
 </Field>

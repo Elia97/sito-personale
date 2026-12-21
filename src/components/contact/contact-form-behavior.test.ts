@@ -7,10 +7,12 @@ import { HONEYPOT_FIELD } from '@/lib/forms/honeypot'
 function renderForm(): HTMLFormElement {
   document.body.innerHTML = `
     <form data-contact-form data-locale="en">
-      <input name="firstName" value="Ada" />
-      <input name="lastName" value="Lovelace" />
-      <input name="email" value="ada@example.test" />
+      <select name="projectType"><option value="app" selected>App</option></select>
+      <select name="audience"><option value="agency" selected>Agenzia</option></select>
+      <select name="timing"><option value="later" selected>Dopo</option></select>
       <textarea name="message">Ciao</textarea>
+      <input name="email" value="ada@example.test" />
+      <input name="name" value="Ada" />
       <input type="checkbox" name="consent" checked />
       <input name="${HONEYPOT_FIELD}" value="" />
       <button type="submit">Invia</button>
@@ -49,10 +51,12 @@ describe('contact form payload', () => {
     const payload = await submitAndCapture()
 
     expect(payload).toMatchObject({
-      firstName: 'Ada',
-      lastName: 'Lovelace',
-      email: 'ada@example.test',
+      projectType: 'app',
+      audience: 'agency',
+      timing: 'later',
       message: 'Ciao',
+      email: 'ada@example.test',
+      name: 'Ada',
     })
   })
 

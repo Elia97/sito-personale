@@ -293,8 +293,8 @@ le CTA dei contenuti (l'hero, `cta-banner`, le sezioni di `gen:section`) si loca
 esterno restano come sono.
 
 L'identità legale viene invece da `src/lib/company.ts` (`COMPANY`): la riga in fondo al footer porta
-ragione sociale, sede e partita IVA, e i recapiti di `/contatti` portano telefono, email e sede.
-L'indirizzo in una riga lo rende `src/components/layout/company-address.astro` in entrambi i posti.
+ragione sociale, sede e partita IVA, resa in una riga da `src/components/layout/company-address.astro`,
+e il blocco accanto al modulo di `/contatti` porta l'email, con il bottone che la copia negli appunti.
 Il telefono sta in E.164 in `phone`, per `tel:` e per il JSON-LD, e nella forma che si legge in
 `phoneDisplay`.
 

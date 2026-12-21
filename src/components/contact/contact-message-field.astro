@@ -10,6 +10,13 @@ const t = useTranslations(Astro.currentLocale)
 
 <Field>
   <FieldLabel for="message">{t('contact.message')}</FieldLabel>
-  <Textarea id="message" name="message" rows={4} maxlength="2000" {...fieldErrorAttributes('message')} />
+  <Textarea
+    id="message"
+    name="message"
+    rows={3}
+    maxlength="2000"
+    placeholder={t('contact.messagePlaceholder')}
+    {...fieldErrorAttributes('message')}
+  />
   <FieldError field="message" />
 </Field>

@@ -62,7 +62,7 @@ describe('il trigger torna valido con il select', () => {
     trigger().click()
     listbox().querySelector<HTMLElement>('[data-value="consulenza"]')?.click()
 
-    expect(trigger().hasAttribute('aria-invalid')).toBe(false)
+    expect(trigger().getAttribute('aria-invalid')).toBe('false')
   })
 
   it('non su un change che lascia il campo vuoto', async () => {

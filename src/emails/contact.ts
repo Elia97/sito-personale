@@ -5,18 +5,18 @@ import { SITE } from '@/lib/site'
 import { localeName, pageLocales } from '@/i18n/locales'
 import { useTranslations } from '@/i18n/translate'
 
-function fullName(request: ContactRequest): string {
-  return [request.firstName, request.lastName].filter(Boolean).join(' ').trim()
-}
-
 export function renderContactNotification(request: ContactRequest): {
   subject: string
   html: string
 } {
   const t = useTranslations()
-  const who = fullName(request) || request.email
+  const who = request.name || request.email
+  const projectType = t(`contact.projectType.${request.projectType}`)
   const rows = [
-    detailRow(t('email.nameLabel'), fullName(request)),
+    detailRow(t('email.projectTypeLabel'), projectType),
+    detailRow(t('email.audienceLabel'), request.audience && t(`contact.audience.${request.audience}`)),
+    detailRow(t('email.timingLabel'), request.timing && t(`contact.timing.${request.timing}`)),
+    detailRow(t('email.nameLabel'), request.name),
     detailRow(t('email.emailLabel'), request.email),
     detailRow(t('email.localeLabel'), pageLocales().length > 1 ? localeName(request.locale) : ''),
     detailRow(t('email.messageLabel'), request.message),
@@ -25,7 +25,7 @@ export function renderContactNotification(request: ContactRequest): {
     t('email.notificationHeading'),
     `<table role="presentation" style="width:100%;border-collapse:collapse">${rows}</table>`,
   )
-  return { subject: `[${SITE.name}] ${t('email.notificationSubject')} — ${who}`, html }
+  return { subject: `[${SITE.name}] ${t('email.notificationSubject')}: ${projectType} — ${who}`, html }
 }
 
 export function renderContactAutoreply(

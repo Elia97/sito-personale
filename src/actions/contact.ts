@@ -1,6 +1,7 @@
 import { ActionError } from 'astro:actions'
 import { CONTACT_FROM_EMAIL, CONTACT_FROM_NAME, CONTACT_TO_EMAIL } from 'astro:env/server'
 
+import { COMPANY } from '@/lib/company'
 import { type ContactRequest, contactAttributes, contactSchema, leadRecoveryRecord } from '@/lib/contact'
 import { defineSafeAction } from '@/lib/forms/action-boundary'
 import { type BrevoResult, sendTransactionalEmail, upsertContact } from '@/lib/vendor/brevo'
@@ -16,13 +17,12 @@ const sender = { email: CONTACT_FROM_EMAIL, name: CONTACT_FROM_NAME }
 function sendContactEmails(input: ContactRequest): Promise<[BrevoResult, BrevoResult, BrevoResult]> {
   const notify = renderContactNotification(input)
   const auto = renderContactAutoreply(CONTACT_TO_EMAIL, input.locale)
-  const replyToName = [input.firstName, input.lastName].filter(Boolean).join(' ')
 
   return Promise.all([
     sendTransactionalEmail({
       to: [{ email: CONTACT_TO_EMAIL, name: CONTACT_FROM_NAME }],
       sender,
-      replyTo: replyToName ? { email: input.email, name: replyToName } : { email: input.email },
+      replyTo: input.name ? { email: input.email, name: input.name } : { email: input.email },
       subject: notify.subject,
       htmlContent: notify.html,
       tags: ['contact'],
@@ -51,7 +51,7 @@ function reportContactResults(
     console.error('[contact] lead-recovery', JSON.stringify(leadRecoveryRecord(input)))
     throw new ActionError({
       code: 'BAD_GATEWAY',
-      message: useTranslations(input.locale)('forms.action.sendFailed'),
+      message: useTranslations(input.locale)('forms.action.sendFailed').replace('{email}', COMPANY.email),
     })
   }
   if (!autoreplied.ok) {

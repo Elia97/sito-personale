@@ -36,7 +36,7 @@
   --field: var(--neutral-950);
 
   --control-outline-border-color: var(--border);
-  --field-focus-border-color: var(--input);
-  --field-focus-shadow: 0 0 0 2px var(--ring);
+  --field-focus-border-color: var(--ring);
+  --field-focus-shadow: 0 0 0 1px var(--ring), 0 0 0 5px color-mix(in oklab, var(--ring) 18%, transparent);
   --eyebrow-color: var(--primary);
 }

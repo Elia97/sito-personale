@@ -191,8 +191,7 @@ template derivato con il cherry-pick.
   nel foglio di ogni pagina: insieme a `chrome.ts` il derivato aggiunge in coda a
   `src/styles/sources.css` una riga per file, `@source not "../components/layout/header.astro";`,
   e così per `footer.astro`, `mobile-nav.astro`, `language-switcher.astro` e `nav-link.astro`.
-  `skip-link.astro` e `company-address.astro` restano nella scansione: li montano anche
-  `main.astro` e `contact-details.astro`.
+  `skip-link.astro` resta nella scansione: lo monta anche `main.astro`.
 - **CSP a richiesta**: `src/middleware.ts` scrive la policy nell'HTML di ogni pagina con
   `prerender = false`, sugli script che porta. Una pagina nuova non aggiunge niente
   (`docs/guides/deploy-ops.md` § Content-Security-Policy).

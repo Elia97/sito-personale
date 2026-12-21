@@ -89,6 +89,22 @@ describe('bindSteps — initial state', () => {
     expect(part(root, '[data-steps-status]').textContent).toBe('Passo 2 di 3')
   })
 
+  it('dice «adesso» solo sul passo in cui si è, e il passo semplice sugli altri', () => {
+    const root = renderSteps(
+      STEPS.replace(
+        'data-template="Passo {current} di {total}"',
+        'data-template="Passo {current} di {total}" data-template-now="Adesso · passo {current} di {total}" data-now="0"',
+      ),
+    )
+    const status = part(root, '[data-steps-status]')
+
+    expect(status.textContent).toBe('Adesso · passo 1 di 3')
+    part(root, '#t2').click()
+    expect(status.textContent).toBe('Passo 2 di 3')
+    part(root, '#t1').click()
+    expect(status.textContent).toBe('Adesso · passo 1 di 3')
+  })
+
   it('leaves a status without a template as the markup wrote it', () => {
     const root = renderSteps(STEPS.replace(' data-template="Passo {current} di {total}"', ''))
 

@@ -1,20 +1,19 @@
 ---
 import Button from '@/components/ui/button.astro'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 
+import { COMPANY } from '@/lib/company'
+
+import { localizedHref } from '@/i18n/href'
 import { useTranslations } from '@/i18n/translate'
 
 import ContactFormFields from './contact-form-fields.astro'
 
-const t = useTranslations(Astro.currentLocale)
+const locale = Astro.currentLocale
+const t = useTranslations(locale)
 ---
 
-<Card class="p-6 sm:p-8">
-  <CardHeader>
-    <CardTitle as="h2" class="text-2xl">{t('contact.formTitle')}</CardTitle>
-    <CardDescription as="p">{t('contact.formIntro')}</CardDescription>
-    <CardDescription as="p" class="text-xs">{t('contact.requiredHint')}</CardDescription>
-  </CardHeader>
+<div class="flex flex-col gap-4">
+  <p class="text-foreground text-xs">{t('contact.requiredHint')}</p>
 
   {/* novalidate: i fumetti del browser segnalano prima che lo schema giri e non impostano
       aria-invalid — il gate unico è src/lib/contact.ts. */}
@@ -22,34 +21,42 @@ const t = useTranslations(Astro.currentLocale)
     novalidate
     method="post"
     data-contact-form
-    data-locale={Astro.currentLocale}
+    data-locale={locale}
+    data-sent-url={localizedHref(locale, '/contatti/inviato')}
     data-i18n-sending={t('contact.sending')}
     data-i18n-submit={t('contact.submit')}
     data-i18n-generic-error={t('contact.genericFieldError')}
-    data-i18n-send-failed={t('contact.error')}
-    data-i18n-success={t('contact.success')}
+    data-i18n-send-failed={t('contact.error').replace('{email}', COMPANY.email)}
+    class="flex flex-col gap-4"
   >
-    <CardContent class="flex flex-col gap-4 pt-6">
-      <ContactFormFields />
-    </CardContent>
+    <ContactFormFields />
 
-    <CardFooter class="flex flex-col gap-3 pt-2">
-      <p data-form-success role="status" class="w-full font-medium text-success text-sm empty:sr-only"></p>
-      <p data-form-error role="alert" class="w-full font-medium text-destructive text-sm empty:sr-only"></p>
+    <p data-form-success role="status" class="font-medium text-sm text-success empty:sr-only"></p>
+    <p
+      data-form-error
+      role="alert"
+      class="rounded-md border border-destructive bg-secondary px-4 py-3 text-foreground text-sm leading-relaxed empty:sr-only"
+    >
+    </p>
+    <p data-field-announcer aria-live="polite" class="sr-only"></p>
 
-      <noscript>
-        <p class="w-full text-muted-foreground text-sm">{t('contact.noscript')}</p>
-      </noscript>
-      <Button type="submit" class="w-full" disabled>{t('contact.submit')}</Button>
-    </CardFooter>
+    <noscript>
+      <p class="text-muted-foreground text-sm">{t('contact.noscript')}</p>
+    </noscript>
+    <Button type="submit" variant="brand" size="lg" shape="pill" data-magnetic class="w-full" disabled>
+      <span data-magnetic-label class="inline-block">{t('contact.submit')}</span>
+    </Button>
+    <p class="text-center text-muted-foreground">{t('contact.responseTime')}</p>
   </form>
-</Card>
+</div>
 
 <script>
   import { initFormBotId } from '@/components/forms/botid'
 
+  import { bindContactFieldChecks } from './contact-field-check'
   import { bindContactForm } from './contact-form-behavior'
 
   initFormBotId()
   bindContactForm()
+  bindContactFieldChecks()
 </script>

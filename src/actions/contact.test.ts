@@ -13,6 +13,7 @@ import {
 } from '@test/helpers/actions'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { COMPANY } from '@/lib/company'
 import { SITE } from '@/lib/site'
 
 import { it as dictionary } from '@/i18n/strings/it'
@@ -56,7 +57,7 @@ describe('contact handler', () => {
     const error = await rejectionOf(handleContact(CONTACT_INPUT, CLIENT))
 
     expect(error.code).toBe('BAD_GATEWAY')
-    expect(error.message).toBe(dictionary['forms.action.sendFailed'])
+    expect(error.message).toBe(dictionary['forms.action.sendFailed'].replace('{email}', COMPANY.email))
     expect(consoleError).toHaveBeenCalledWith('[contact] notification failed:', KO_ERROR)
   })
 
@@ -88,7 +89,9 @@ describe('la lingua del payload', () => {
     const subjectOf = (tag: string) =>
       brevoMock.sendTransactionalEmail.mock.calls.find((call) => call[0].tags?.includes(tag))?.[0].subject
     expect(subjectOf('autoreply')).toBe(`${useTranslations('en')('email.autoreplySubject')} — ${SITE.name}`)
-    expect(subjectOf('contact')).toBe(`[${SITE.name}] ${dictionary['email.notificationSubject']} — Mario Rossi`)
+    expect(subjectOf('contact')).toBe(
+      `[${SITE.name}] ${dictionary['email.notificationSubject']}: ${dictionary['contact.projectType.site']} — Mario Rossi`,
+    )
   })
 
   it('riporta un invio fallito nella lingua del payload', async () => {
@@ -98,7 +101,7 @@ describe('la lingua del payload', () => {
 
     const error = await rejectionOf(handleContact({ ...CONTACT_INPUT, locale: 'en' }, CLIENT))
 
-    expect(error.message).toBe(useTranslations('en')('forms.action.sendFailed'))
+    expect(error.message).toBe(useTranslations('en')('forms.action.sendFailed').replace('{email}', COMPANY.email))
   })
 })
 
@@ -114,9 +117,9 @@ describe('lead recovery', () => {
     expect(recovery).toBeDefined()
     const record = JSON.parse(String(recovery?.[1]))
     expect(record).toEqual({
-      firstName: CONTACT_INPUT.firstName,
-      lastName: CONTACT_INPUT.lastName,
+      name: CONTACT_INPUT.name,
       email: CONTACT_INPUT.email,
+      projectType: CONTACT_INPUT.projectType,
       locale: CONTACT_INPUT.locale,
       messageLength: CONTACT_INPUT.message.length,
     })
@@ -130,7 +133,7 @@ describe('reply-to without a name', () => {
     brevoAnswers({})
     const { handleContact } = await importContactAction()
 
-    await handleContact({ ...CONTACT_INPUT, firstName: '', lastName: '' }, CLIENT)
+    await handleContact({ ...CONTACT_INPUT, name: '' }, CLIENT)
 
     const notification = brevoMock.sendTransactionalEmail.mock.calls.find((call) => call[0].tags?.includes('contact'))
     expect(notification?.[0].replyTo).toEqual({ email: CONTACT_INPUT.email })

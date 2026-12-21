@@ -167,3 +167,21 @@ describe('con un ui/select attivo', () => {
     expect(document.activeElement).toBe(trigger())
   })
 })
+
+describe('clearFieldErrorOnInput on a select', () => {
+  it('clears the error of a select once a choice arrives as change', () => {
+    document.body.innerHTML = `<form><select name="kind" required aria-describedby="${fieldErrorId('kind')}" aria-invalid="false">
+        <option value="" disabled selected>Scegli</option><option value="site">Sito</option>
+      </select><p id="${fieldErrorId('kind')}" data-field-error="kind"></p></form>`
+    const form = document.querySelector('form') as HTMLFormElement
+    form.addEventListener('change', clearFieldErrorOnInput)
+    applyFieldErrors(form, { kind: ['Scegli il tipo'] })
+    const select = form.querySelector('select') as HTMLSelectElement
+    select.setAttribute('aria-invalid', 'false')
+
+    select.value = 'site'
+    select.dispatchEvent(new Event('change', { bubbles: true }))
+
+    expect(form.querySelector('[data-field-error="kind"]')?.textContent).toBe('')
+  })
+})

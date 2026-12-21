@@ -13,9 +13,7 @@ export function requiredText(message: string) {
 
 export function emailField(locale: string) {
   const t = useTranslations(locale)
-  return z
-    .string({ error: t('forms.error.emailInvalid') })
-    .trim()
+  return requiredText(t('forms.error.emailRequired'))
     .max(254, { error: t('forms.error.emailTooLong') })
     .pipe(z.email({ error: t('forms.error.emailInvalid') }))
 }

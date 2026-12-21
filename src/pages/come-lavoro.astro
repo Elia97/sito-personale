@@ -1,0 +1,36 @@
+---
+import Contact from '@/components/agencies/contact.astro'
+import Hero from '@/components/agencies/hero.astro'
+import LivePanel from '@/components/process/live-panel.astro'
+import Steps from '@/components/process/steps.astro'
+
+import MainLayout from '@/layouts/main.astro'
+
+import { getProcessSections } from '@/lib/process'
+import { buildBreadcrumbList } from '@/lib/seo/json-ld'
+
+import { localizedHref } from '@/i18n/href'
+import { useTranslations } from '@/i18n/translate'
+
+// @gen:process-imports (i generatori inseriscono i nuovi import SOPRA questa riga)
+
+const locale = Astro.currentLocale
+const t = useTranslations(locale)
+const title = t('page.comeLavoro.title')
+const description = t('page.comeLavoro.description')
+const content = await getProcessSections(locale)
+const jsonLd = [
+  buildBreadcrumbList([
+    { name: t('nav.home'), url: localizedHref(locale, '/') },
+    { name: t('nav.process'), url: localizedHref(locale, '/come-lavoro') },
+  ]),
+]
+---
+
+<MainLayout {title} {description} canonicalPath="/come-lavoro" {jsonLd}>
+  <Hero {...content.hero} titleClass="md:max-w-none" />
+  <Steps {...content.steps} />
+  <LivePanel {...content.livePanel} />
+  <Contact {...content.contact} />
+  {/* @gen:process-sections */}
+</MainLayout>

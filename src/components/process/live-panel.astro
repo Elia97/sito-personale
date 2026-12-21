@@ -1,0 +1,93 @@
+---
+import Button from '@/components/ui/button.astro'
+import Container from '@/components/ui/container.astro'
+
+import type { ProcessSections } from '@/lib/process'
+
+import { ctaHref } from '@/i18n/href'
+import { useTranslations } from '@/i18n/translate'
+
+import '@/styles/process.css'
+
+type Props = ProcessSections['livePanel']
+
+const { eyebrow, title, text, example, demo } = Astro.props
+const t = useTranslations(Astro.currentLocale)
+---
+
+<section class="dark relative overflow-hidden bg-ink py-14 text-foreground md:py-22">
+  <Container class="live-panel-layout relative grid gap-8">
+    <div class="flex max-w-190 flex-col gap-3 md:gap-4">
+        {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
+        <h2 class="type-heading heading-size-h2 text-foreground">{title}</h2>
+        <p class="text-base text-muted-foreground md:text-lg">{text}</p>
+    </div>
+    <div class="flex flex-col items-start gap-3 max-md:order-last md:self-end">
+      {example.eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{example.eyebrow}</p>}
+      <p class="text-base text-foreground">{example.text}</p>
+      <Button
+        as="a"
+        href={ctaHref(Astro.currentLocale, example.action.url)}
+        variant="inverse"
+        size="md"
+        shape="pill"
+        class="live-panel-case-link"
+      >
+        {example.action.label}
+      </Button>
+    </div>
+
+    <div data-live-panel class="live-panel-demo grid items-center gap-6">
+      <form
+        data-live-panel-form
+        class="live-panel-form flex flex-col rounded-xl border"
+      >
+        <p class="live-panel-kicker font-mono text-xs uppercase">{t('livePanel.label')}</p>
+        <label for="live-panel-title" class="live-panel-label text-sm">{t('livePanel.titleField')}</label>
+        <input
+          id="live-panel-title"
+          name="title"
+          type="text"
+          autocomplete="off"
+          data-live-panel-title
+          data-text={demo.after.title}
+          class="live-panel-field live-panel-title text-base"
+        />
+        <label for="live-panel-text" class="live-panel-label live-panel-wide text-sm">{t('livePanel.textField')}</label>
+        <textarea
+          id="live-panel-text"
+          name="text"
+          rows="1"
+          data-live-panel-text
+          class="live-panel-field live-panel-text live-panel-wide text-sm">{demo.after.text}</textarea
+        >
+        <Button type="submit" variant="glow" size="md" shape="pill" class="self-start">
+          {t('livePanel.publish')}
+        </Button>
+      </form>
+
+      <div class="relative">
+        <div class="ink-glow live-panel-glow" aria-hidden="true"></div>
+        <article
+          aria-label={t('livePanel.preview')}
+          aria-live="polite"
+          class="live-panel-preview relative flex flex-col gap-3 rounded-xl border"
+        >
+          <p class="live-panel-address text-sm">{demo.address}</p>
+          <p class="live-panel-date font-mono text-xs uppercase">{demo.date}</p>
+          <h3 data-live-panel-preview-title class="live-panel-article-title type-heading text-3xl">
+            {demo.before.title}
+          </h3>
+          <p data-live-panel-preview-text class="live-panel-article-text text-sm">{demo.before.text}</p>
+          <div class="live-panel-image live-panel-wide rounded-lg" aria-hidden="true"></div>
+        </article>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  import { bindLivePanel } from '@/lib/motion/live-panel'
+
+  bindLivePanel()
+</script>

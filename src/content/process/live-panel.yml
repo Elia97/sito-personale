@@ -1,0 +1,19 @@
+section: livePanel
+eyebrow: Dopo la consegna
+title: Chi aggiorna i contenuti
+text: 'Ogni sito arriva con il suo pannello: testi, immagini e articoli li aggiorni tu, senza toccare il codice. Per un’applicazione, i dati arrivano dal gestionale che usi già.'
+example:
+  eyebrow: Il caso
+  text: Smoothie Communicate aggiorna da sola il blog del suo sito, dal pannello.
+  action:
+    label: Leggi il caso
+    url: /lavori/smoothie-communicate
+demo:
+  address: il-tuo-sito.it/blog
+  date: Blog · 19 dicembre
+  before:
+    title: Gli orari di novembre
+    text: Gli orari del mese e l’evento del 22.
+  after:
+    title: Le novità di dicembre
+    text: Gli orari delle feste, i due lavori nuovi e il calendario di gennaio.

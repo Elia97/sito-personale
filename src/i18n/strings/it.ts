@@ -11,6 +11,7 @@ export const it = {
   'nav.home': 'Home',
   'nav.works': 'Lavori',
   'nav.agencies': 'Per le agenzie',
+  'nav.process': 'Come lavoro',
   'nav.contact': 'Contatti',
   'nav.cta': 'Scrivimi',
 
@@ -119,6 +120,14 @@ export const it = {
   'page.perLeAgenzie.title': 'Sviluppo web per agenzie, per conto tuo',
   'page.perLeAgenzie.description':
     'Sviluppo i siti e i gestionali dei tuoi clienti dietro le quinte: il cliente resta tuo, il codice nel tuo repository, la stima scritta prima.',
+  'page.comeLavoro.title': 'Come lavoro, e quanto costa un sito web',
+  'page.comeLavoro.description':
+    'Quanto costa un sito o un gestionale su misura: come arrivo alla stima a giornate, scritta prima di cominciare, e che cosa succede dopo.',
+  'livePanel.label': 'Il tuo pannello · nuovo articolo',
+  'livePanel.titleField': "Titolo dell'articolo",
+  'livePanel.textField': 'Testo',
+  'livePanel.publish': 'Pubblica',
+  'livePanel.preview': 'Anteprima del sito',
 } as const
 
 export type UIKey = keyof typeof it

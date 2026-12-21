@@ -1,0 +1,21 @@
+---
+import Container from '@/components/ui/container.astro'
+import Steps from '@/components/ui/steps.astro'
+
+import type { ProcessSections } from '@/lib/process'
+
+import '@/styles/process.css'
+
+type Props = ProcessSections['steps']
+
+const { title, items } = Astro.props
+---
+
+<section data-steps-track aria-labelledby="process-steps-title" class="process-steps bg-background">
+  <div data-steps-pin class="process-steps-pin">
+    <Container class="w-full py-14 md:py-30">
+      <h2 id="process-steps-title" class="sr-only">{title}</h2>
+      <Steps id="process-steps" {items} scroll />
+    </Container>
+  </div>
+</section>

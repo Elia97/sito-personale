@@ -1,0 +1,6 @@
+section: contact
+title: Vuoi una stima?
+text: 'Scrivimi del tuo lavoro: ti rispondo entro un giorno lavorativo.'
+action:
+  label: Scrivimi
+  url: /contatti

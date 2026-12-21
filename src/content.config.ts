@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders'
 
 import { agenciesCollectionSchema } from '@/lib/schemas/agencies'
 import { homepageCollectionSchema } from '@/lib/schemas/homepage'
+import { processCollectionSchema } from '@/lib/schemas/process'
 import { worksSchema } from '@/lib/schemas/works'
 
 const homepage = defineCollection({
@@ -33,6 +34,15 @@ const agencies = defineCollection({
   }),
   schema: agenciesCollectionSchema,
 })
+const process = defineCollection({
+  loader: glob({
+    pattern: '**/*.{yaml,yml}',
+    base: './src/content/process',
+    // Il generateId di default minuscolizza i segmenti (en-US → en-us), legge `slug` e toglie /index.
+    generateId: ({ entry }) => entry.replace(/\.(yaml|yml)$/, ''),
+  }),
+  schema: processCollectionSchema,
+})
 
 export const collections = {
   // INJECTION POINT per `pnpm gen:collection` (ts-morph): il generatore verifica questo
@@ -40,4 +50,5 @@ export const collections = {
   homepage,
   works,
   agencies,
+  process,
 }

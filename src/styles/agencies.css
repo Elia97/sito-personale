@@ -19,3 +19,19 @@
     color: var(--brand-foreground);
   }
 }
+
+.panel-stage {
+  @media (width >= 64rem) {
+    grid-template-columns: 464fr 640fr;
+  }
+}
+
+.panel-figure {
+  @media (width < 48rem) {
+    aspect-ratio: 0.8;
+    img {
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+}

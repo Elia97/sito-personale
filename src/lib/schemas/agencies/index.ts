@@ -4,6 +4,7 @@ import { stepsSectionSchema } from '../homepage/steps'
 import { caseStudySectionSchema } from './case-study'
 import { contactSectionSchema } from './contact'
 import { agenciesHeroSectionSchema } from './hero'
+import { panelSectionSchema } from './panel'
 import { termsSectionSchema } from './terms'
 
 // INJECTION POINT per `pnpm gen:section` (ts-morph): il generatore verifica questa funzione
@@ -13,6 +14,7 @@ export function agenciesCollectionSchema() {
     agenciesHeroSectionSchema(),
     termsSectionSchema(),
     stepsSectionSchema(),
+    panelSectionSchema(),
     caseStudySectionSchema(),
     contactSectionSchema(),
   ])

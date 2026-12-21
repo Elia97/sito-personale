@@ -2,6 +2,7 @@
 import CaseStudy from '@/components/agencies/case-study.astro'
 import Contact from '@/components/agencies/contact.astro'
 import Hero from '@/components/agencies/hero.astro'
+import Panel from '@/components/agencies/panel.astro'
 import Terms from '@/components/agencies/terms.astro'
 import Steps from '@/components/homepage/steps.astro'
 
@@ -32,6 +33,7 @@ const jsonLd = [
   <Hero {...content.hero} />
   <Terms {...content.terms} />
   <Steps {...content.steps} />
+  <Panel {...content.panel} />
   <CaseStudy {...content.caseStudy} />
   <Contact {...content.contact} />
   {/* @gen:agencies-sections */}

@@ -1,0 +1,33 @@
+title: Pannello
+order: 40
+kind: Software
+status: in uso
+categories: [software]
+summary: Il pannello con cui chi ha un sito lo aggiorna da solo.
+description: Un pannello per cambiare testi e foto del proprio sito senza chiamare lo sviluppatore.
+image:
+  src: /lavori/pannello/desktop.webp
+  alt: "Il pannello aperto sulla testata di questo sito: a sinistra il modulo, a destra l’anteprima"
+phoneImage:
+  src: /lavori/pannello/phone.webp
+  alt: Il modulo della testata di questo sito nel pannello, da telefono
+problem: Per cambiare una frase si chiama lo sviluppatore, oppure si impara un programma pensato per i tecnici, con un account in più e la paura di rompere qualcosa.
+solution: Si entra con un link via email. Ogni sezione del sito è un modulo, con l’anteprima accanto mentre si scrive. Salva mette da parte le modifiche; Pubblica le porta online, dopo i controlli.
+results:
+  - value: "0"
+    label: "password da ricordare: si entra con un link via email"
+  - value: 2 passi
+    label: "Salva e Pubblica: niente va online per sbaglio"
+  - value: Pubblico
+    label: il codice è su GitHub, con licenza MIT
+    link:
+      label: Elia97/pannello
+      url: https://github.com/Elia97/pannello
+facts:
+  sector: Un mio prodotto · 2026
+  roles: "Senza committente: analisi, disegno e sviluppo sono miei, e lo mantengo io."
+  stack: TypeScript, Astro e Zod; le modifiche passano da GitHub, le foto da Cloudinary
+  editors: Chi ha il sito. Anche i testi di questo portfolio passano da qui
+contact:
+  title: Vuoi aggiornare il sito da solo?
+  text: "Scrivimi che cosa cambi più spesso: ti dico come lo faresti dal pannello."

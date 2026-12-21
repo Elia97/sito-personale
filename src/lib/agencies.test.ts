@@ -13,7 +13,7 @@ describe('getAgenciesSections', () => {
     const sections = await getAgenciesSections('it')
 
     expect(loadLocalizedSections).toHaveBeenCalledWith('agencies', 'it')
-    expect(Object.keys(sections)).toEqual(['hero', 'terms', 'steps', 'caseStudy', 'contact'])
+    expect(Object.keys(sections)).toEqual(['hero', 'terms', 'steps', 'panel', 'caseStudy', 'contact'])
     expect(sections.steps).toEqual({ section: 'steps' })
   })
 })

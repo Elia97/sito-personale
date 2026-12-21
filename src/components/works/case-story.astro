@@ -1,0 +1,79 @@
+---
+import Container from '@/components/ui/container.astro'
+
+import type { Work } from '@/lib/works'
+
+import { useTranslations } from '@/i18n/translate'
+
+interface Props {
+  work: Work
+}
+
+const { problem, solution, results, facts } = Astro.props.work.data
+const t = useTranslations(Astro.currentLocale)
+const story = [
+  { label: t('works.problem'), text: problem },
+  { label: t('works.solution'), text: solution },
+]
+const factList = [
+  { label: t('works.facts.sector'), value: facts.sector },
+  { label: t('works.facts.roles'), value: facts.roles },
+  { label: t('works.facts.stack'), value: facts.stack },
+  { label: t('works.facts.editors'), value: facts.editors },
+]
+---
+
+<section class="py-14 md:py-24">
+  <Container class="flex flex-col gap-10 md:gap-12">
+    {
+      story.map((block) => (
+        <div class="flex max-w-190 flex-col gap-3">
+          <h2 class="type-eyebrow eyebrow-size text-primary">{block.label}</h2>
+          <p class="type-heading-minor heading-size-h3 text-foreground">{block.text}</p>
+        </div>
+      ))
+    }
+  </Container>
+</section>
+
+<section class="pb-14 md:pb-24">
+  <Container class="flex flex-col gap-14 md:gap-24">
+    <div class="flex flex-col gap-8 md:gap-10">
+      <h2 class="type-eyebrow eyebrow-size text-primary">{t('works.result')}</h2>
+      <div class="flex flex-col gap-10 md:flex-row md:gap-12">
+        {
+          results.map((result) => (
+            <div class="flex flex-col gap-2 md:max-w-152 md:flex-1">
+              <p class="type-heading-display heading-size-display text-brand-display">{result.value}</p>
+              <p class="text-base text-foreground">{result.label}</p>
+              {result.link && (
+                <a
+                  href={result.link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-base text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                >
+                  {result.link.label} ↗
+                </a>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div>
+      <h2 class="sr-only">{t('works.facts')}</h2>
+      <dl class="grid gap-x-6 sm:grid-cols-2 md:grid-cols-4">
+        {
+          factList.map((fact) => (
+            <div class="flex flex-col gap-1 py-4">
+              <dt class="font-mono text-primary text-xs uppercase">{fact.label}</dt>
+              <dd class="text-base text-foreground">{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,57 @@
+import { imageSchema } from '@elia97/pannello'
+import { z } from 'astro/zod'
+
+export const WORK_CATEGORIES = ['siti', 'ecommerce', 'software'] as const
+export type WorkCategory = (typeof WORK_CATEGORIES)[number]
+
+const resultSchema = z.strictObject({
+  value: z.string().min(1).meta({ label: 'Numero o parola grande', hint: 'Come «PDF», «1 email», «5»' }),
+  label: z.string().min(1).meta({ label: 'Che cosa misura' }),
+  link: z
+    .strictObject({
+      label: z.string().min(1).meta({ label: 'Testo del collegamento' }),
+      url: z.url({ protocol: /^https?$/ }).meta({ label: 'Indirizzo' }),
+    })
+    .optional()
+    .meta({ label: 'Collegamento sotto il numero' }),
+})
+
+export const worksSchema = z.strictObject({
+  title: z.string().min(1).meta({ label: 'Nome del lavoro' }),
+  order: z
+    .number()
+    .int()
+    .min(0)
+    .meta({ label: 'Posizione nella lista', hint: "Il più basso è il primo, e il primo è aperto all'arrivo" }),
+  draft: z.boolean().default(false).meta({ label: 'Bozza', hint: 'Una bozza non compare nella lista e non ha pagina' }),
+  kind: z.string().min(1).meta({ label: 'Tipo', hint: 'Come «Software» o «Siti ed ecommerce»' }),
+  status: z.string().min(1).meta({ label: 'Stato', hint: 'Come «in uso» o «in corso»' }),
+  categories: z
+    .array(z.enum(WORK_CATEGORIES))
+    .min(1)
+    .meta({ label: 'Filtri', hint: 'I filtri della pagina dei lavori in cui compare' }),
+  summary: z.string().min(1).meta({ label: 'Frase della lista', widget: 'textarea' }),
+  description: z.string().min(1).meta({ label: 'Frase del caso', widget: 'textarea' }),
+  image: imageSchema().optional().meta({
+    label: 'Schermata',
+    hint: "Senza, al suo posto c'è la miniatura con il tipo e il nome",
+  }),
+  caption: z.string().optional().meta({ label: 'Didascalia della figura' }),
+  problem: z.string().min(1).meta({ label: 'Il problema', widget: 'textarea' }),
+  solution: z.string().min(1).meta({ label: 'La soluzione', widget: 'textarea' }),
+  results: z.array(resultSchema).min(1).max(3).meta({ label: 'Il risultato' }),
+  facts: z
+    .strictObject({
+      sector: z.string().min(1).meta({ label: 'Settore e anno' }),
+      roles: z.string().min(1).meta({ label: 'Committenza e ruoli', widget: 'textarea' }),
+      stack: z.string().min(1).meta({ label: 'Tecnologie' }),
+      editors: z.string().min(1).meta({ label: 'Chi aggiorna i contenuti' }),
+    })
+    .meta({ label: 'I dati' }),
+  contact: z
+    .strictObject({
+      title: z.string().min(1).meta({ label: 'Domanda' }),
+      text: z.string().min(1).meta({ label: 'Testo', widget: 'textarea' }),
+    })
+    .meta({ label: 'Il contatto in fondo' }),
+})

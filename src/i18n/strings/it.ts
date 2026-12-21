@@ -9,6 +9,7 @@ export const it = {
   'a11y.breadcrumb': 'Percorso di navigazione',
 
   'nav.home': 'Home',
+  'nav.works': 'Lavori',
   'nav.contact': 'Contatti',
   'nav.cta': 'Scrivimi',
 
@@ -86,6 +87,29 @@ export const it = {
 
   'footer.legalHeading': 'Note legali',
   'footer.vatNumber': 'P. IVA',
+
+  'page.lavoriIndex.title': 'I lavori',
+  'page.lavoriIndex.description': 'Ogni lavoro dice per chi l’ho fatto, che cosa risolve e se è online.',
+  'page.lavori.title': 'Lavori',
+
+  'works.filters': 'Filtra i lavori',
+  'works.filter.all': 'Tutti',
+  'works.filter.siti': 'Siti',
+  'works.filter.ecommerce': 'Ecommerce',
+  'works.filter.software': 'Software',
+  'works.shown': 'Lavori mostrati: {count}',
+  'works.readCase': 'Leggi il caso',
+  'works.otherwise':
+    'Non trovi un lavoro come il tuo? Scrivimi lo stesso: dimmi che cosa ti serve e ti dico se lo faccio.',
+  'works.problem': 'Il problema',
+  'works.solution': 'La soluzione',
+  'works.result': 'Il risultato',
+  'works.facts': 'I dati',
+  'works.facts.sector': 'Settore e anno',
+  'works.facts.roles': 'Committenza e ruoli',
+  'works.facts.stack': 'Tecnologie',
+  'works.facts.editors': 'Chi aggiorna i contenuti',
+  'works.contactCta': 'Scrivimi di un lavoro come questo',
 } as const
 
 export type UIKey = keyof typeof it

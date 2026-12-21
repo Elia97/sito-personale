@@ -21,7 +21,10 @@ head).
   `--ink`, il fondo delle sezioni d'inchiostro, `--neutral-950` nei due temi, che le sezioni usano
   con la classe `dark` (`dark bg-ink`) perché nel tema scuro `--background` è `--neutral-900`;
   `--brand-display`, la ruggine dei numeri grandi, `--brand-500` nello scuro, che regge solo il
-  testo grande; `--field`, il fondo dei campi di `Input`, `Textarea` e `Select`. Quando il design chiede un altro ruolo, come un primario che non è il
+  testo grande; `--field`, il fondo dei campi di `Input`, `Textarea` e `Select`. Sulle sezioni d'inchiostro due varianti di `Button` usano questi ruoli: `inverse`, il bottone chiaro
+  (`bg-foreground text-ink`), e `glow`, la ruggine su cui cade la luce (`bg-brand-display text-foreground`,
+  4,6:1), che `contrast.test.ts` verifica solo nello scuro; la luce è la classe `.ink-glow` di
+  `src/styles/glow.css`. Quando il design chiede un altro ruolo, come un primario che non è il
   gradino scuro della rampa o un fondo bianco al posto del quasi bianco, un derivato sposta quel
   ruolo su un altro gradino in `light.css` e `dark.css`, e le chiavi restano quelle. Non serve un
   foglio a parte: `src/styles/contrast.test.ts` legge proprio quei due fogli, e verifica le coppie

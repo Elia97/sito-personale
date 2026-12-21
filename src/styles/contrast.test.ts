@@ -54,6 +54,12 @@ const UI_PAIRS = [
   ['warning', 'muted'],
 ] as const
 
+// Le varianti `inverse` e `glow` di button.astro stanno solo nelle sezioni d'inchiostro, `dark bg-ink`.
+const INK_PAIRS = [
+  ['ink', 'foreground'],
+  ['foreground', 'brand-display'],
+] as const
+
 // `bg-hover-*` di globals.css mescola con `--control-hover-mix` il riempimento di `default`, `brand` e
 // `destructive` in button.astro, e il bottone sta sul fondo o dentro una Card.
 const HOVER_PAIRS = [
@@ -82,5 +88,11 @@ describe.each(themes)('%s theme', (_name, tokens) => {
   it.each(HOVER_PAIRS)("%s su %s all'hover, sopra %s, supera 4,5:1", (fg, fill, surface) => {
     const [text, hover, under] = [tokens[fg], tokens[fill], tokens[surface]] as Oklch[]
     expect(hoverRatio(text as Oklch, hover as Oklch, under as Oklch, hoverMix)).toBeGreaterThanOrEqual(4.5)
+  })
+})
+
+describe('dark theme, on the ink sections', () => {
+  it.each(INK_PAIRS)('%s on %s clears 4.5:1', (fg, bg) => {
+    expect(ratio(dark[fg] as Oklch, dark[bg] as Oklch)).toBeGreaterThanOrEqual(4.5)
   })
 })

@@ -1,0 +1,20 @@
+title: Buondy
+order: 30
+kind: Software
+status: in uso
+categories: [software]
+summary: Le esperienze del territorio, prenotate dagli ospiti delle strutture.
+description: Il back office a canone per strutture ricettive e fornitori di esperienze, con il marketplace degli ospiti.
+problem: L’ospite di una struttura non ha un posto solo in cui prenotare le esperienze del territorio, e chi le offre tiene catalogo, posti e prenotazioni a mano.
+solution: "Prima l’analisi con il team, del perimetro e dei sistemi da collegare. Poi la piattaforma un modulo alla volta: il catalogo, il calendario con i posti, le prenotazioni."
+results:
+  - value: 1 posto
+    label: in cui l’ospite trova e prenota le esperienze
+facts:
+  sector: Turismo ed esperienze del territorio · 2026
+  roles: Per il team di Buondy. I wireframe dell’ospite sono di Alice; analisi e sviluppo sono miei.
+  stack: "TypeScript: l’API in Hono con Drizzle, il back office in React, il marketplace in Astro"
+  editors: Strutture e fornitori, dal back office
+contact:
+  title: Un gestionale con più persone che lo usano?
+  text: "Scrivimi chi lo usa e che cosa deve fare: ti dico da dove partire, e quanto costa saperlo."

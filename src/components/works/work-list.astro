@@ -1,0 +1,96 @@
+---
+import { Minus, Plus } from '@lucide/astro'
+
+import Button from '@/components/ui/button.astro'
+import WorkFigure from '@/components/works/work-figure.astro'
+
+import type { Work } from '@/lib/works'
+
+import { localizedHref } from '@/i18n/href'
+import { useTranslations } from '@/i18n/translate'
+
+interface Props {
+  works: readonly Work[]
+}
+
+const { works } = Astro.props
+const t = useTranslations(Astro.currentLocale)
+---
+
+<ul data-work-list class="flex flex-col gap-10 md:gap-0">
+  {
+    works.map((work, index) => {
+      const { title, kind, status, summary, categories } = work.data
+      const panelId = `work-${work.id}-panel`
+      const open = index === 0
+      return (
+        <li
+          data-work
+          data-categories={categories.join(' ')}
+          data-work-open={open ? '' : undefined}
+          class="@container relative scroll-mt-20"
+        >
+          <article class="flex flex-col gap-1.5 pr-14 work-open:gap-4 work-open:pr-0 md:grid md:grid-cols-[21.5rem_minmax(0,1fr)] md:items-center md:gap-x-12 md:gap-y-2 md:p-8 md:pr-24 work-open:md:flex work-open:md:p-0 work-open:lg:grid work-open:lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)] work-open:lg:grid-rows-[1fr_auto_auto_auto_auto_1fr] work-open:lg:gap-x-16 work-open:lg:gap-y-4 work-open:lg:px-8 work-open:lg:pt-12 work-open:lg:pb-14">
+            <div id={panelId} class="hidden work-open:contents">
+              <div class="relative lg:col-start-1 lg:row-span-full lg:self-center">
+                <div class="ink-glow -inset-x-[35%] -inset-y-[45%]" aria-hidden="true" />
+                <WorkFigure
+                  {work}
+                  sizes="(min-width: 1280px) 760px, (min-width: 1024px) 60vw, 100vw"
+                  loading={open ? 'eager' : 'lazy'}
+                  class="relative"
+                />
+              </div>
+              <Button
+                as="a"
+                href={localizedHref(Astro.currentLocale, `/lavori/${work.id}`)}
+                variant="inverse"
+                size="lg"
+                shape="pill"
+                class="relative z-raised order-last w-full self-start md:w-auto md:px-8 lg:col-start-2 lg:row-start-5"
+              >
+                {t('works.readCase')}
+              </Button>
+            </div>
+
+            <p class="font-mono text-primary text-xs uppercase md:col-start-1 md:row-start-1 work-open:lg:col-start-2 work-open:lg:row-start-2">
+              {kind}
+              <span class="hidden work-open:inline">{` · ${status}`}</span>
+            </p>
+
+            <h2 class="type-heading-minor text-3xl/9 text-foreground md:col-start-1 md:row-start-2 work-open:type-heading work-open:heading-size-h1 work-open:lg:col-start-2 work-open:lg:row-start-3">
+              <button
+                type="button"
+                data-work-toggle
+                aria-expanded={open ? 'true' : 'false'}
+                aria-controls={panelId}
+                class="group/toggle cursor-pointer text-left outline-none after:absolute after:inset-0 after:rounded-lg after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-ring work-open:after:hidden"
+              >
+                {title}
+                <span
+                  aria-hidden="true"
+                  class="absolute top-0 right-0 flex size-10 items-center justify-center rounded-full border border-(--neutral-700) text-foreground group-focus-visible/toggle:ring-2 group-focus-visible/toggle:ring-ring md:top-1/2 md:right-8 md:-translate-y-1/2 work-open:top-[calc(100cqw/1.6+1rem)] work-open:right-0 work-open:translate-y-0 work-open:lg:top-10 work-open:lg:right-8 [html:not(.js)_&]:hidden"
+                >
+                  <Plus class="size-4 work-open:hidden" />
+                  <Minus class="hidden size-4 work-open:block" />
+                </span>
+              </button>
+            </h2>
+
+            <p class="text-muted-foreground text-sm md:col-start-2 md:row-span-2 md:row-start-1 md:text-base work-open:text-base work-open:lg:col-start-2 work-open:lg:row-span-1 work-open:lg:row-start-4 work-open:lg:text-lg/7">
+              {summary}
+            </p>
+          </article>
+        </li>
+      )
+    })
+  }
+</ul>
+
+<p class="sr-only" aria-live="polite" data-work-status data-template={t('works.shown')}></p>
+
+<script>
+  import { bindWorkList } from '@/lib/motion/work-list'
+
+  bindWorkList()
+</script>

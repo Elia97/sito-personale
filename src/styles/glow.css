@@ -1,0 +1,11 @@
+.ink-glow {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--brand-500) 40%, transparent),
+    color-mix(in oklab, var(--brand-900) 18%, transparent) 60%,
+    transparent
+  );
+  filter: blur(40px);
+}

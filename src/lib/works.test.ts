@@ -1,0 +1,51 @@
+import { getCollection } from 'astro:content'
+import { describe, expect, it, vi } from 'vitest'
+
+import type { WorkCategory } from '@/lib/schemas/works'
+import { getWorks, publishedWorks, type Work, workFilters } from '@/lib/works'
+
+vi.mock('astro:content')
+
+function work(id: string, order: number, categories: WorkCategory[], draft = false): Work {
+  return { id, collection: 'works', data: { order, categories, draft } } as unknown as Work
+}
+
+describe('publishedWorks', () => {
+  it('orders the works by their position, lowest first', () => {
+    const works = publishedWorks([work('c', 30, ['software']), work('a', 10, ['siti']), work('b', 20, ['software'])])
+
+    expect(works.map((entry) => entry.id)).toEqual(['a', 'b', 'c'])
+  })
+
+  it('leaves the drafts out', () => {
+    const works = publishedWorks([work('a', 10, ['software']), work('b', 20, ['software'], true)])
+
+    expect(works.map((entry) => entry.id)).toEqual(['a'])
+  })
+})
+
+describe('workFilters', () => {
+  it('offers only the categories that have a work, in the fixed order', () => {
+    const filters = workFilters([work('a', 10, ['software']), work('b', 20, ['ecommerce', 'siti'])])
+
+    expect(filters).toEqual(['siti', 'ecommerce', 'software'])
+  })
+
+  it('offers only software when every work is software', () => {
+    expect(workFilters([work('a', 10, ['software'])])).toEqual(['software'])
+  })
+})
+
+describe('getWorks', () => {
+  it('reads the works collection and keeps the published ones in order', async () => {
+    vi.mocked(getCollection).mockResolvedValue([
+      work('b', 20, ['software']),
+      work('a', 10, ['software'], true),
+    ] as never)
+
+    const works = await getWorks()
+
+    expect(getCollection).toHaveBeenCalledWith('works')
+    expect(works.map((entry) => entry.id)).toEqual(['b'])
+  })
+})

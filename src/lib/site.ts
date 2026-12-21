@@ -14,7 +14,10 @@ export const SITE = {
   // per una voce oggetto è `codes[0]`, non `path`; lo verifica src/i18n/locale-config.test.ts.
   localeTags: { it: 'it-IT' },
   // `href` è il percorso nella lingua di default: localizedHref() aggiunge il prefisso per lingua.
-  nav: [{ key: 'nav.contact', href: '/contatti' }],
+  nav: [
+    { key: 'nav.works', href: '/lavori' },
+    { key: 'nav.contact', href: '/contatti' },
+  ],
   cta: { key: 'nav.cta', href: '/contatti' },
   legal: [
     { key: 'legal.privacy', href: '/privacy' },

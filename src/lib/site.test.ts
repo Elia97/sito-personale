@@ -25,7 +25,11 @@ describe('SITE.defaultOgImageSize', () => {
 
 describe('SITE.nav', () => {
   it.each(SITE.nav.map((link): [string] => [link.href]))('%s ha la sua pagina in src/pages', (href) => {
-    const page = join(process.cwd(), 'src', 'pages', `${href === '/' ? 'index' : href.slice(1)}.astro`)
-    expect(existsSync(page), page).toBe(true)
+    const route = join(process.cwd(), 'src', 'pages', href === '/' ? 'index' : href.slice(1))
+    const pages = [`${route}.astro`, join(route, 'index.astro')]
+    expect(
+      pages.some((page) => existsSync(page)),
+      pages.join(' o '),
+    ).toBe(true)
   })
 })

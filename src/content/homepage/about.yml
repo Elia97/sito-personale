@@ -1,4 +1,8 @@
 section: about
 eyebrow: Chi sono
 title: Elia Zarantonello
-body: Sviluppatore web freelance a Susegana, in provincia di Treviso. Dall’analisi al codice, per aziende e per conto di agenzie di comunicazione.
+body: Sviluppatore web freelance a Susegana, in provincia di Treviso.
+  Dall’analisi al codice, per aziende e per conto di agenzie di comunicazione.
+image:
+  src: https://res.cloudinary.com/daymcofzo/image/upload/v1797871085/tpsu7fcnpubp7wghirds.jpg
+  alt: Foto

@@ -37,10 +37,6 @@
   }
 }
 
-.software-works {
-  scroll-margin-top: 6rem;
-}
-
 .software-work-thumb {
   aspect-ratio: 300 / 140;
   @media (width >= 48rem) {

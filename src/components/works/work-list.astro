@@ -28,7 +28,7 @@ const t = useTranslations(Astro.currentLocale)
           data-work
           data-categories={categories.join(' ')}
           data-work-open={open ? '' : undefined}
-          class="@container relative scroll-mt-20"
+          class="@container relative"
         >
           <article class="flex flex-col gap-1.5 pr-14 work-open:gap-4 work-open:pr-0 md:grid md:grid-cols-[21.5rem_minmax(0,1fr)] md:items-center md:gap-x-12 md:gap-y-2 md:p-8 md:pr-24 work-open:md:flex work-open:md:p-0 work-open:lg:grid work-open:lg:grid-cols-[minmax(0,65fr)_minmax(0,35fr)] work-open:lg:grid-rows-[1fr_auto_auto_auto_auto_1fr] work-open:lg:gap-x-16 work-open:lg:gap-y-4 work-open:lg:px-8 work-open:lg:pt-12 work-open:lg:pb-14">
             <div id={panelId} class="hidden work-open:contents">

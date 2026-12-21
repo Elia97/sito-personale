@@ -55,12 +55,15 @@ const toggleClass = lightChrome ? controlClass : 'text-primary hover:mix:bg-fore
         SITE.nav.map((link) => (
           <NavLink
             href={link.href}
+            data-magnetic
             class={cn(
               'font-medium text-sm underline-offset-4 transition-colors aria-[current]:underline',
               navLinkClass,
             )}
           >
-            {t(link.key)}
+            <span data-magnetic-label class="inline-block">
+              {t(link.key)}
+            </span>
           </NavLink>
         ))
       }
@@ -68,9 +71,17 @@ const toggleClass = lightChrome ? controlClass : 'text-primary hover:mix:bg-fore
 
     <div class="flex items-center gap-3 justify-self-end">
       <LanguageSwitcher {locales} prefetch={languagePrefetch} class="hidden md:flex" itemClass={navLinkClass} />
-      <ThemeToggle class={cn('hidden md:inline-flex', toggleClass)} />
-      <Button as="a" href={href(SITE.cta.href)} variant="brand" size="xl" shape="pill" class="hidden px-8 md:inline-flex">
-        {t(SITE.cta.key)}
+      <ThemeToggle magnetic class={cn('hidden md:inline-flex', toggleClass)} />
+      <Button
+        as="a"
+        href={href(SITE.cta.href)}
+        variant="brand"
+        size="xl"
+        shape="pill"
+        data-magnetic
+        class="hidden px-8 md:inline-flex"
+      >
+        <span data-magnetic-label class="inline-block">{t(SITE.cta.key)}</span>
       </Button>
       <Button
         type="button"
@@ -90,3 +101,9 @@ const toggleClass = lightChrome ? controlClass : 'text-primary hover:mix:bg-fore
 </header>
 
 <MobileNav {locales} {languagePrefetch} />
+
+<script>
+  import { bindMagnetic } from '@/lib/motion/magnetic'
+
+  bindMagnetic()
+</script>

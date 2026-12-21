@@ -1,0 +1,33 @@
+section: services
+eyebrow: Che cosa faccio
+title: Tre tipi di lavoro
+items:
+  - image:
+      src: /lavori/smoothie-communicate/agency-desktop.webp
+      alt: La home del sito di Smoothie Communicate
+    kind: Siti
+    name: Smoothie Communicate
+    proof: Il caso Smoothie Communicate
+    title: Siti vetrina e aziendali
+    text: Un sito completo e veloce, con un pannello da cui aggiorni testi e immagini da solo. Presenta l’azienda o un prodotto e porta richieste di contatto, anche con un catalogo.
+    link:
+      label: Vedi i siti
+      url: /lavori/smoothie-communicate
+  - kind: Ecommerce
+    name: Smoothie Communicate
+    proof: Il caso Smoothie Communicate
+    title: Ecommerce
+    text: Un negozio online fatto su misura, anche in più lingue, valute e mercati, con pagamenti e ordini collegati al gestionale.
+    link:
+      label: Vedi l’ecommerce
+      url: /lavori/smoothie-communicate
+  - kind: Software
+    name: PMLI
+    proof: Il caso PMLI
+    title: Software e gestionali su misura
+    text: 'Quando il lavoro passa da fogli Excel e copie a mano: un gestionale fatto per la tua azienda lo mette in un posto solo.'
+closing:
+  text: 'Non trovi un lavoro come il tuo? Scrivimi lo stesso: dimmi che cosa ti serve e ti dico se lo faccio.'
+  button:
+    label: Scrivimi
+    url: /contatti

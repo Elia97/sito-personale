@@ -1,0 +1,97 @@
+---
+import Button from '@/components/ui/button.astro'
+import Container from '@/components/ui/container.astro'
+import PanelImage from '@/components/ui/panel-image.astro'
+import WorkThumb from '@/components/works/work-thumb.astro'
+
+import type { HomepageSections } from '@/lib/homepage'
+
+import { ctaHref } from '@/i18n/href'
+
+type Props = HomepageSections['services']
+
+const { eyebrow, title, items, closing } = Astro.props
+const href = (url: string) => ctaHref(Astro.currentLocale, url)
+---
+
+<section class="bg-background py-14 md:py-30" data-site-gallery>
+  <Container class="flex flex-col gap-8 md:gap-14">
+    <div class="flex flex-col gap-2.5 md:gap-3">
+      {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
+      <h2 class="type-heading heading-size-h1 text-foreground">{title}</h2>
+    </div>
+
+    <ul
+      class="flex gap-4 max-md:-my-1 max-md:-ml-1 max-md:snap-x max-md:snap-mandatory max-md:scroll-pl-1 max-md:overflow-x-auto max-md:overscroll-x-contain max-md:py-1 max-md:pl-1 max-md:mr-[calc(var(--container-gutter)*-1)] max-md:pr-(--container-gutter) max-md:[scrollbar-width:none] md:grid md:grid-cols-3 md:gap-12"
+      style="--reveal-y: 12px; --reveal-stagger: 0.06s;"
+      data-site-gallery-track
+      data-reveal-stagger
+    >
+      {
+        items.map((item, index) => (
+          <li class="w-75 shrink-0 snap-start md:w-auto" style={`--i: ${String(index)}`}>
+            <article class="relative flex h-full flex-col gap-4 has-[a:focus-visible]:rounded-lg has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring">
+              <div class="@container aspect-[357/212] w-full overflow-hidden rounded-md">
+                {item.image ? (
+                  <PanelImage
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    widths={[380, 760]}
+                    sizes="(min-width: 1024px) 357px, 300px"
+                    class="size-full object-cover object-top"
+                  />
+                ) : (
+                  <WorkThumb kind={item.kind} title={item.name} />
+                )}
+              </div>
+              <p class="font-mono text-muted-foreground text-xs uppercase">{item.proof}</p>
+              <h3 class="type-heading heading-size-h3 text-foreground">{item.title}</h3>
+              <p class="text-base text-muted-foreground">{item.text}</p>
+              {item.link && (
+                <a
+                  href={href(item.link.url)}
+                  class="mt-auto self-start font-medium text-primary text-sm underline-offset-4 outline-none after:absolute after:inset-0 after:content-[''] hover:underline"
+                >
+                  {item.link.label}
+                </a>
+              )}
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="-mt-2 flex items-center gap-1.5 md:hidden" aria-hidden="true">
+      {
+        items.map(() => (
+          <span
+            class="h-1.5 w-1.5 rounded-full bg-border transition-[width,background-color] duration-(--duration-slow) data-active:w-4.5 data-active:bg-primary motion-reduce:transition-none"
+            data-site-gallery-dot
+          />
+        ))
+      }
+    </div>
+
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:gap-16">
+      <p class="max-w-130 text-base text-muted-foreground md:text-lg">{closing.text}</p>
+      <Button
+        as="a"
+        href={href(closing.button.url)}
+        variant="secondary"
+        size="lg"
+        shape="pill"
+        data-magnetic
+        class="w-full md:w-auto md:px-8"
+      >
+        <span data-magnetic-label class="inline-block">{closing.button.label}</span>
+      </Button>
+    </div>
+  </Container>
+</section>
+
+<script>
+  import { bindReveals } from '@/lib/motion/reveal'
+  import { bindSiteGalleries } from '@/lib/motion/site-gallery'
+
+  bindReveals()
+  bindSiteGalleries()
+</script>

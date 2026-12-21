@@ -11,9 +11,11 @@ import { useTranslations } from '@/i18n/translate'
 
 interface Props {
   works: readonly Work[]
+  headingLevel?: 'h2' | 'h3'
+  summaries?: Readonly<Record<string, string>>
 }
 
-const { works } = Astro.props
+const { works, headingLevel: Heading = 'h2', summaries = {} } = Astro.props
 const t = useTranslations(Astro.currentLocale)
 ---
 
@@ -47,9 +49,12 @@ const t = useTranslations(Astro.currentLocale)
                 variant="inverse"
                 size="lg"
                 shape="pill"
+                data-magnetic
                 class="relative z-raised order-last w-full self-start md:w-auto md:px-8 lg:col-start-2 lg:row-start-5"
               >
-                {t('works.readCase')}
+                <span data-magnetic-label class="inline-block">
+                  {t('works.readCase')}
+                </span>
               </Button>
             </div>
 
@@ -58,7 +63,7 @@ const t = useTranslations(Astro.currentLocale)
               <span class="hidden work-open:inline">{` · ${status}`}</span>
             </p>
 
-            <h2 class="type-heading-minor text-3xl/9 text-foreground md:col-start-1 md:row-start-2 work-open:type-heading work-open:heading-size-h1 work-open:lg:col-start-2 work-open:lg:row-start-3">
+            <Heading class="type-heading-minor text-3xl/9 text-foreground md:col-start-1 md:row-start-2 work-open:type-heading work-open:heading-size-h1 work-open:lg:col-start-2 work-open:lg:row-start-3">
               <button
                 type="button"
                 data-work-toggle
@@ -69,16 +74,19 @@ const t = useTranslations(Astro.currentLocale)
                 {title}
                 <span
                   aria-hidden="true"
-                  class="absolute top-0 right-0 flex size-10 items-center justify-center rounded-full border border-(--neutral-700) text-foreground group-focus-visible/toggle:ring-2 group-focus-visible/toggle:ring-ring md:top-1/2 md:right-8 md:-translate-y-1/2 work-open:top-[calc(100cqw/1.6+1rem)] work-open:right-0 work-open:translate-y-0 work-open:lg:top-10 work-open:lg:right-8 [html:not(.js)_&]:hidden"
+                  data-magnetic
+                  class="absolute top-0 right-0 flex size-10 items-center justify-center rounded-full border border-(--neutral-700) text-foreground group-focus-visible/toggle:ring-2 group-focus-visible/toggle:ring-ring md:inset-y-0 md:right-8 md:my-auto work-open:top-[calc(100cqw/1.6+1rem)] work-open:right-0 work-open:bottom-auto work-open:my-0 work-open:lg:top-10 work-open:lg:right-8 [html:not(.js)_&]:hidden"
                 >
-                  <Plus class="size-4 work-open:hidden" />
-                  <Minus class="hidden size-4 work-open:block" />
+                  <span data-magnetic-label class="inline-flex">
+                    <Plus class="size-4 work-open:hidden" />
+                    <Minus class="hidden size-4 work-open:block" />
+                  </span>
                 </span>
               </button>
-            </h2>
+            </Heading>
 
             <p class="text-muted-foreground text-sm md:col-start-2 md:row-span-2 md:row-start-1 md:text-base work-open:text-base work-open:lg:col-start-2 work-open:lg:row-span-1 work-open:lg:row-start-4 work-open:lg:text-lg/7">
-              {summary}
+              {summaries[work.id] ?? summary}
             </p>
           </article>
         </li>

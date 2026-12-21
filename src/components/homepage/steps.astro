@@ -1,0 +1,43 @@
+---
+import Button from '@/components/ui/button.astro'
+import Container from '@/components/ui/container.astro'
+import Steps from '@/components/ui/steps.astro'
+
+import type { HomepageSections } from '@/lib/homepage'
+
+import { ctaHref } from '@/i18n/href'
+
+type Props = HomepageSections['steps']
+
+const { eyebrow, title, items, button } = Astro.props
+const href = (url: string) => ctaHref(Astro.currentLocale, url)
+---
+
+<section class="bg-background py-14 md:py-30">
+  <Container class="flex flex-col gap-8 md:gap-14">
+    <div class="flex max-w-180 flex-col gap-2.5 md:gap-3">
+      {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
+      <h2 class="type-heading heading-size-h1 text-balance text-foreground">{title}</h2>
+    </div>
+    <div class="md:max-w-250">
+      <Steps id="home-steps" {items} />
+    </div>
+    {
+      button && (
+        <Button
+          as="a"
+          href={href(button.url)}
+          variant="secondary"
+          size="lg"
+          shape="pill"
+          data-magnetic
+          class="w-full self-start md:w-auto md:px-8"
+        >
+          <span data-magnetic-label class="inline-block">
+            {button.label}
+          </span>
+        </Button>
+      )
+    }
+  </Container>
+</section>

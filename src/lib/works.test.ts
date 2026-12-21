@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content'
 import { describe, expect, it, vi } from 'vitest'
 
 import type { WorkCategory } from '@/lib/schemas/works'
-import { getWorks, publishedWorks, siteHost, type Work, workFilters } from '@/lib/works'
+import { getWorks, pickWorks, publishedWorks, siteHost, type Work, workFilters } from '@/lib/works'
 
 vi.mock('astro:content')
 
@@ -57,5 +57,17 @@ describe('siteHost', () => {
 
   it('drops the www prefix', () => {
     expect(siteHost('https://www.ogunsequipment.com')).toBe('ogunsequipment.com')
+  })
+})
+
+describe('pickWorks', () => {
+  const works = [work('a', 10, ['siti']), work('b', 20, ['software']), work('c', 30, ['software'])]
+
+  it('returns the works in the order of the slugs', () => {
+    expect(pickWorks(works, ['c', 'a']).map((entry) => entry.id)).toEqual(['c', 'a'])
+  })
+
+  it('fails the build on a slug that is not published', () => {
+    expect(() => pickWorks(works, ['a', 'missing'])).toThrow('missing')
   })
 })

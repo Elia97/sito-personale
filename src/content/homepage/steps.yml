@@ -1,0 +1,10 @@
+section: steps
+eyebrow: Come lavoro
+title: Prima capisco il lavoro, poi lo stimo
+items:
+  - title: Mi scrivi
+    text: Il tipo di lavoro, i tempi e due righe sul problema.
+  - title: Capisco il lavoro e ti mando la stima
+    text: 'Ti faccio le domande che servono, poi ti mando una stima a giornate, scritta: sai quanto costa prima di decidere.'
+  - title: Disegno, sviluppo e consegno
+    text: Vedi il lavoro mentre cresce, fino alla messa online.

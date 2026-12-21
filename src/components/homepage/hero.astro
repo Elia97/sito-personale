@@ -1,67 +1,87 @@
 ---
+import HeroPlane from '@/components/homepage/hero-plane.astro'
 import Button from '@/components/ui/button.astro'
 import Container from '@/components/ui/container.astro'
-import Heading from '@/components/ui/heading.astro'
-import PanelImage from '@/components/ui/panel-image.astro'
-import Section from '@/components/ui/section.astro'
-import SectionLabel from '@/components/ui/section-label.astro'
 
 import type { HomepageSections } from '@/lib/homepage'
-import { cn } from '@/lib/utils'
+import { getWorks, pickWorks } from '@/lib/works'
 
 import { ctaHref } from '@/i18n/href'
+import { useTranslations } from '@/i18n/translate'
+
+import '@/styles/home.css'
 
 type Props = HomepageSections['hero']
 
-const { eyebrow, title, subtitle, image, buttons } = Astro.props
+const { eyebrow, title, subtitle, buttons, scene } = Astro.props
 const href = (url: string) => ctaHref(Astro.currentLocale, url)
+const t = useTranslations(Astro.currentLocale)
+
+const [front, back, side] = pickWorks(
+  await getWorks(),
+  scene.map((plane) => plane.work),
+)
+const [frontPlane, backPlane, sidePlane] = scene
 ---
 
-<Section
-  spacing="spacious"
-  class={cn(
-    'relative min-h-svh overflow-hidden border-b border-border bg-background',
-    image && 'dark isolate text-foreground',
-  )}
+<section
+  data-hero
+  class="relative isolate flex flex-col overflow-hidden bg-background pb-12 md:-mt-24 md:min-h-200 md:flex-row md:items-center md:pt-24 md:pb-0"
 >
-  {
-    image && (
-      <Fragment>
-        <PanelImage
-          src={image.src}
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          decoding="sync"
-          fetchpriority="high"
-          widths={[640, 1024, 1600, 2048]}
-          sizes="100vw"
-          class="absolute inset-0 -z-10 size-full object-cover"
-        />
-        <div class="absolute inset-0 -z-10 bg-background/60" aria-hidden="true"></div>
-      </Fragment>
-    )
-  }
-  <Container class="text-center">
-    <SectionLabel label={eyebrow} class="mb-4 justify-center" />
-    <Heading as="h1" size="display">
-      {title}
-    </Heading>
-    {
-      subtitle && (
-        <p class="mx-auto mt-6 max-w-2xl text-lg text-pretty text-muted-foreground">{subtitle}</p>
-      )
-    }
-    {
-      buttons.length > 0 && (
-        <div class="mt-10 flex flex-wrap justify-center gap-4">
-          {buttons.map((button, index) => (
-            <Button as="a" href={href(button.url)} variant={index === 0 ? 'default' : 'outline'}>
-              {button.label}
-            </Button>
-          ))}
+  <div data-hero-scene class="hero-scene" aria-hidden="true">
+    <div class="hero-light"></div>
+    <div class="hero-stage">
+      <div class="hero-sheet hero-sheet-back"></div>
+      <div class="hero-sheet hero-sheet-front"></div>
+      <Container class="hero-stack-frame">
+        <div class="hero-stack">
+          {back && backPlane && <HeroPlane work={back} label={backPlane.label} position="back" index={0} />}
+          {front && frontPlane && <HeroPlane work={front} label={frontPlane.label} position="front" index={1} />}
+          {side && sidePlane && <HeroPlane work={side} label={sidePlane.label} position="side" index={2} />}
         </div>
-      )
-    }
+      </Container>
+    </div>
+  </div>
+
+  <Container class="relative z-raised pt-6 pb-10 md:py-0">
+    <div class="flex max-w-160 flex-col gap-4 md:gap-7">
+      {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
+      <h1 class="type-heading-display heading-size-display text-balance text-foreground">{title}</h1>
+      {subtitle && <p class="max-w-130 text-lg text-muted-foreground md:text-xl">{subtitle}</p>}
+      {
+        buttons.length > 0 && (
+          <div class="mt-2 flex flex-col gap-3 md:mt-0 md:flex-row">
+            {buttons.map((button, index) => (
+              <Button
+                as="a"
+                href={href(button.url)}
+                variant={index === 0 ? 'default' : 'secondary'}
+                size="lg"
+                shape="pill"
+                data-magnetic
+                class="w-full md:w-auto md:px-10"
+              >
+                <span data-magnetic-label class="inline-block">
+                  {button.label}
+                </span>
+              </Button>
+            ))}
+          </div>
+        )
+      }
+    </div>
   </Container>
-</Section>
+
+  <Container class="absolute inset-x-0 bottom-10 z-raised hidden md:block" aria-hidden="true">
+    <p class="flex items-center gap-3 font-mono text-muted-foreground text-xs uppercase">
+      <span class="h-10 w-px bg-current"></span>
+      {t('home.scroll')}
+    </p>
+  </Container>
+</section>
+
+<script>
+  import { bindHeroScene } from '@/lib/motion/hero-scene'
+
+  bindHeroScene()
+</script>

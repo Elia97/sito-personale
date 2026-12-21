@@ -1,0 +1,6 @@
+section: cta
+title: Hai un lavoro in arrivo?
+subtitle: 'Scrivimi: ti rispondo entro un giorno lavorativo.'
+action:
+  label: Scrivimi
+  url: /contatti

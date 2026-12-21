@@ -26,10 +26,13 @@ const options = [
       <button
         type="button"
         data-filter={option.value}
+        data-magnetic
         aria-pressed={index === 0 ? 'true' : 'false'}
         class="type-control shrink-0 cursor-pointer rounded-full px-3.5 py-2 text-foreground text-sm transition-colors hover:mix:bg-foreground/10 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 aria-pressed:bg-foreground aria-pressed:text-background md:px-4.5 md:py-2.5"
       >
-        {option.label}
+        <span data-magnetic-label class="inline-block">
+          {option.label}
+        </span>
       </button>
     ))
   }

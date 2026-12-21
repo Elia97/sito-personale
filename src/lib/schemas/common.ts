@@ -25,3 +25,7 @@ export const ctaSchema = z.strictObject({
     .meta({ label: 'Collegamento', hint: 'Un percorso del sito, come /contatti, o un indirizzo completo' }),
 })
 export type Cta = z.infer<typeof ctaSchema>
+
+export const workSlugSchema = z
+  .string()
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, { message: 'Scrivi lo slug del lavoro, come smoothie-communicate' })

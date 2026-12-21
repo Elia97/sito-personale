@@ -111,6 +111,10 @@ export const it = {
   'works.facts.editors': 'Chi aggiorna i contenuti',
   'works.contactCta': 'Scrivimi di un lavoro come questo',
   'works.sites': 'I siti',
+  'home.scroll': 'Scorri',
+  'steps.tabs': 'I passi',
+  'steps.next': 'Avanti',
+  'steps.status': 'Passo {current} di {total}',
 } as const
 
 export type UIKey = keyof typeof it

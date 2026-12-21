@@ -21,3 +21,11 @@ export async function getWorks(): Promise<Work[]> {
 export function siteHost(url: string): string {
   return new URL(url).hostname.replace(/^www\./, '')
 }
+
+export function pickWorks(works: readonly Work[], slugs: readonly string[]): Work[] {
+  return slugs.map((slug) => {
+    const found = works.find((work) => work.id === slug)
+    if (!found) throw new Error(`Il lavoro «${slug}» non c’è fra i lavori pubblicati`)
+    return found
+  })
+}

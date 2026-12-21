@@ -7,27 +7,21 @@ const hero = {
   section: 'hero',
   title: 'Titolo',
   buttons: [{ label: 'Azione', url: '/contatti' }],
+  scene: [{ work: 'smoothie-communicate', label: 'Cinque siti' }, { work: 'pmli' }, { work: 'buondy' }],
 }
-
-const CLOUDINARY = 'https://res.cloudinary.com/demo/image/upload/v1/sample.jpg'
 
 describe('heroSectionSchema', () => {
   it('accepts a well-formed section', () => {
     expect(heroSectionSchema().safeParse(hero).success).toBe(true)
   })
 
-  it.each([CLOUDINARY, '/background.jpg'])('accepts an optional background without alt: %s', (src) => {
-    expect(heroSectionSchema().safeParse({ ...hero, image: { src } }).success).toBe(true)
+  it('wants exactly three works in the scene', () => {
+    expect(heroSectionSchema().safeParse({ ...hero, scene: hero.scene.slice(0, 2) }).success).toBe(false)
   })
 
-  it('rejects a background outside Cloudinary and the site', () => {
-    const result = heroSectionSchema().safeParse({ ...hero, image: { src: 'https://example.com/a.jpg' } })
-    expect(result.success).toBe(false)
-  })
-
-  it('rejects an alt on the background, which renders as decorative', () => {
-    const result = heroSectionSchema().safeParse({ ...hero, image: { src: CLOUDINARY, alt: 'A landscape' } })
-    expect(result.success).toBe(false)
+  it('rejects a work that is not a slug', () => {
+    const scene = [{ work: 'Smoothie Communicate' }, { work: 'pmli' }, { work: 'buondy' }]
+    expect(heroSectionSchema().safeParse({ ...hero, scene }).success).toBe(false)
   })
 
   it('rejects an unknown key instead of stripping it', () => {
@@ -52,8 +46,8 @@ describe('heroSectionSchema', () => {
       ['eyebrow', 'Occhiello'],
       ['title', 'Titolo'],
       ['subtitle', 'Sottotitolo'],
-      ['image', 'Sfondo'],
       ['buttons', 'Pulsanti'],
+      ['scene', 'I lavori sospesi'],
     ])
   })
 })

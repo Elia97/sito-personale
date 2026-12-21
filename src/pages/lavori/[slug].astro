@@ -1,0 +1,46 @@
+---
+import CaseContact from '@/components/works/case-contact.astro'
+import CaseHeader from '@/components/works/case-header.astro'
+import CaseStory from '@/components/works/case-story.astro'
+
+import MainLayout from '@/layouts/main.astro'
+
+import { buildBreadcrumbList } from '@/lib/seo/json-ld'
+import { getWorks, type Work } from '@/lib/works'
+
+import { localizedHref } from '@/i18n/href'
+import { useTranslations } from '@/i18n/translate'
+
+export async function getStaticPaths() {
+  const works = await getWorks()
+  return works.map((work) => ({ params: { slug: work.id }, props: { work } }))
+}
+
+interface Props {
+  work: Work
+}
+
+const { work } = Astro.props
+const locale = Astro.currentLocale
+const t = useTranslations(locale)
+const path = `/lavori/${work.id}`
+
+const breadcrumb = [
+  { name: t('nav.home'), url: localizedHref(locale, '/') },
+  { name: t('page.lavori.title'), url: localizedHref(locale, '/lavori') },
+  { name: work.data.title, url: localizedHref(locale, path) },
+]
+---
+
+<MainLayout
+  title={work.data.title}
+  description={work.data.description}
+  canonicalPath={path}
+  jsonLd={[buildBreadcrumbList(breadcrumb)]}
+  heroOverlay
+  overlayChrome="light"
+>
+  <CaseHeader {work} {breadcrumb} />
+  <CaseStory {work} />
+  <CaseContact {work} />
+</MainLayout>

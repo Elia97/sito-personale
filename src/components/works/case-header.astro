@@ -1,0 +1,32 @@
+---
+import Breadcrumb from '@/components/ui/breadcrumb/breadcrumb.astro'
+import Container from '@/components/ui/container.astro'
+import WorkFigure from '@/components/works/work-figure.astro'
+
+import type { ListEntry } from '@/lib/seo/json-ld'
+import type { Work } from '@/lib/works'
+
+interface Props {
+  work: Work
+  breadcrumb: readonly ListEntry[]
+}
+
+const { work, breadcrumb } = Astro.props
+const { title, kind, status, description, caption } = work.data
+---
+
+<section class="dark relative overflow-hidden bg-ink pt-28 pb-14 text-foreground md:pt-40 md:pb-24">
+  <div class="ink-glow -top-12 -left-36 h-[51rem] w-[75rem] max-md:-top-8 max-md:-left-16 max-md:h-[26rem] max-md:w-[32rem]" aria-hidden="true"></div>
+  <Container class="relative grid gap-10 lg:grid-cols-[minmax(0,40rem)_minmax(0,1fr)] lg:items-center lg:gap-16">
+    <figure class="flex flex-col gap-3">
+      <WorkFigure {work} sizes="(min-width: 1024px) 640px, 100vw" loading="eager" />
+      {caption && <figcaption class="text-muted-foreground text-sm">{caption}</figcaption>}
+    </figure>
+    <div class="flex flex-col gap-4 md:gap-5">
+      <Breadcrumb items={breadcrumb.slice(1)} />
+      <p class="type-eyebrow eyebrow-size text-primary">{kind} · {status}</p>
+      <h1 class="type-heading-display heading-size-display text-balance text-foreground">{title}</h1>
+      <p class="text-lg text-muted-foreground md:text-xl">{description}</p>
+    </div>
+  </Container>
+</section>

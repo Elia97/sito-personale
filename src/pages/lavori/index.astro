@@ -1,0 +1,65 @@
+---
+import Button from '@/components/ui/button.astro'
+import Container from '@/components/ui/container.astro'
+import WorkFilters from '@/components/works/work-filters.astro'
+import WorkList from '@/components/works/work-list.astro'
+
+import MainLayout from '@/layouts/main.astro'
+
+import { buildBreadcrumbList, buildItemList } from '@/lib/seo/json-ld'
+import { getWorks, workFilters } from '@/lib/works'
+
+import { localizedHref } from '@/i18n/href'
+import { useTranslations } from '@/i18n/translate'
+
+const locale = Astro.currentLocale
+const t = useTranslations(locale)
+const title = t('page.lavoriIndex.title')
+const description = t('page.lavoriIndex.description')
+const works = await getWorks()
+
+const jsonLd = [
+  buildBreadcrumbList([
+    { name: t('nav.home'), url: localizedHref(locale, '/') },
+    { name: t('page.lavori.title'), url: localizedHref(locale, '/lavori') },
+  ]),
+  buildItemList(works.map((work) => ({ name: work.data.title, url: localizedHref(locale, `/lavori/${work.id}`) }))),
+]
+---
+
+<MainLayout {title} {description} canonicalPath="/lavori" {jsonLd}>
+  <section class="pt-6 pb-14 md:pt-12 md:pb-38">
+    <Container class="flex flex-col gap-4 md:gap-5">
+      <p class="type-eyebrow eyebrow-size text-primary">{t('page.lavori.title')}</p>
+      <h1 class="type-heading-display heading-size-display text-foreground">{title}</h1>
+      <p class="max-w-180 text-lg text-muted-foreground md:text-xl">{description}</p>
+      <WorkFilters filters={workFilters(works)} />
+    </Container>
+  </section>
+
+  {
+    works.length > 0 && (
+      <section class="dark relative overflow-hidden bg-ink py-18 text-foreground md:py-30">
+        <Container class="relative">
+          <WorkList {works} />
+        </Container>
+      </section>
+    )
+  }
+
+  <section class="py-14 md:py-24">
+    <Container class="flex flex-col gap-4 md:flex-row md:items-center md:gap-6">
+      <p class="max-w-180 text-lg text-muted-foreground">{t('works.otherwise')}</p>
+      <Button
+        as="a"
+        href={localizedHref(locale, '/contatti')}
+        variant="secondary"
+        size="lg"
+        shape="pill"
+        class="w-full md:w-auto md:px-8"
+      >
+        {t('nav.cta')}
+      </Button>
+    </Container>
+  </section>
+</MainLayout>

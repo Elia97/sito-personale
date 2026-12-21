@@ -1,0 +1,39 @@
+---
+import PanelImage from '@/components/ui/panel-image.astro'
+import WorkThumb from '@/components/works/work-thumb.astro'
+
+import { cn } from '@/lib/utils'
+import type { Work } from '@/lib/works'
+
+interface Props {
+  work: Work
+  sizes: string
+  loading?: 'eager' | 'lazy'
+  class?: string
+}
+
+const { work, sizes, loading = 'lazy', class: className } = Astro.props
+const { image, kind, title } = work.data
+---
+
+<div
+  class={cn(
+    'relative aspect-[1.6] w-full overflow-hidden rounded-xl border border-white/70 shadow-[0_40px_80px_-20px_rgb(0_0_0/0.6),0_0_120px_0_color-mix(in_oklab,var(--brand-500)_55%,transparent)]',
+    className,
+  )}
+>
+  {
+    image ? (
+      <PanelImage
+        src={image.src}
+        alt={image.alt}
+        widths={[480, 760, 1280, 1520]}
+        {sizes}
+        {loading}
+        class="size-full object-cover"
+      />
+    ) : (
+      <WorkThumb {kind} {title} />
+    )
+  }
+</div>

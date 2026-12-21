@@ -1,0 +1,30 @@
+/* Le transizioni della lista dei lavori, avviate da src/lib/motion/work-list.ts. Con il movimento
+   ridotto lo script non le avvia. */
+::view-transition-group(.work) {
+  animation-duration: var(--duration-slow);
+  animation-timing-function: var(--ease-emphasized);
+}
+
+::view-transition-old(.work):only-child {
+  animation: work-row-out 300ms var(--ease-emphasized) both;
+  transform-origin: top;
+}
+
+::view-transition-new(.work):only-child {
+  animation: work-row-in 300ms var(--ease-emphasized) both;
+  transform-origin: top;
+}
+
+@keyframes work-row-out {
+  to {
+    opacity: 0;
+    scale: 1 0;
+  }
+}
+
+@keyframes work-row-in {
+  from {
+    opacity: 0;
+    scale: 1 0;
+  }
+}

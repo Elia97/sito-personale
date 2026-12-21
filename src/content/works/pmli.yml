@@ -1,0 +1,21 @@
+title: PMLI
+order: 10
+kind: Software
+status: in uso
+categories: [software]
+summary: Un manuale nuovo da uno che c’è, fino al PDF di stampa.
+description: Un’applicazione per creare e mantenere i manuali di istruzioni di un’azienda.
+caption: "I manuali del cliente sono riservati: l’app si mostra su un prodotto di prova."
+problem: "Ogni manuale nuovo si rifaceva a mano in InDesign, copiando da quello di prima: le stesse parti, in più lingue, a ogni prodotto."
+solution: "Prima l’analisi, con chi i manuali li impagina: che cosa si ripete e che cosa cambia. Poi un’app in cui il manuale nuovo parte da un altro e il testo comune resta uno solo."
+results:
+  - value: PDF
+    label: di stampa dall’app, per un manuale nuovo che parte da uno che c’è
+facts:
+  sector: Manuali di istruzioni per l’industria · 2026
+  roles: Per Monoica. Analisi, disegno e sviluppo sono miei.
+  stack: TypeScript, su Vercel; il database su Neon
+  editors: Chi lavora sui manuali, dall’app
+contact:
+  title: Un lavoro fatto a mano che si ripete?
+  text: "Scrivimi come lo fai oggi: ti dico se un software lo può togliere, e quanto costa saperlo."

@@ -1,0 +1,36 @@
+---
+import type { WorkCategory } from '@/lib/schemas/works'
+
+import { useTranslations } from '@/i18n/translate'
+
+interface Props {
+  filters: readonly WorkCategory[]
+}
+
+const { filters } = Astro.props
+const t = useTranslations(Astro.currentLocale)
+const options = [
+  { value: 'all', label: t('works.filter.all') },
+  ...filters.map((filter) => ({ value: filter, label: t(`works.filter.${filter}`) })),
+]
+---
+
+<div
+  role="group"
+  aria-label={t('works.filters')}
+  data-work-filters
+  class="-mx-(--container-gutter) flex gap-2 overflow-x-auto px-(--container-gutter) pt-2 md:pt-4 [html:not(.js)_&]:hidden"
+>
+  {
+    options.map((option, index) => (
+      <button
+        type="button"
+        data-filter={option.value}
+        aria-pressed={index === 0 ? 'true' : 'false'}
+        class="type-control shrink-0 cursor-pointer rounded-full px-3.5 py-2 text-foreground text-sm transition-colors hover:mix:bg-foreground/10 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 aria-pressed:bg-foreground aria-pressed:text-background md:px-4.5 md:py-2.5"
+      >
+        {option.label}
+      </button>
+    ))
+  }
+</div>

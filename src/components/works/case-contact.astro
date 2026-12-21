@@ -1,0 +1,38 @@
+---
+import Button from '@/components/ui/button.astro'
+import Container from '@/components/ui/container.astro'
+
+import type { Work } from '@/lib/works'
+
+import { localizedHref } from '@/i18n/href'
+import { useTranslations } from '@/i18n/translate'
+
+interface Props {
+  work: Work
+}
+
+const { contact } = Astro.props.work.data
+const t = useTranslations(Astro.currentLocale)
+---
+
+<section class="dark relative overflow-hidden bg-ink py-18 text-foreground md:py-30">
+  <Container class="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+    <div class="flex max-w-160 flex-col gap-3">
+      <h2 class="type-heading heading-size-h1 text-foreground">{contact.title}</h2>
+      <p class="text-lg text-muted-foreground md:text-xl">{contact.text}</p>
+    </div>
+    <div class="relative self-start lg:self-center">
+      <div class="ink-glow -inset-x-24 -inset-y-36" aria-hidden="true"></div>
+      <Button
+        as="a"
+        href={localizedHref(Astro.currentLocale, '/contatti')}
+        variant="glow"
+        size="lg"
+        shape="pill"
+        class="relative w-full px-10 sm:w-auto"
+      >
+        {t('works.contactCta')}
+      </Button>
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,20 @@
+title: ABC Monitor
+order: 20
+kind: Software
+status: in uso
+categories: [software]
+summary: I permessi nuovi di un portale pubblico, ogni settimana per email.
+description: Un servizio che controlla da solo i permessi ABC della North Carolina.
+problem: I permessi nuovi stavano su un portale pubblico e andavano cercati a mano, ogni settimana.
+solution: Un servizio che confronta i permessi con quelli della settimana prima, trova i nuovi, i modificati e i rimossi, e manda un’email con i contatti nuovi.
+results:
+  - value: 1 email
+    label: ogni settimana da marzo 2026, senza interventi a mano
+facts:
+  sector: Permessi della North Carolina · 2026
+  roles: Per un committente diretto. Analisi e sviluppo sono miei.
+  stack: Uno scraper in Docker; l’invio con le API di Gmail
+  editors: "Nessuno: a richiesta il servizio dà anche il report completo dei permessi attivi"
+contact:
+  title: Controlli gli stessi dati ogni settimana?
+  text: "Scrivimi che cosa controlli e dove: ti dico se si può fare da solo."

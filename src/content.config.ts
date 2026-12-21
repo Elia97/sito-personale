@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 
 import { homepageCollectionSchema } from '@/lib/schemas/homepage'
+import { worksSchema } from '@/lib/schemas/works'
 
 const homepage = defineCollection({
   loader: glob({
@@ -13,9 +14,19 @@ const homepage = defineCollection({
   }),
   schema: homepageCollectionSchema,
 })
+const works = defineCollection({
+  loader: glob({
+    pattern: '**/*.{yaml,yml}',
+    base: './src/content/works',
+    // Il generateId di default minuscolizza i segmenti (en-US → en-us), legge `slug` e toglie /index.
+    generateId: ({ entry }) => entry.replace(/\.(yaml|yml)$/, ''),
+  }),
+  schema: worksSchema,
+})
 
 export const collections = {
   // INJECTION POINT per `pnpm gen:collection` (ts-morph): il generatore verifica questo
   // letterale di oggetto.
   homepage,
+  works,
 }

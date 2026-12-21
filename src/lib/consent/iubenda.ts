@@ -24,6 +24,18 @@ interface IubendaCsBanner {
     | 'bottom'
 }
 
+type FloatingButtonPosition =
+  | 'top-left'
+  | 'top-right'
+  | 'bottom-left'
+  | 'bottom-right'
+  | 'anchored-center-left'
+  | 'anchored-center-right'
+  | 'anchored-top-left'
+  | 'anchored-top-right'
+  | 'anchored-bottom-left'
+  | 'anchored-bottom-right'
+
 interface IubendaCsConfiguration {
   siteId: number
   cookiePolicyId: number
@@ -31,7 +43,7 @@ interface IubendaCsConfiguration {
   consentOnContinuedBrowsing: boolean
   perPurposeConsent: boolean
   localConsentDomainExact: boolean
-  floatingPreferencesButtonDisplay: boolean
+  floatingPreferencesButtonDisplay: FloatingButtonPosition
   cookiePolicyUrl?: string
   privacyPolicyUrl?: string
   cookiePolicyInOtherWindow: boolean
@@ -51,8 +63,8 @@ const BANNER: IubendaCsBanner = {
   position: 'float-bottom-center',
 }
 
-/** [HARD] Con `floatingPreferencesButtonDisplay` a false, il
- *  `.iubenda-cs-preferences-link` del footer è l'unico modo rimasto per revocare il consenso. */
+/** [HARD] Sul piano Free iubenda mostra sempre il bottone delle preferenze e ignora un `false`;
+ *  ne rispetta solo la posizione. Il `.iubenda-cs-preferences-link` del footer è l'altra revoca. */
 export function buildCsConfiguration(opts: {
   siteId: string
   cookiePolicyId: string
@@ -70,7 +82,7 @@ export function buildCsConfiguration(opts: {
     // Di default iubenda scrive il cookie sul dominio padre, che su *.vercel.app è un suffisso
     // pubblico: il browser lo scarta e la scelta non resta salvata.
     localConsentDomainExact: true,
-    floatingPreferencesButtonDisplay: false,
+    floatingPreferencesButtonDisplay: 'anchored-center-right',
     // Senza questi due URL la CMP apre le policy in un iframe verso www.iubenda.com, che
     // `frame-src` non permette: il pannello resta vuoto e solo la console lo dice.
     ...(opts.cookiePolicyUrl === '' ? {} : { cookiePolicyUrl: opts.cookiePolicyUrl }),

@@ -1,1 +1,31 @@
 # Changelog
+
+## 1.0.0 (2026-12-21)
+
+
+### Features
+
+* **content:** i lavori, con la lista e il caso studio ([#37](https://github.com/Elia97/sito-personale/issues/37)) ([dd51f78](https://github.com/Elia97/sito-personale/commit/dd51f7889c5a5cb8b8b16d74c3cca36764204c3a))
+* **content:** il caso di Smoothie Communicate, con i siti dell'agenzia ([#38](https://github.com/Elia97/sito-personale/issues/38)) ([92bf1b7](https://github.com/Elia97/sito-personale/commit/92bf1b7e90355c9faa8aa6169426e4d0085ffbd8))
+* **content:** la home ([#39](https://github.com/Elia97/sito-personale/issues/39)) ([7f03a21](https://github.com/Elia97/sito-personale/commit/7f03a2126014f91406b0c893670392bb43c52701))
+* **content:** la pagina Come lavoro ([#41](https://github.com/Elia97/sito-personale/issues/41)) ([eb1cc4d](https://github.com/Elia97/sito-personale/commit/eb1cc4d5f64017b1e20fff88abd169656ae2842f))
+* **content:** la pagina per le agenzie ([#40](https://github.com/Elia97/sito-personale/issues/40)) ([db1de2f](https://github.com/Elia97/sito-personale/commit/db1de2f352ad9f4128f89bb4bb8a29b07468c27b))
+* **content:** la pagina Software su misura ([#42](https://github.com/Elia97/sito-personale/issues/42)) ([6cdae1a](https://github.com/Elia97/sito-personale/commit/6cdae1a05f7390fa8cb5de99b3faff3a173814a2))
+* **forms:** collega il form di contatto alla casella vera ([#19](https://github.com/Elia97/sito-personale/issues/19)) ([326249a](https://github.com/Elia97/sito-personale/commit/326249a6f1dcfc2fac29e8b3ea5e5138408e3dba))
+* **forms:** la pagina Contatti e il messaggio inviato ([#43](https://github.com/Elia97/sito-personale/issues/43)) ([12ea2b3](https://github.com/Elia97/sito-personale/commit/12ea2b30ee31284dfbe22f369dbbcbb482072188))
+* **ops:** accendi il pannello dei contenuti ([#47](https://github.com/Elia97/sito-personale/issues/47)) ([ddb9786](https://github.com/Elia97/sito-personale/commit/ddb9786e655859b5b5fcdd05fb4b6bee1c4664f3))
+* **ops:** consenso, analytics e la CSP che li lascia passare ([#20](https://github.com/Elia97/sito-personale/issues/20)) ([78f5bb8](https://github.com/Elia97/sito-personale/commit/78f5bb8b7e9452e00361be16388d2be96c56d814))
+* **seo:** canonical, sitemap e dati strutturati per eliazarantonello.dev ([#18](https://github.com/Elia97/sito-personale/issues/18)) ([811dffb](https://github.com/Elia97/sito-personale/commit/811dffb6ee6a005fc63cbe466dce3c541169a92b))
+* **ui:** il sipario fra le pagine ([#45](https://github.com/Elia97/sito-personale/issues/45)) ([c99dde8](https://github.com/Elia97/sito-personale/commit/c99dde83bfb9b6d4245dc70c98fba518e84055b9))
+* **ui:** testata, menu e piè di pagina della grafica ([#34](https://github.com/Elia97/sito-personale/issues/34)) ([cf6de32](https://github.com/Elia97/sito-personale/commit/cf6de32147ad3bf583291d976fe7cc17a0413277))
+* **ui:** traduci il design approvato in token e primitive ([#16](https://github.com/Elia97/sito-personale/issues/16)) ([b658b71](https://github.com/Elia97/sito-personale/commit/b658b716af0a7c4ebb88760fb0b7bd5f2595d114))
+
+
+### Bug Fixes
+
+* **content:** contenuti aggiornati dal pannello ([#48](https://github.com/Elia97/sito-personale/issues/48)) ([0b0c460](https://github.com/Elia97/sito-personale/commit/0b0c460a3d24e84ba11b9fe919e4b01bd29212c1))
+* **content:** contenuti aggiornati dal pannello ([#49](https://github.com/Elia97/sito-personale/issues/49)) ([dd7dfe5](https://github.com/Elia97/sito-personale/commit/dd7dfe55577fa379da2071b625d20152e7d23343))
+* **content:** pagine legali, pagine d'errore e gli ultimi segnaposto ([#21](https://github.com/Elia97/sito-personale/issues/21)) ([b562e2a](https://github.com/Elia97/sito-personale/commit/b562e2a3cf11827b24a8b281c66a3cba98bd7cc0))
+* **ops:** il bottone delle preferenze di iubenda sul bordo destro ([#46](https://github.com/Elia97/sito-personale/issues/46)) ([d352cab](https://github.com/Elia97/sito-personale/commit/d352cab030ed29284bbca5c5ea4ca1144ceacf0b))
+
+## Changelog

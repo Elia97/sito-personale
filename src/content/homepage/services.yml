@@ -26,6 +26,9 @@ items:
     proof: Il caso PMLI
     title: Software e gestionali su misura
     text: 'Quando il lavoro passa da fogli Excel e copie a mano: un gestionale fatto per la tua azienda lo mette in un posto solo.'
+    link:
+      label: Scopri i gestionali
+      url: /software-su-misura
 closing:
   text: 'Non trovi un lavoro come il tuo? Scrivimi lo stesso: dimmi che cosa ti serve e ti dico se lo faccio.'
   button:

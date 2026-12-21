@@ -1,0 +1,13 @@
+section: steps
+eyebrow: Come si comincia
+title: Prima l’analisi, poi il software
+items:
+  - title: Mi racconti come lavorate
+    text: 'Due righe sul problema, con parole tue: non serve sapere la tecnologia.'
+  - title: L’analisi
+    text: 'È il primo passo: lo stimo e lo paghi a parte, e il documento che ne esce resta tuo anche se ti fermi lì.'
+  - title: La stima e lo sviluppo
+    text: Dall’analisi viene la stima a giornate, scritta; poi vedi il software crescere su un indirizzo di prova.
+button:
+  label: Come lavoro
+  url: /come-lavoro

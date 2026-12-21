@@ -1,0 +1,12 @@
+section: features
+eyebrow: Che cosa ottieni
+title: Che cosa ti resta
+items:
+  - title: Il back office per chi lavora
+    text: Schermate pensate per chi usa il software ogni giorno, non per chi lo sviluppa.
+  - title: Una versione sola di ogni dato
+    text: Al posto dei file da rimettere d’accordo.
+  - title: Il collegamento a quello che c’è
+    text: Se usi già un gestionale, il software ne prende i dati.
+  - title: Il software resta tuo
+    text: Alla consegna il codice e i dati sono tuoi, e il documento dell’analisi spiega come è fatto.

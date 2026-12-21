@@ -1,0 +1,82 @@
+---
+import Button from '@/components/ui/button.astro'
+import Container from '@/components/ui/container.astro'
+import WorkThumb from '@/components/works/work-thumb.astro'
+
+import type { SoftwareSections } from '@/lib/software'
+import { getWorks, pickWorks } from '@/lib/works'
+
+import { localizedHref } from '@/i18n/href'
+import { useTranslations } from '@/i18n/translate'
+
+import '@/styles/software.css'
+
+type Props = SoftwareSections['works']
+
+const { eyebrow, title, items } = Astro.props
+const t = useTranslations(Astro.currentLocale)
+const works = pickWorks(
+  await getWorks(),
+  items.map((item) => item.work),
+)
+const summaries = new Map(items.flatMap((item) => (item.summary ? [[item.work, item.summary] as const] : [])))
+---
+
+<section
+  id="software-works"
+  data-situations-works
+  data-site-gallery
+  aria-labelledby="software-works-title"
+  class="scroll-mt-24 bg-background pb-14 md:pb-30"
+>
+  <Container class="flex flex-col gap-6 md:gap-6">
+    <div class="flex flex-col gap-2.5 md:gap-4">
+      {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
+      <h2 id="software-works-title" class="type-heading heading-size-h1 text-foreground">{title}</h2>
+    </div>
+
+    <ul
+      class="flex gap-4 max-md:-my-1 max-md:-ml-1 max-md:snap-x max-md:snap-mandatory max-md:scroll-pl-1 max-md:overflow-x-auto max-md:overscroll-x-contain max-md:py-1 max-md:pl-1 max-md:mr-[calc(var(--container-gutter)*-1)] max-md:pr-(--container-gutter) max-md:[scrollbar-width:none] md:grid md:grid-cols-3 md:gap-12"
+      data-site-gallery-track
+    >
+      {
+        works.map((work) => (
+          <li data-situations-work={work.id} class="situations-work w-75 shrink-0 snap-start md:w-auto">
+            <article class="relative flex h-full flex-col gap-3 has-[a:focus-visible]:rounded-lg has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring md:gap-5">
+              <div class="@container aspect-[300/140] w-full overflow-hidden rounded-md md:aspect-[357/200]">
+                <WorkThumb kind={work.data.kind} title={work.data.title} class="bg-(--neutral-100)" />
+              </div>
+              <p class="text-base text-muted-foreground">{summaries.get(work.id) ?? work.data.summary}</p>
+              <Button
+                as="a"
+                href={localizedHref(Astro.currentLocale, `/lavori/${work.id}`)}
+                variant="ghost"
+                size="md"
+                aria-label={`${t('works.readCase')}: ${work.data.title}`}
+                class="mt-auto self-start text-primary outline-none hover:text-primary after:absolute after:inset-0 after:content-['']"
+              >
+                {t('works.readCase')}
+              </Button>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="flex items-center gap-1.5 md:hidden" aria-hidden="true">
+      {
+        works.map(() => (
+          <span
+            class="h-1.5 w-1.5 rounded-full bg-border transition-[width,background-color] duration-(--duration-slow) data-active:w-4.5 data-active:bg-primary motion-reduce:transition-none"
+            data-site-gallery-dot
+          />
+        ))
+      }
+    </div>
+  </Container>
+</section>
+
+<script>
+  import { bindSiteGalleries } from '@/lib/motion/site-gallery'
+
+  bindSiteGalleries()
+</script>

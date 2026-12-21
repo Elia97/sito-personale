@@ -1,0 +1,79 @@
+.terms-view {
+  color: var(--neutral-400);
+  transition:
+    color 150ms,
+    background-color 150ms;
+  &:hover {
+    color: var(--neutral-50);
+  }
+  :checked + & {
+    background-color: var(--neutral-50);
+    color: var(--neutral-900);
+  }
+  :focus-visible + & {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+.terms-agency-only {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 400ms,
+    visibility 400ms;
+  .terms:has(input[value="agency"]:checked) & {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+.terms-site {
+  border-radius: 10px;
+  box-shadow: 0 0 80px 0 color-mix(in oklab, var(--brand-500) 50%, transparent);
+  @media (width >= 48rem) {
+    border-radius: 0.75rem;
+    box-shadow: 0 0 60px 0 color-mix(in oklab, var(--brand-500) 50%, transparent);
+  }
+}
+
+.terms-label {
+  background-color: var(--brand-700);
+  color: var(--neutral-50);
+}
+
+.case-figure {
+  border-color: transparent;
+  box-shadow: 0 24px 48px -12px rgb(18 17 15 / 0.18);
+  @media (width < 48rem) {
+    aspect-ratio: 2.28;
+  }
+}
+
+.terms-glow {
+  inset: -5rem -4rem;
+  @media (width >= 48rem) {
+    inset: -8rem -7.5rem;
+  }
+}
+
+.terms-site-title {
+  @media (width < 48rem) {
+    font-size: var(--text-3xl);
+    line-height: 2.25rem;
+  }
+}
+
+.case-study {
+  @media (width >= 48rem) {
+    grid-template-columns: 640fr 464fr;
+  }
+}
+
+.case-link {
+  @media (width < 48rem) {
+    width: 100%;
+    background-color: var(--brand);
+    color: var(--brand-foreground);
+  }
+}

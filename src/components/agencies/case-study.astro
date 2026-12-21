@@ -8,6 +8,8 @@ import { getWorks, pickWorks } from '@/lib/works'
 
 import { localizedHref } from '@/i18n/href'
 
+import '@/styles/agencies.css'
+
 type Props = AgenciesSections['caseStudy']
 
 const { eyebrow, title, work: slug, summary, linkLabel } = Astro.props
@@ -22,11 +24,11 @@ const [work] = pickWorks(await getWorks(), [slug])
           {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
           <h2 class="type-heading heading-size-h2 text-balance text-foreground">{title}</h2>
         </div>
-        <article class="grid gap-6 md:grid-cols-[640fr_464fr] md:items-center md:gap-16">
+        <article class="case-study grid gap-6 md:items-center md:gap-16">
           <WorkFigure
             {work}
             sizes="(width >= 48rem) 640px, 100vw"
-            class="border-0 shadow-[0_24px_48px_-12px_rgb(18_17_15/0.18)] max-md:aspect-[2.28]"
+            class="case-figure"
           />
           <div class="flex flex-col items-start gap-4">
             <p class="font-mono text-primary text-xs uppercase">{`${work.data.kind} · ${work.data.status}`}</p>
@@ -39,7 +41,7 @@ const [work] = pickWorks(await getWorks(), [slug])
               size="md"
               shape="pill"
               data-magnetic
-              class="max-md:w-full max-md:bg-brand max-md:text-brand-foreground"
+              class="case-link"
             >
               <span data-magnetic-label class="inline-block">
                 {linkLabel}

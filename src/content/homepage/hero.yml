@@ -1,9 +1,14 @@
 section: hero
-eyebrow: Eyebrow
-title: Titolo principale della homepage
-subtitle: >-
-  Sottotitolo neutro: una frase che riassume la proposta di valore del progetto.
-  Sostituiscilo con il copy reale.
+eyebrow: Sviluppatore web freelance
+title: Siti e software su misura, dall’analisi alla messa online.
+subtitle: 'Sono Elia Zarantonello: capisco il lavoro, lo disegno e lo sviluppo, per agenzie e aziende.'
 buttons:
-  - label: Azione primaria
+  - label: Scrivimi del tuo progetto
     url: /contatti
+  - label: Guarda i lavori
+    url: /lavori
+scene:
+  - work: smoothie-communicate
+    label: Smoothie Communicate · cinque siti
+  - work: pmli
+  - work: buondy

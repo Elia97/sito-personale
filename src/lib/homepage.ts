@@ -9,5 +9,10 @@ export async function getHomepageSections(locale?: string): Promise<HomepageSect
   // loro pick() — il generatore verifica questo letterale di ritorno.
   return {
     hero: pick('hero'),
+    services: pick('services'),
+    works: pick('works'),
+    steps: pick('steps'),
+    cta: pick('cta'),
+    about: pick('about'),
   }
 }

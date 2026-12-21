@@ -1,0 +1,51 @@
+---
+import Button from '@/components/ui/button.astro'
+import Container from '@/components/ui/container.astro'
+
+import type { HomepageSections } from '@/lib/homepage'
+
+import { ctaHref } from '@/i18n/href'
+
+type Props = HomepageSections['cta']
+
+const { title, subtitle, action, secondaryAction } = Astro.props
+const href = (url: string) => ctaHref(Astro.currentLocale, url)
+---
+
+<section class="dark relative overflow-hidden bg-ink py-18 text-foreground md:py-24">
+  <Container class="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+    <div class="flex max-w-160 flex-col gap-3">
+      <h2 class="type-heading heading-size-h1 text-foreground">{title}</h2>
+      {subtitle && <p class="text-lg text-muted-foreground">{subtitle}</p>}
+    </div>
+    <div class="flex flex-col gap-3 md:flex-row md:items-center md:gap-6">
+      <div class="relative">
+        <div class="ink-glow -inset-24 md:-inset-20" aria-hidden="true"></div>
+        <a
+          href={href(action.url)}
+          data-magnetic="strong"
+          class="type-heading relative flex h-12 w-full items-center justify-center rounded-full bg-(--brand-500) text-(--neutral-50) text-lg outline-none ring-offset-2 ring-offset-ink transition-colors hover:bg-(--brand-700) focus-visible:ring-2 focus-visible:ring-ring active:scale-press md:size-44 md:text-2xl"
+        >
+          <span data-magnetic-label class="inline-block">{action.label}</span>
+        </a>
+      </div>
+      {
+        secondaryAction && (
+          <Button
+            as="a"
+            href={href(secondaryAction.url)}
+            variant="inverse"
+            size="lg"
+            shape="pill"
+            data-magnetic
+            class="relative w-full md:w-auto md:px-8"
+          >
+            <span data-magnetic-label class="inline-block">
+              {secondaryAction.label}
+            </span>
+          </Button>
+        )
+      }
+    </div>
+  </Container>
+</section>

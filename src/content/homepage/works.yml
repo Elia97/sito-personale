@@ -1,0 +1,11 @@
+section: works
+eyebrow: Lavori
+title: Per chi ho lavorato
+link:
+  label: Tutti i lavori
+  url: /lavori
+items:
+  - work: smoothie-communicate
+    summary: 'Da maggio 2026 sviluppo i siti dell’agenzia: il suo e quelli dei suoi clienti.'
+  - work: pmli
+  - work: abc-monitor

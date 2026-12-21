@@ -1,5 +1,10 @@
 ---
+import About from '@/components/homepage/about.astro'
+import Cta from '@/components/homepage/cta.astro'
 import Hero from '@/components/homepage/hero.astro'
+import Services from '@/components/homepage/services.astro'
+import Steps from '@/components/homepage/steps.astro'
+import Works from '@/components/homepage/works.astro'
 
 import MainLayout from '@/layouts/main.astro'
 
@@ -17,5 +22,10 @@ const content = await getHomepageSections(Astro.currentLocale)
 
 <MainLayout title={SITE.name} description={t('site.description')} jsonLd={[buildPerson(), buildWebSite()]}>
   <Hero {...content.hero} />
+  <Services {...content.services} />
+  <Works {...content.works} />
+  <Steps {...content.steps} />
+  <About {...content.about} />
+  <Cta {...content.cta} />
   {/* @gen:homepage-sections */}
 </MainLayout>

@@ -1,0 +1,41 @@
+---
+import PanelImage from '@/components/ui/panel-image.astro'
+import WorkThumb from '@/components/works/work-thumb.astro'
+
+import type { Work } from '@/lib/works'
+
+interface Props {
+  work: Work
+  label?: string | undefined
+  position: 'front' | 'back' | 'side'
+  index: number
+}
+
+const { work, label, position, index } = Astro.props
+const { image, phoneImage, kind, title } = work.data
+const shot = position === 'side' ? phoneImage : image
+---
+
+<div class:list={['hero-plane', `hero-plane-${position}`]} style={`--i: ${String(index)}`}>
+  {
+    shot ? (
+      <PanelImage
+        src={shot.src}
+        alt=""
+        widths={[480, 880]}
+        sizes="(min-width: 768px) 440px, 60vw"
+        loading="eager"
+        class="size-full object-cover"
+      />
+    ) : (
+      <WorkThumb {kind} {title} />
+    )
+  }
+  {
+    label && (
+      <p class="absolute bottom-[4.4%] left-[2.7%] rounded-sm bg-(--neutral-50) px-[2.3%] py-[1.2%] font-mono text-(--brand-900) text-[clamp(0.5rem,2.5cqw,0.75rem)] uppercase">
+        {label}
+      </p>
+    )
+  }
+</div>

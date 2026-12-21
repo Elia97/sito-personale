@@ -1,0 +1,92 @@
+---
+import { ArrowRight } from '@lucide/astro'
+
+import { useTranslations } from '@/i18n/translate'
+
+interface Step {
+  title: string
+  text: string
+}
+
+interface Props {
+  id: string
+  items: readonly Step[]
+}
+
+const { id, items } = Astro.props
+const t = useTranslations(Astro.currentLocale)
+const total = String(items.length)
+const status = (current: number) => t('steps.status').replace('{current}', String(current)).replace('{total}', total)
+---
+
+<div data-steps class="flex flex-col gap-6 md:gap-0">
+  <div
+    role="tablist"
+    aria-label={t('steps.tabs')}
+    data-steps-tablist
+    class="flex gap-5 md:hidden [html:not(.js)_&]:hidden"
+  >
+    {
+      items.map((_, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`${id}-tab-${String(index)}`}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          tabindex={index === 0 ? 0 : -1}
+          data-steps-tab
+          data-active={index === 0 ? '' : undefined}
+          class="type-heading-display cursor-pointer rounded-md text-5xl/none text-muted-foreground opacity-30 outline-none transition-opacity focus-visible:ring-2 focus-visible:ring-ring data-active:text-brand-display data-active:opacity-100 motion-reduce:transition-none"
+        >
+          {index + 1}
+        </button>
+      ))
+    }
+  </div>
+
+  <div data-steps-viewport class="grid md:grid-cols-3 md:gap-12">
+    {
+      items.map((step, index) => (
+        <div
+          role="tabpanel"
+          id={`${id}-panel-${String(index)}`}
+          aria-labelledby={`${id}-tab-${String(index)}`}
+          data-steps-panel
+          data-active={index === 0 ? '' : undefined}
+          class="flex flex-col gap-3 max-md:[.js_&]:[grid-area:1/1] max-md:[.js_&]:not-data-active:invisible max-md:[html:not(.js)_&]:mb-8"
+        >
+          <p class="type-heading-display text-6xl/none text-brand-display max-md:[.js_&]:hidden" aria-hidden="true">
+            {index + 1}
+          </p>
+          <h3 class="type-heading heading-size-h4 text-foreground md:mt-5">{step.title}</h3>
+          <p class="text-base text-muted-foreground">{step.text}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="flex items-center justify-between gap-4 md:hidden [html:not(.js)_&]:hidden">
+    <p
+      data-steps-status
+      data-template={t('steps.status')}
+      aria-live="polite"
+      class="font-mono text-muted-foreground text-xs uppercase"
+    >
+      {status(1)}
+    </p>
+    <button
+      type="button"
+      data-steps-next
+      class="type-control inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-secondary px-4 py-2 text-secondary-foreground text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {t('steps.next')}
+      <ArrowRight aria-hidden="true" class="size-4" />
+    </button>
+  </div>
+</div>
+
+<script>
+  import { bindSteps } from '@/lib/motion/steps'
+
+  bindSteps()
+</script>

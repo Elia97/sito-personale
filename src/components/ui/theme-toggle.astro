@@ -8,9 +8,10 @@ import { useTranslations } from '@/i18n/translate'
 
 interface Props {
   class?: string
+  magnetic?: boolean
 }
 
-const { class: className } = Astro.props
+const { class: className, magnetic = false } = Astro.props
 
 const t = useTranslations(Astro.currentLocale)
 ---
@@ -24,8 +25,11 @@ const t = useTranslations(Astro.currentLocale)
   aria-label={t('a11y.toggleTheme')}
   aria-pressed="false"
   title={t('a11y.toggleTheme')}
+  data-magnetic={magnetic ? '' : undefined}
   class={className}
 >
-  <Sun aria-hidden="true" class="hidden size-5 dark:inline" />
-  <Moon aria-hidden="true" class="inline size-5 dark:hidden" />
+  <span data-magnetic-label class="inline-flex">
+    <Sun aria-hidden="true" class="hidden size-5 dark:inline" />
+    <Moon aria-hidden="true" class="inline size-5 dark:hidden" />
+  </span>
 </Button>

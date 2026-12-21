@@ -1,15 +1,20 @@
 import { renderToFragment } from '@test/container'
-import { describe, expect, it } from 'vitest'
+import { SCENE_WORKS } from '@test/helpers/works'
+import { describe, expect, it, vi } from 'vitest'
 
 import Hero from './hero.astro'
+
+vi.mock('@/lib/works', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/works')>()),
+  getWorks: async () => SCENE_WORKS,
+}))
 
 const props = {
   section: 'hero',
   title: 'Titolo',
   buttons: [],
+  scene: [{ work: 'smoothie-communicate', label: 'Cinque siti' }, { work: 'pmli' }, { work: 'buondy' }],
 } as const
-
-const background = { src: 'https://res.cloudinary.com/demo/image/upload/v1712/site/hero.jpg' }
 
 describe('hero.astro', () => {
   it('renders the title as the page h1, since the hero owns it', async () => {
@@ -27,24 +32,10 @@ describe('hero.astro', () => {
     expect(document.body.textContent).toContain(value)
   })
 
-  it('omits them entirely when the content does not', async () => {
-    const document = await renderToFragment(Hero, { props })
-
-    expect(document.querySelectorAll('p')).toHaveLength(0)
-  })
-})
-
-describe('the hero buttons', () => {
-  it('renders no button container when the content declares none', async () => {
-    const document = await renderToFragment(Hero, { props })
-
-    expect(document.querySelectorAll('a')).toHaveLength(0)
-  })
-
-  it('styles only the first cta as the primary action', async () => {
+  it('styles only the first cta as the primary action, both magnetic', async () => {
     const buttons = [
-      { label: 'Contattaci', url: '/contatti' },
-      { label: 'Scopri', url: '/servizi' },
+      { label: 'Scrivimi', url: '/contatti' },
+      { label: 'Guarda i lavori', url: '/lavori' },
     ]
 
     const document = await renderToFragment(Hero, { props: { ...props, buttons } })
@@ -52,32 +43,30 @@ describe('the hero buttons', () => {
     const [primary, secondary] = [...document.querySelectorAll('a')]
     expect(primary?.getAttribute('href')).toBe('/contatti')
     expect(primary?.getAttribute('class')).not.toBe(secondary?.getAttribute('class'))
+    expect(document.querySelectorAll('a[data-magnetic] [data-magnetic-label]')).toHaveLength(2)
   })
 })
 
-describe("lo sfondo dell'hero", () => {
-  it('senza sfondo nel contenuto non rende nessuna immagine', async () => {
+describe('the scene of the hero', () => {
+  it('stays out of the accessibility tree, since the text says it all', async () => {
     const document = await renderToFragment(Hero, { props })
 
-    expect(document.querySelectorAll('img')).toHaveLength(0)
+    expect(document.querySelector('[data-hero-scene]')?.getAttribute('aria-hidden')).toBe('true')
+    expect(document.querySelectorAll('.hero-plane')).toHaveLength(3)
   })
 
-  it('rende lo sfondo come immagine LCP: caricata subito, decodificata in modo sincrono e con priorità alta', async () => {
-    const document = await renderToFragment(Hero, { props: { ...props, image: background } })
+  it('shows the screenshot of the front work with its label, decorative', async () => {
+    const document = await renderToFragment(Hero, { props })
 
-    const image = document.querySelector('img')
-    expect(image?.getAttribute('alt')).toBe('')
-    expect(image?.getAttribute('aria-hidden')).toBe('true')
-    expect(image?.getAttribute('loading')).toBe('eager')
-    expect(image?.getAttribute('decoding')).toBe('sync')
-    expect(image?.getAttribute('fetchpriority')).toBe('high')
-    expect(image?.getAttribute('sizes')).toBe('100vw')
-    expect(image?.getAttribute('srcset')).toContain('640w')
+    const front = document.querySelector('.hero-plane-front')
+    expect(front?.querySelector('img')?.getAttribute('alt')).toBe('')
+    expect(front?.textContent).toContain('Cinque siti')
   })
 
-  it('passa la sezione allo schema scuro, su cui il velo tiene leggibile il testo', async () => {
-    const document = await renderToFragment(Hero, { props: { ...props, image: background } })
+  it('shows a placeholder thumbnail for a work without a screenshot', async () => {
+    const document = await renderToFragment(Hero, { props })
 
-    expect(document.querySelector('section')?.classList.contains('dark')).toBe(true)
+    expect(document.querySelector('.hero-plane-back img')).toBeNull()
+    expect(document.querySelector('.hero-plane-back')?.textContent).toContain('PMLI')
   })
 })

@@ -2,16 +2,17 @@
 import Container from '@/components/ui/container.astro'
 
 import type { AgenciesSections } from '@/lib/agencies'
+import { cn } from '@/lib/utils'
 
-type Props = AgenciesSections['hero']
+type Props = AgenciesSections['hero'] & { titleClass?: string }
 
-const { eyebrow, title, subtitle } = Astro.props
+const { eyebrow, title, subtitle, titleClass } = Astro.props
 ---
 
 <section class="pt-6 pb-14 md:pt-12 md:pb-20">
   <Container class="flex flex-col gap-4 md:gap-5">
     {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
-    <h1 class="type-heading-display heading-size-display max-w-225 text-foreground">{title}</h1>
+    <h1 class={cn('type-heading-display heading-size-display max-w-225 text-foreground', titleClass)}>{title}</h1>
     {subtitle && <p class="max-w-180 text-lg text-muted-foreground md:text-xl">{subtitle}</p>}
   </Container>
 </section>

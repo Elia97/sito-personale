@@ -11,15 +11,28 @@ interface Step {
 interface Props {
   id: string
   items: readonly Step[]
+  scroll?: boolean
 }
 
-const { id, items } = Astro.props
+const { id, items, scroll = false } = Astro.props
 const t = useTranslations(Astro.currentLocale)
 const total = String(items.length)
 const status = (current: number) => t('steps.status').replace('{current}', String(current)).replace('{total}', total)
 ---
 
-<div data-steps class="flex flex-col gap-6 md:gap-0">
+<div data-steps data-steps-scroll={scroll ? '' : undefined} class="flex flex-col gap-6 md:gap-0">
+  {
+    scroll && (
+      <p
+        data-steps-status
+        data-template={t('steps.status')}
+        aria-hidden="true"
+        class="steps-scroll-only mb-10 hidden font-mono text-primary text-xs uppercase"
+      >
+        {status(1)}
+      </p>
+    )
+  }
   <div
     role="tablist"
     aria-label={t('steps.tabs')}
@@ -44,7 +57,7 @@ const status = (current: number) => t('steps.status').replace('{current}', Strin
     }
   </div>
 
-  <div data-steps-viewport class="grid md:grid-cols-3 md:gap-12">
+  <div data-steps-viewport class="grid md:auto-cols-fr md:grid-flow-col md:gap-12">
     {
       items.map((step, index) => (
         <div
@@ -55,7 +68,11 @@ const status = (current: number) => t('steps.status').replace('{current}', Strin
           data-active={index === 0 ? '' : undefined}
           class="flex flex-col gap-3 max-md:[.js_&]:[grid-area:1/1] max-md:[.js_&]:not-data-active:invisible max-md:[html:not(.js)_&]:mb-8"
         >
-          <p class="type-heading-display text-6xl/none text-brand-display max-md:[.js_&]:hidden" aria-hidden="true">
+          <p
+            data-steps-number
+            class="type-heading-display text-6xl/none text-brand-display max-md:[.js_&]:hidden"
+            aria-hidden="true"
+          >
             {index + 1}
           </p>
           <h3 class="type-heading heading-size-h4 text-foreground md:mt-5">{step.title}</h3>

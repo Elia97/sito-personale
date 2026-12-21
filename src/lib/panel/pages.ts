@@ -10,6 +10,7 @@ import { heroSectionSchema } from '@/lib/schemas/homepage/hero'
 import { servicesSectionSchema } from '@/lib/schemas/homepage/services'
 import { stepsSectionSchema } from '@/lib/schemas/homepage/steps'
 import { worksSectionSchema } from '@/lib/schemas/homepage/works'
+import { livePanelSectionSchema } from '@/lib/schemas/process/live-panel'
 
 export const pages = definePanelPages({
   homepage: {
@@ -35,6 +36,19 @@ export const pages = definePanelPages({
       steps: { title: 'Come lavoriamo', file: 'src/content/agencies/steps.yml', schema: stepsSectionSchema() },
       caseStudy: { title: 'Il caso', file: 'src/content/agencies/case-study.yml', schema: caseStudySectionSchema() },
       contact: { title: 'Banner finale', file: 'src/content/agencies/contact.yml', schema: contactSectionSchema() },
+    },
+  },
+  process: {
+    title: 'Come lavoro',
+    sections: {
+      hero: { title: 'Testata', file: 'src/content/process/hero.yml', schema: agenciesHeroSectionSchema() },
+      steps: { title: 'I passi', file: 'src/content/process/steps.yml', schema: stepsSectionSchema() },
+      livePanel: {
+        title: 'Chi aggiorna i contenuti',
+        file: 'src/content/process/live-panel.yml',
+        schema: livePanelSectionSchema(),
+      },
+      contact: { title: 'Banner finale', file: 'src/content/process/contact.yml', schema: contactSectionSchema() },
     },
   },
 })

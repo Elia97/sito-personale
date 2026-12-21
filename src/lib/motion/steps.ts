@@ -12,6 +12,11 @@ const KEY_DIRECTIONS: Readonly<Record<string, StepDirection>> = {
   End: 'last',
 }
 
+export function scrollStepIndex(progress: number, total: number): number {
+  if (total <= 0 || !Number.isFinite(progress)) return 0
+  return Math.min(Math.max(Math.floor(progress * total), 0), total - 1)
+}
+
 export function nextStepIndex(current: number, total: number, direction: StepDirection, wrap: boolean): number {
   if (total <= 0) return 0
   if (direction === 'first') return 0
@@ -25,7 +30,7 @@ interface StepsParts {
   tabs: HTMLElement[]
   panels: HTMLElement[]
   next: HTMLElement | null
-  status: HTMLElement | null
+  statuses: HTMLElement[]
   viewport: HTMLElement | null
 }
 
@@ -34,12 +39,12 @@ function partsOf(root: HTMLElement): StepsParts {
     tabs: [...root.querySelectorAll<HTMLElement>('[data-steps-tab]')],
     panels: [...root.querySelectorAll<HTMLElement>('[data-steps-panel]')],
     next: root.querySelector<HTMLElement>('[data-steps-next]'),
-    status: root.querySelector<HTMLElement>('[data-steps-status]'),
+    statuses: [...root.querySelectorAll<HTMLElement>('[data-steps-status]')],
     viewport: root.querySelector<HTMLElement>('[data-steps-viewport]'),
   }
 }
 
-function render({ tabs, panels, next, status }: StepsParts, index: number): void {
+function render({ tabs, panels, next, statuses }: StepsParts, index: number): void {
   for (const [position, tab] of tabs.entries()) {
     const selected = position === index
     tab.setAttribute('aria-selected', String(selected))
@@ -47,9 +52,11 @@ function render({ tabs, panels, next, status }: StepsParts, index: number): void
     tab.toggleAttribute('data-active', selected)
   }
   for (const [position, panel] of panels.entries()) panel.toggleAttribute('data-active', position === index)
-  const template = status?.dataset.template
-  if (status && template) {
-    status.textContent = template.replace('{current}', String(index + 1)).replace('{total}', String(tabs.length))
+  for (const status of statuses) {
+    const template = status.dataset.template
+    if (template) {
+      status.textContent = template.replace('{current}', String(index + 1)).replace('{total}', String(tabs.length))
+    }
   }
   next?.toggleAttribute('hidden', index === tabs.length - 1)
 }
@@ -84,6 +91,39 @@ function listenForSwipe(viewport: HTMLElement, onSwipe: (direction: StepDirectio
     { signal },
   )
   signal.addEventListener('abort', () => viewport.style.removeProperty('touch-action'))
+}
+
+function pinProgress(track: HTMLElement, pin: HTMLElement): number | null {
+  const pinStyle = getComputedStyle(pin)
+  if (pinStyle.position !== 'sticky') return null
+  const rect = track.getBoundingClientRect()
+  const distance = rect.height - pin.offsetHeight
+  if (distance <= 0) return null
+  return (Number.parseFloat(pinStyle.top) - rect.top) / distance
+}
+
+function listenForScroll(
+  root: HTMLElement,
+  onIndex: (index: number) => void,
+  total: number,
+  signal: AbortSignal,
+): void {
+  const track = root.closest<HTMLElement>('[data-steps-track]')
+  const pin = track?.querySelector<HTMLElement>('[data-steps-pin]')
+  if (!track || !pin) return
+  let frame = 0
+  const update = (): void => {
+    frame = 0
+    const progress = pinProgress(track, pin)
+    if (progress !== null) onIndex(scrollStepIndex(progress, total))
+  }
+  const schedule = (): void => {
+    frame ||= requestAnimationFrame(update)
+  }
+  window.addEventListener('scroll', schedule, { passive: true, signal })
+  window.addEventListener('resize', schedule, { passive: true, signal })
+  signal.addEventListener('abort', () => cancelAnimationFrame(frame))
+  update()
 }
 
 function followSteps(root: HTMLElement, signal: AbortSignal): void {
@@ -126,6 +166,16 @@ function followSteps(root: HTMLElement, signal: AbortSignal): void {
   next?.addEventListener('click', () => go('next', false), { signal })
   if (viewport) listenForSwipe(viewport, (direction) => go(direction, false), signal)
   render(parts, current)
+  if (root.dataset.stepsScroll !== undefined) {
+    listenForScroll(
+      root,
+      (index) => {
+        if (index !== current) select(index)
+      },
+      tabs.length,
+      signal,
+    )
+  }
 }
 
 let controller: AbortController | null = null

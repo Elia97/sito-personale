@@ -8,3 +8,6 @@ items:
     text: 'Ti faccio le domande che servono, poi ti mando una stima a giornate, scritta: sai quanto costa prima di decidere.'
   - title: Disegno, sviluppo e consegno
     text: Vedi il lavoro mentre cresce, fino alla messa online.
+button:
+  label: Come lavoro
+  url: /come-lavoro

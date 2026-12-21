@@ -1,0 +1,13 @@
+section: steps
+title: I cinque passi
+items:
+  - title: Mi scrivi
+    text: Il tipo di lavoro, i tempi e due righe su che cosa ti serve.
+  - title: Capisco il lavoro
+    text: 'Per un sito: poche domande, comprese nel lavoro. Per un software: un’analisi vera, stimata a parte; il documento resta tuo.'
+  - title: La stima
+    text: 'Non ho un listino. Prima di cominciare ti mando una stima a giornate, scritta: sai quanto costa prima di decidere.'
+  - title: Disegno e sviluppo
+    text: Ti mostro come sarà prima di svilupparlo, poi vedi il sito su un indirizzo di prova mentre cresce.
+  - title: La consegna
+    text: Il sito va online sul tuo dominio quando lo decidi tu.

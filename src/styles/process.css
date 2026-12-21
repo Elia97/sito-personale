@@ -1,0 +1,73 @@
+@media (width >= 48rem) {
+  .process-steps [data-steps-number] {
+    font-size: var(--heading-display-font-size);
+    line-height: var(--heading-display-line-height);
+  }
+  .process-steps h3 {
+    font-size: var(--text-2xl);
+    line-height: calc(30 / 24);
+  }
+}
+
+@media (width >= 48rem) and (height >= 40rem) and (prefers-reduced-motion: no-preference) {
+  .js .process-steps {
+    --steps-stretch: 40svh;
+    height: calc(100svh - 6rem + 5 * var(--steps-stretch));
+  }
+  .js .process-steps-pin {
+    position: sticky;
+    top: 6rem;
+    min-height: calc(100svh - 6rem);
+  }
+  .js .process-steps .steps-scroll-only {
+    display: block;
+  }
+  .js .process-steps [data-steps-panel] {
+    transition: opacity 300ms;
+  }
+  .js .process-steps [data-steps-panel]:not([data-active]) {
+    opacity: 0.3;
+    & [data-steps-number] {
+      color: var(--foreground);
+    }
+  }
+}
+
+.live-panel-glow {
+  inset: -6rem -5rem;
+  opacity: 0.55;
+  transition: opacity 600ms;
+  [data-published] & {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.live-panel-preview {
+  border-color: rgb(255 255 255 / 0.7);
+  box-shadow: 0 0 120px 0 color-mix(in oklab, var(--brand-500) 55%, transparent);
+}
+
+.live-panel-field {
+  background-color: var(--neutral-800);
+  color: var(--neutral-50);
+  &::placeholder {
+    color: var(--neutral-400);
+  }
+  &:focus-visible {
+    outline: 1px solid color-mix(in oklab, var(--brand-300) 60%, transparent);
+    outline-offset: 0;
+  }
+}
+
+.live-panel-title {
+  caret-color: var(--brand-300);
+  outline: 1px solid color-mix(in oklab, var(--brand-300) 60%, transparent);
+  outline-offset: -1px;
+}
+
+.live-panel-text {
+  color: var(--neutral-400);
+}

@@ -16,6 +16,17 @@ const resultSchema = z.strictObject({
     .meta({ label: 'Collegamento sotto il numero' }),
 })
 
+const siteSchema = z.strictObject({
+  service: z.string().min(1).meta({ label: 'Servizio', hint: 'Come «Sito», «Ecommerce» o «Software»' }),
+  name: z.string().min(1).meta({ label: 'Nome del sito' }),
+  text: z.string().min(1).meta({ label: 'Una riga', widget: 'textarea' }),
+  url: z.url({ protocol: /^https?$/ }).meta({ label: 'Indirizzo', hint: 'Il testo del collegamento è il dominio' }),
+  image: imageSchema().optional().meta({
+    label: 'Schermata da desktop',
+    hint: "Senza, al suo posto c'è la miniatura con il servizio e il nome",
+  }),
+})
+
 export const worksSchema = z.strictObject({
   title: z.string().min(1).meta({ label: 'Nome del lavoro' }),
   order: z
@@ -36,6 +47,10 @@ export const worksSchema = z.strictObject({
     label: 'Schermata',
     hint: "Senza, al suo posto c'è la miniatura con il tipo e il nome",
   }),
+  phoneImage: imageSchema().optional().meta({
+    label: 'Schermata da telefono',
+    hint: 'Nella testata del caso sul telefono; senza, resta quella da desktop',
+  }),
   caption: z.string().optional().meta({ label: 'Didascalia della figura' }),
   problem: z.string().min(1).meta({ label: 'Il problema', widget: 'textarea' }),
   solution: z.string().min(1).meta({ label: 'La soluzione', widget: 'textarea' }),
@@ -43,15 +58,32 @@ export const worksSchema = z.strictObject({
   facts: z
     .strictObject({
       sector: z.string().min(1).meta({ label: 'Settore e anno' }),
-      roles: z.string().min(1).meta({ label: 'Committenza e ruoli', widget: 'textarea' }),
+      roles: z.string().min(1).optional().meta({
+        label: 'Committenza e ruoli',
+        widget: 'textarea',
+        hint: 'Senza, quando i ruoli stanno sopra i siti',
+      }),
       stack: z.string().min(1).meta({ label: 'Tecnologie' }),
       editors: z.string().min(1).meta({ label: 'Chi aggiorna i contenuti' }),
     })
     .meta({ label: 'I dati' }),
+  sites: z
+    .strictObject({
+      title: z.string().min(1).meta({ label: 'Titolo' }),
+      roles: z.string().min(1).meta({ label: 'Committenza e ruoli', hint: 'Una volta sola, sopra le schede' }),
+      items: z.array(siteSchema).min(1).meta({ label: 'Le schede', hint: 'In ordine di uscita' }),
+    })
+    .optional()
+    .meta({ label: 'I siti', hint: 'Per un caso che raccoglie più siti, come quello di un’agenzia' }),
   contact: z
     .strictObject({
       title: z.string().min(1).meta({ label: 'Domanda' }),
       text: z.string().min(1).meta({ label: 'Testo', widget: 'textarea' }),
+      cta: z
+        .string()
+        .min(1)
+        .optional()
+        .meta({ label: 'Testo del bottone', hint: 'Senza, «Scrivimi di un lavoro come questo»' }),
     })
     .meta({ label: 'Il contatto in fondo' }),
 })

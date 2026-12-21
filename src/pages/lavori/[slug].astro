@@ -2,6 +2,7 @@
 import CaseContact from '@/components/works/case-contact.astro'
 import CaseHeader from '@/components/works/case-header.astro'
 import CaseStory from '@/components/works/case-story.astro'
+import SiteGallery from '@/components/works/site-gallery.astro'
 
 import MainLayout from '@/layouts/main.astro'
 
@@ -41,6 +42,8 @@ const breadcrumb = [
   overlayChrome="light"
 >
   <CaseHeader {work} {breadcrumb} />
-  <CaseStory {work} />
+  <CaseStory {work}>
+    {work.data.sites && <SiteGallery sites={work.data.sites} />}
+  </CaseStory>
   <CaseContact {work} />
 </MainLayout>

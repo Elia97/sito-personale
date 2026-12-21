@@ -31,7 +31,7 @@ const t = useTranslations(Astro.currentLocale)
         shape="pill"
         class="relative w-full px-10 sm:w-auto"
       >
-        {t('works.contactCta')}
+        {contact.cta ?? t('works.contactCta')}
       </Button>
     </div>
   </Container>

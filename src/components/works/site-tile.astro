@@ -1,0 +1,45 @@
+---
+import PanelImage from '@/components/ui/panel-image.astro'
+import WorkThumb from '@/components/works/work-thumb.astro'
+
+import { siteHost, type WorkSite } from '@/lib/works'
+
+interface Props {
+  site: WorkSite
+}
+
+const { service, name, text, url, image } = Astro.props.site
+---
+
+<article
+  class="relative flex h-full flex-col gap-3 overflow-hidden rounded-lg bg-card pb-5 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring"
+>
+  <div class="aspect-[373/247] w-full shrink-0 overflow-hidden">
+    {
+      image ? (
+        <PanelImage
+          src={image.src}
+          alt={image.alt}
+          widths={[380, 760]}
+          sizes="(min-width: 1024px) 373px, 300px"
+          class="size-full object-cover object-top"
+        />
+      ) : (
+        <WorkThumb kind={service} title={name} />
+      )
+    }
+  </div>
+  <div class="flex flex-col gap-2 px-5">
+    <p class="font-mono text-primary text-xs uppercase">{service}</p>
+    <h3 class="type-heading heading-size-h3 text-primary">{name}</h3>
+    <p class="text-base text-muted-foreground">{text}</p>
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="self-start font-medium text-primary text-sm underline-offset-4 outline-none after:absolute after:inset-0 after:content-[''] hover:underline"
+    >
+      {siteHost(url)} ↗
+    </a>
+  </div>
+</article>

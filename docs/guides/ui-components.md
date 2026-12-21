@@ -646,6 +646,19 @@ Si accendono dalla pagina, `<MainLayout heroOverlay overlayChrome="light">`, e p
 - `src/pages/index.astro` non lo accende, benché l'hero di `src/components/homepage/hero.astro` sia
   `min-h-svh`.
 
+### L'header appiccicato sopra le sezioni d'inchiostro
+
+Senza `heroOverlay` l'header prende il colore della sezione che ha sotto: `bindHeaderTone()`, in
+`src/lib/motion/header-tone.ts`, gli mette `.dark` finché una `section.bg-ink` o il footer passa
+sotto la sua metà, e con `.dark` il fondo diventa `bg-ink`. Porta tre fatti:
+
+- una sezione scura a tutta larghezza va scritta `dark bg-ink` su un `<section>`, o l'header resta di
+  carta; una fascia dentro il contenitore, come `cta-banner.astro`, non lo cambia di proposito;
+- l'opacità del fondo regge l'AA anche a cavallo fra due sezioni, sopra un'immagine e senza
+  JavaScript: `src/styles/contrast.test.ts` la legge da `header.astro` e la prova sul nero e sul bianco;
+- dentro un `.dark` locale `dark:` non dice più il tema della pagina: l'icona di `theme-toggle.astro`
+  usa `in-[html.dark]:`.
+
 ### Gusci condivisi con un'opinione, contro le primitive di `ui/`
 
 Quando lo stesso layout con uno sfondo decorativo si ripete su più pagine, si estrae un guscio di

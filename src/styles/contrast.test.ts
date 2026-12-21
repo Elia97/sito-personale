@@ -1,6 +1,15 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-import { controlHoverMix, hoverRatio, type Oklch, primitives, ratio, roles } from '../../test/helpers/css-tokens.ts'
+import {
+  controlHoverMix,
+  hoverRatio,
+  type Oklch,
+  primitives,
+  ratio,
+  role,
+  roles,
+} from '../../test/helpers/css-tokens.ts'
 
 // Forma eseguibile di docs/guides/ui-components.md § Contrasto.
 
@@ -72,6 +81,22 @@ const HOVER_PAIRS = [
 ] as const
 const hoverMix = controlHoverMix()
 
+const BLACK: Oklch = [0, 0, 0]
+const WHITE: Oklch = [1, 0, 0]
+const header = readFileSync(new URL('../components/layout/header.astro', import.meta.url), 'utf8')
+
+function headerTransparency(surface: string): number {
+  const [, percent] = header.match(new RegExp(`bg-${surface}/(\\d+)`)) ?? []
+  if (!percent) throw new Error(`header.astro non ha più un fondo bg-${surface}/<opacità>`)
+  return 1 - Number(percent) / 100
+}
+
+const HEADER_SURFACES = [
+  ['di carta', light, 'background', BLACK],
+  ['del tema scuro', dark, 'background', WHITE],
+  ["d'inchiostro", dark, 'ink', WHITE],
+] as const
+
 describe.each(themes)('%s theme', (_name, tokens) => {
   it.each(TEXT_PAIRS)('%s on %s clears 4.5:1', (fg, bg) => {
     const pair = [tokens[fg], tokens[bg]] as const
@@ -94,5 +119,13 @@ describe.each(themes)('%s theme', (_name, tokens) => {
 describe('dark theme, on the ink sections', () => {
   it.each(INK_PAIRS)('%s on %s clears 4.5:1', (fg, bg) => {
     expect(ratio(dark[fg] as Oklch, dark[bg] as Oklch)).toBeGreaterThanOrEqual(4.5)
+  })
+})
+
+describe.each(HEADER_SURFACES)("l'intestazione %s, sul fondo peggiore", (_name, tokens, surface, page) => {
+  it.each(['primary', 'foreground'])('%s supera 4,5:1', (text) => {
+    const mix = { color: 'transparent', amount: headerTransparency(surface) } as const
+    const file = tokens === light ? 'light.css' : 'dark.css'
+    expect(hoverRatio(role(tokens, text, file), role(tokens, surface, file), page, mix)).toBeGreaterThanOrEqual(4.5)
   })
 })

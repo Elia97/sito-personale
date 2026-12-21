@@ -1,3 +1,4 @@
+import { clamp01, smoothstep } from './easing'
 import type { Point } from './spring'
 
 // x e y sono nelle coordinate della tavola da 1440×800, le stesse di ROUTE.
@@ -65,13 +66,6 @@ const between = (from: Point, to: Point, amount: number): Point => ({
   y: lerp(from.y, to.y, amount),
 })
 const distance = (from: Point, to: Point): number => Math.hypot(to.x - from.x, to.y - from.y)
-
-export const clamp01 = (value: number): number => Math.max(0, Math.min(1, value))
-
-export function smoothstep(value: number): number {
-  const t = clamp01(value)
-  return t * t * (3 - 2 * t)
-}
 
 function bend(before: Point, corner: Point, after: Point): Point[] {
   const incoming = distance(before, corner)

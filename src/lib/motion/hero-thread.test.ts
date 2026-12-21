@@ -1,14 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  boardBeside,
-  boardInside,
-  POINT_COUNT,
-  REST_POSE,
-  RUST_START,
-  smoothstep,
-  threadPoints,
-} from '@/lib/motion/hero-thread'
+import { boardBeside, boardInside, POINT_COUNT, REST_POSE, RUST_START, threadPoints } from '@/lib/motion/hero-thread'
 
 const UNTANGLED = { x: 1280, y: 700, near: 1, loose: 0 }
 const TANGLED = { x: 100, y: 400, near: 1, loose: 0 }
@@ -65,12 +57,6 @@ describe('threadPoints', () => {
 
   it('turns to rust at the button', () => {
     expect(threadPoints({ ...REST_POSE, loose: 1 })[RUST_START]?.y).toBeCloseTo(494, 0)
-  })
-})
-
-describe('smoothstep', () => {
-  it('stays between zero and one', () => {
-    expect([-1, 0, 0.5, 1, 2].map(smoothstep)).toEqual([0, 0, 0.5, 1, 1])
   })
 })
 

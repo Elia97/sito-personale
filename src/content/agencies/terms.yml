@@ -1,25 +1,21 @@
 section: terms
 eyebrow: I termini
-title: Quello che ti garantisco, per iscritto
-views:
-  legend: Guarda il sito di prova
-  client:
-    label: Come lo vede il cliente
-    shortLabel: Il cliente
-  agency:
-    label: Come lo vedi tu
-    shortLabel: Tu, agenzia
+sides:
+  legend: Guarda il fondale
+  front:
+    title: Davanti il tuo cliente.
+    button: Davanti
+    caption: Quello che vede il tuo cliente
+  back:
+    title: Dietro, io.
+    button: Dietro le quinte
+    caption: Quello che ti garantisco, per iscritto
 site:
   logo: Logo del tuo cliente
   menu: [Chi siamo, Servizi, Contatti]
   mobileMenu: Menu
   title: Il sito del tuo cliente, con il suo nome e basta
-  labels:
-    - 'Codice: nel repository della tua agenzia'
-    - 'Sviluppo: Elia, per conto tuo'
-    - Il cliente non vede niente di questo
   footer: © 2026 Il tuo cliente · Privacy · Cookie
-  credit: 'Nessun credito: il nome dello sviluppatore non compare'
 items:
   - title: Il tuo cliente non mi vede
     text: Parlo con te, non con il tuo cliente.

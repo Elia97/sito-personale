@@ -12,20 +12,17 @@ const valid = {
   hero: { section: 'hero', title: 'Lavoro per conto della tua agenzia' },
   terms: {
     section: 'terms',
-    title: 'Quello che ti garantisco',
-    views: {
-      legend: 'Guarda il sito di prova',
-      client: { label: 'Come lo vede il cliente', shortLabel: 'Il cliente' },
-      agency: { label: 'Come lo vedi tu' },
+    sides: {
+      legend: 'Guarda il fondale',
+      front: { title: 'Davanti il tuo cliente.', button: 'Davanti', caption: 'Quello che vede' },
+      back: { title: 'Dietro, io.', button: 'Dietro le quinte', caption: 'Quello che ti garantisco' },
     },
     site: {
       logo: 'Logo',
       menu: ['Chi siamo'],
       mobileMenu: 'Menu',
       title: 'Il sito del tuo cliente',
-      labels: ['Codice: nel tuo repository'],
       footer: '© Il tuo cliente',
-      credit: 'Nessun credito',
     },
     items: [term],
   },

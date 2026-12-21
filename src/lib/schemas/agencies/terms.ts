@@ -1,8 +1,9 @@
 import { z } from 'astro/zod'
 
-const viewSchema = z.strictObject({
-  label: z.string().min(1).meta({ label: 'Etichetta' }),
-  shortLabel: z.string().min(1).optional().meta({ label: 'Etichetta corta', hint: 'Per il telefono' }),
+const sideSchema = z.strictObject({
+  title: z.string().min(1).meta({ label: 'La sua metà del titolo', hint: 'Si accende quando il lato è in vista' }),
+  button: z.string().min(1).meta({ label: 'Bottone' }),
+  caption: z.string().min(1).meta({ label: 'Didascalia', hint: 'Sotto il fondale' }),
 })
 
 const termSchema = z.strictObject({
@@ -14,31 +15,22 @@ export function termsSectionSchema() {
   return z.strictObject({
     section: z.literal('terms'),
     eyebrow: z.string().optional().meta({ label: 'Occhiello' }),
-    title: z.string().min(1).meta({ label: 'Titolo' }),
-    views: z
+    sides: z
       .strictObject({
-        legend: z
-          .string()
-          .min(1)
-          .meta({ label: 'Nome dell’interruttore', hint: 'Lo legge chi usa un lettore di schermo' }),
-        client: viewSchema.meta({ label: 'La vista del cliente' }),
-        agency: viewSchema.meta({ label: 'La vista dell’agenzia' }),
+        legend: z.string().min(1).meta({ label: 'Nome dei bottoni', hint: 'Lo legge chi usa un lettore di schermo' }),
+        front: sideSchema.meta({ label: 'Davanti' }),
+        back: sideSchema.meta({ label: 'Dietro' }),
       })
-      .meta({ label: 'L’interruttore' }),
+      .meta({ label: 'I due lati del fondale' }),
     site: z
       .strictObject({
         logo: z.string().min(1).meta({ label: 'Logo' }),
         menu: z.array(z.string().min(1)).min(1).meta({ label: 'Le voci del menu' }),
         mobileMenu: z.string().min(1).meta({ label: 'Il menu sul telefono' }),
         title: z.string().min(1).meta({ label: 'Titolo' }),
-        labels: z
-          .array(z.string().min(1))
-          .min(1)
-          .meta({ label: 'Le etichette dell’agenzia', hint: 'Compaiono solo nella vista dell’agenzia' }),
         footer: z.string().min(1).meta({ label: 'Il piè di pagina' }),
-        credit: z.string().min(1).meta({ label: 'La nota sui crediti', hint: 'Solo nella vista dell’agenzia' }),
       })
-      .meta({ label: 'Il sito di prova' }),
-    items: z.array(termSchema).min(1).max(4).meta({ label: 'I termini' }),
+      .meta({ label: 'Il sito del cliente, davanti' }),
+    items: z.array(termSchema).min(1).max(4).meta({ label: 'Le garanzie, dietro' }),
   })
 }

@@ -79,7 +79,7 @@ describe('footer.astro', () => {
   })
 })
 
-// [HARD] GDPR: unica revoca del consenso, perché src/lib/consent/iubenda.ts spegne floatingPreferencesButtonDisplay.
+// [HARD] GDPR: revoca del consenso, insieme al bottone che iubenda Free impone (src/lib/consent/iubenda.ts).
 describe('il controllo delle preferenze cookie', () => {
   it('manca senza una CMP configurata, che è come il template arriva', async () => {
     expect(cmpControl(await renderFooter())).toBeNull()

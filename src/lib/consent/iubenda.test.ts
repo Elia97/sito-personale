@@ -86,3 +86,9 @@ describe('buildCsConfiguration — consent cookie', () => {
     expect(buildCsConfiguration(csOptions()).localConsentDomainExact).toBe(true)
   })
 })
+
+describe('buildCsConfiguration — preferences button', () => {
+  it('anchors the button to the right edge', () => {
+    expect(buildCsConfiguration(csOptions()).floatingPreferencesButtonDisplay).toBe('anchored-center-right')
+  })
+})

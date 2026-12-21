@@ -30,7 +30,7 @@ const href = (path: string) => localizedHref(Astro.currentLocale, path)
 
 const headerClass = heroOverlay
   ? 'absolute inset-x-0 top-0 z-header'
-  : 'sticky top-0 z-header bg-background/80 backdrop-blur-sm supports-backdrop-filter:bg-background/60'
+  : 'sticky top-0 z-header bg-background/90 backdrop-blur-sm [&.dark]:bg-ink/90 motion-safe:transition-colors'
 
 const wordmarkClass = lightChrome ? 'text-white' : 'text-foreground'
 
@@ -46,9 +46,9 @@ const controlClass = lightChrome
 const toggleClass = lightChrome ? controlClass : 'text-primary hover:mix:bg-foreground/10 hover:text-primary'
 ---
 
-<header transition:name="site-header" class={cn('w-full', headerClass)}>
+<header transition:name="site-header" data-header-tone={heroOverlay ? undefined : ''} class={cn('w-full', headerClass)}>
   <Container class="flex items-center justify-between py-4 md:grid md:grid-cols-[1fr_auto_1fr] md:py-6">
-    <a href={href('/')} class={cn('type-wordmark justify-self-start', wordmarkClass)}>{SITE.name}</a>
+    <a href={href('/')} class={cn('type-wordmark justify-self-start motion-safe:transition-colors', wordmarkClass)}>{SITE.name}</a>
 
     <nav aria-label={t('a11y.primaryNav')} class="hidden items-center gap-8 md:flex">
       {
@@ -103,7 +103,9 @@ const toggleClass = lightChrome ? controlClass : 'text-primary hover:mix:bg-fore
 <MobileNav {locales} {languagePrefetch} />
 
 <script>
-  import { bindMagnetic } from '@/lib/motion/magnetic'
+  import { bindHeaderTone } from '@/lib/motion/header-tone'
 
-  bindMagnetic()
+  bindHeaderTone()
+  // Differito: con `magnetic.ts` statico /contatti pesa 20,2 KB, oltre i 20 di `perf:bundle`.
+  import('@/lib/motion/magnetic').then(({ bindMagnetic }) => bindMagnetic())
 </script>

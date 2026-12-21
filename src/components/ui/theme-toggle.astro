@@ -1,5 +1,6 @@
 ---
 // theme-script.astro delega il click su `[data-theme-toggle]`.
+// header-tone.ts mette `.dark` sull'header: qui `dark:` non dice il tema della pagina, `in-[html.dark]:` sì.
 import { Moon, Sun } from '@lucide/astro'
 
 import Button from '@/components/ui/button.astro'
@@ -29,7 +30,7 @@ const t = useTranslations(Astro.currentLocale)
   class={className}
 >
   <span data-magnetic-label class="inline-flex">
-    <Sun aria-hidden="true" class="hidden size-5 dark:inline" />
-    <Moon aria-hidden="true" class="inline size-5 dark:hidden" />
+    <Sun aria-hidden="true" class="hidden size-5 in-[html.dark]:inline" />
+    <Moon aria-hidden="true" class="inline size-5 in-[html.dark]:hidden" />
   </span>
 </Button>

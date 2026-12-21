@@ -107,7 +107,7 @@ export const it = {
   'footer.vatNumber': 'P. IVA',
 
   'page.lavoriIndex.title': 'I lavori',
-  'page.lavoriIndex.description': 'Ogni lavoro dice per chi l’ho fatto, che cosa risolve e se è online.',
+  'page.lavoriIndex.description': 'Ogni lavoro dice per chi è, che cosa risolve e se è online.',
   'page.lavori.title': 'Lavori',
 
   'works.filters': 'Filtra i lavori',

@@ -11,6 +11,7 @@ export async function getAgenciesSections(locale?: string): Promise<AgenciesSect
     hero: pick('hero'),
     terms: pick('terms'),
     steps: pick('steps'),
+    panel: pick('panel'),
     caseStudy: pick('caseStudy'),
     contact: pick('contact'),
   }

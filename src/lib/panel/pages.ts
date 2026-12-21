@@ -4,6 +4,7 @@ import { definePanelPages } from '@elia97/pannello'
 import CaseStudy from '@/components/agencies/case-study.astro'
 import Contact from '@/components/agencies/contact.astro'
 import AgenciesHero from '@/components/agencies/hero.astro'
+import Panel from '@/components/agencies/panel.astro'
 import Terms from '@/components/agencies/terms.astro'
 import ContactDetails from '@/components/contact/contact-details.astro'
 import About from '@/components/homepage/about.astro'
@@ -23,6 +24,7 @@ import SoftwareWorks from '@/components/software/works.astro'
 import { caseStudySectionSchema } from '@/lib/schemas/agencies/case-study'
 import { contactSectionSchema } from '@/lib/schemas/agencies/contact'
 import { agenciesHeroSectionSchema } from '@/lib/schemas/agencies/hero'
+import { panelSectionSchema } from '@/lib/schemas/agencies/panel'
 import { termsSectionSchema } from '@/lib/schemas/agencies/terms'
 import { emailSectionSchema } from '@/lib/schemas/contact-page/email'
 import { aboutSectionSchema } from '@/lib/schemas/homepage/about'
@@ -87,6 +89,12 @@ export const pages = definePanelPages({
         file: 'src/content/agencies/steps.yml',
         schema: stepsSectionSchema(),
         component: Steps,
+      },
+      panel: {
+        title: 'Il pannello',
+        file: 'src/content/agencies/panel.yml',
+        schema: panelSectionSchema(),
+        component: Panel,
       },
       caseStudy: {
         title: 'Il caso',

@@ -27,7 +27,7 @@ const summaries = new Map(items.flatMap((item) => (item.summary ? [[item.work, i
   data-situations-works
   data-site-gallery
   aria-labelledby="software-works-title"
-  class="scroll-mt-24 bg-background pb-14 md:pb-30"
+  class="software-works bg-background pb-14 md:pb-30"
 >
   <Container class="flex flex-col gap-6 md:gap-6">
     <div class="flex flex-col gap-2.5 md:gap-4">
@@ -43,7 +43,7 @@ const summaries = new Map(items.flatMap((item) => (item.summary ? [[item.work, i
         works.map((work) => (
           <li data-situations-work={work.id} class="situations-work w-75 shrink-0 snap-start md:w-auto">
             <article class="relative flex h-full flex-col gap-3 has-[a:focus-visible]:rounded-lg has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring md:gap-5">
-              <div class="@container aspect-[300/140] w-full overflow-hidden rounded-md md:aspect-[357/200]">
+              <div class="software-work-thumb @container w-full overflow-hidden rounded-md">
                 <WorkThumb kind={work.data.kind} title={work.data.title} class="bg-(--neutral-100)" />
               </div>
               <p class="text-base text-muted-foreground">{summaries.get(work.id) ?? work.data.summary}</p>
@@ -53,7 +53,7 @@ const summaries = new Map(items.flatMap((item) => (item.summary ? [[item.work, i
                 variant="ghost"
                 size="md"
                 aria-label={`${t('works.readCase')}: ${work.data.title}`}
-                class="mt-auto self-start text-primary outline-none hover:text-primary after:absolute after:inset-0 after:content-['']"
+                class="software-work-link mt-auto self-start text-primary outline-none after:absolute after:inset-0 after:content-['']"
               >
                 {t('works.readCase')}
               </Button>

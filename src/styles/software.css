@@ -36,3 +36,18 @@
     display: none;
   }
 }
+
+.software-works {
+  scroll-margin-top: 6rem;
+}
+
+.software-work-thumb {
+  aspect-ratio: 300 / 140;
+  @media (width >= 48rem) {
+    aspect-ratio: 357 / 200;
+  }
+}
+
+.software-work-link:hover {
+  color: var(--primary);
+}

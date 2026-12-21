@@ -1,0 +1,28 @@
+---
+import Button from '@/components/ui/button.astro'
+import Container from '@/components/ui/container.astro'
+
+interface Props {
+  title: string
+  text: string
+  href: string
+  label: string
+}
+
+const { title, text, href, label } = Astro.props
+---
+
+<section class="dark relative overflow-hidden bg-ink py-18 text-foreground md:py-30">
+  <Container class="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+    <div class="flex max-w-160 flex-col gap-3">
+      <h2 class="type-heading heading-size-h1 text-foreground">{title}</h2>
+      <p class="text-lg text-muted-foreground md:text-xl">{text}</p>
+    </div>
+    <div class="relative self-start max-sm:w-full lg:self-center">
+      <div class="ink-glow -inset-x-24 -inset-y-36" aria-hidden="true"></div>
+      <Button as="a" {href} variant="glow" size="lg" shape="pill" data-magnetic class="relative w-full px-10 sm:w-auto">
+        <span data-magnetic-label class="inline-block">{label}</span>
+      </Button>
+    </div>
+  </Container>
+</section>

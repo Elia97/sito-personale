@@ -4,3 +4,6 @@ subtitle: 'Scrivimi: ti rispondo entro un giorno lavorativo.'
 action:
   label: Scrivimi
   url: /contatti
+secondaryAction:
+  label: Per le agenzie
+  url: /per-le-agenzie

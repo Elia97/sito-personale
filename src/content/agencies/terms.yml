@@ -1,0 +1,31 @@
+section: terms
+eyebrow: I termini
+title: Quello che ti garantisco, per iscritto
+views:
+  legend: Guarda il sito di prova
+  client:
+    label: Come lo vede il cliente
+    shortLabel: Il cliente
+  agency:
+    label: Come lo vedi tu
+    shortLabel: Tu, agenzia
+site:
+  logo: Logo del tuo cliente
+  menu: [Chi siamo, Servizi, Contatti]
+  mobileMenu: Menu
+  title: Il sito del tuo cliente, con il suo nome e basta
+  labels:
+    - 'Codice: nel repository della tua agenzia'
+    - 'Sviluppo: Elia, per conto tuo'
+    - Il cliente non vede niente di questo
+  footer: © 2026 Il tuo cliente · Privacy · Cookie
+  credit: 'Nessun credito: il nome dello sviluppatore non compare'
+items:
+  - title: Il tuo cliente non mi vede
+    text: Parlo con te, non con il tuo cliente.
+  - title: Niente crediti sul suo sito
+    text: Il mio nome non compare nel sito né nel suo piè di pagina.
+  - title: Il codice nel tuo repository
+    text: Lavoro nel repository che indichi tu, e alla consegna resta tuo.
+  - title: La riservatezza
+    text: Quello che mi mostri del cliente resta fra noi. Un lavoro fatto per te lo mostro qui solo se non lo escludi.

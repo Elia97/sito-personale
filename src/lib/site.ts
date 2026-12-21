@@ -16,6 +16,7 @@ export const SITE = {
   // `href` è il percorso nella lingua di default: localizedHref() aggiunge il prefisso per lingua.
   nav: [
     { key: 'nav.works', href: '/lavori' },
+    { key: 'nav.agencies', href: '/per-le-agenzie' },
     { key: 'nav.contact', href: '/contatti' },
   ],
   cta: { key: 'nav.cta', href: '/contatti' },

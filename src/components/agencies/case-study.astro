@@ -1,0 +1,55 @@
+---
+import Button from '@/components/ui/button.astro'
+import Container from '@/components/ui/container.astro'
+import WorkFigure from '@/components/works/work-figure.astro'
+
+import type { AgenciesSections } from '@/lib/agencies'
+import { getWorks, pickWorks } from '@/lib/works'
+
+import { localizedHref } from '@/i18n/href'
+
+import '@/styles/agencies.css'
+
+type Props = AgenciesSections['caseStudy']
+
+const { eyebrow, title, work: slug, summary, linkLabel } = Astro.props
+const [work] = pickWorks(await getWorks(), [slug])
+---
+
+{
+  work && (
+    <section class="bg-background py-14 md:py-30">
+      <Container class="flex flex-col gap-6 md:gap-12">
+        <div class="flex flex-col gap-3 md:gap-4">
+          {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
+          <h2 class="type-heading heading-size-h2 text-balance text-foreground">{title}</h2>
+        </div>
+        <article class="case-study grid gap-6 md:items-center md:gap-16">
+          <WorkFigure
+            {work}
+            sizes="(width >= 48rem) 640px, 100vw"
+            class="case-figure"
+          />
+          <div class="flex flex-col items-start gap-4">
+            <p class="font-mono text-primary text-xs uppercase">{`${work.data.kind} · ${work.data.status}`}</p>
+            <h3 class="type-heading heading-size-h1 text-foreground">{work.data.title}</h3>
+            <p class="text-lg text-muted-foreground">{summary ?? work.data.summary}</p>
+            <Button
+              as="a"
+              href={localizedHref(Astro.currentLocale, `/lavori/${work.id}`)}
+              variant="secondary"
+              size="md"
+              shape="pill"
+              data-magnetic
+              class="case-link"
+            >
+              <span data-magnetic-label class="inline-block">
+                {linkLabel}
+              </span>
+            </Button>
+          </div>
+        </article>
+      </Container>
+    </section>
+  )
+}

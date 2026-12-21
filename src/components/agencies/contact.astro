@@ -1,0 +1,13 @@
+---
+import ContactBand from '@/components/ui/contact-band.astro'
+
+import type { AgenciesSections } from '@/lib/agencies'
+
+import { ctaHref } from '@/i18n/href'
+
+type Props = AgenciesSections['contact']
+
+const { title, text, action } = Astro.props
+---
+
+<ContactBand {title} {text} href={ctaHref(Astro.currentLocale, action.url)} label={action.label} />

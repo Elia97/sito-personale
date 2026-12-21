@@ -10,6 +10,7 @@ export const it = {
 
   'nav.home': 'Home',
   'nav.works': 'Lavori',
+  'nav.agencies': 'Per le agenzie',
   'nav.contact': 'Contatti',
   'nav.cta': 'Scrivimi',
 
@@ -115,6 +116,9 @@ export const it = {
   'steps.tabs': 'I passi',
   'steps.next': 'Avanti',
   'steps.status': 'Passo {current} di {total}',
+  'page.perLeAgenzie.title': 'Sviluppo web per agenzie, per conto tuo',
+  'page.perLeAgenzie.description':
+    'Sviluppo i siti e i gestionali dei tuoi clienti dietro le quinte: il cliente resta tuo, il codice nel tuo repository, la stima scritta prima.',
 } as const
 
 export type UIKey = keyof typeof it

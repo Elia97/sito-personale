@@ -1,0 +1,6 @@
+section: contact
+title: Hai un cliente che aspetta?
+text: 'Scrivimi il lavoro e i tempi: ti rispondo entro un giorno lavorativo.'
+action:
+  label: Scrivimi come agenzia
+  url: /contatti

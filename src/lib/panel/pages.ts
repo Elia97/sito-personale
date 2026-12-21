@@ -1,5 +1,9 @@
 import { definePanelPages } from '@elia97/pannello'
 
+import { caseStudySectionSchema } from '@/lib/schemas/agencies/case-study'
+import { contactSectionSchema } from '@/lib/schemas/agencies/contact'
+import { agenciesHeroSectionSchema } from '@/lib/schemas/agencies/hero'
+import { termsSectionSchema } from '@/lib/schemas/agencies/terms'
 import { aboutSectionSchema } from '@/lib/schemas/homepage/about'
 import { ctaSectionSchema } from '@/lib/schemas/homepage/cta'
 import { heroSectionSchema } from '@/lib/schemas/homepage/hero'
@@ -21,6 +25,16 @@ export const pages = definePanelPages({
       steps: { title: 'Come lavoro', file: 'src/content/homepage/steps.yml', schema: stepsSectionSchema() },
       about: { title: 'Chi sono', file: 'src/content/homepage/about.yml', schema: aboutSectionSchema() },
       cta: { title: 'Banner finale', file: 'src/content/homepage/cta.yml', schema: ctaSectionSchema() },
+    },
+  },
+  agencies: {
+    title: 'Per le agenzie',
+    sections: {
+      hero: { title: 'Testata', file: 'src/content/agencies/hero.yml', schema: agenciesHeroSectionSchema() },
+      terms: { title: 'I termini', file: 'src/content/agencies/terms.yml', schema: termsSectionSchema() },
+      steps: { title: 'Come lavoriamo', file: 'src/content/agencies/steps.yml', schema: stepsSectionSchema() },
+      caseStudy: { title: 'Il caso', file: 'src/content/agencies/case-study.yml', schema: caseStudySectionSchema() },
+      contact: { title: 'Banner finale', file: 'src/content/agencies/contact.yml', schema: contactSectionSchema() },
     },
   },
 })

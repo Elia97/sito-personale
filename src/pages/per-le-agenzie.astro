@@ -1,0 +1,38 @@
+---
+import CaseStudy from '@/components/agencies/case-study.astro'
+import Contact from '@/components/agencies/contact.astro'
+import Hero from '@/components/agencies/hero.astro'
+import Terms from '@/components/agencies/terms.astro'
+import Steps from '@/components/homepage/steps.astro'
+
+import MainLayout from '@/layouts/main.astro'
+
+import { getAgenciesSections } from '@/lib/agencies'
+import { buildBreadcrumbList } from '@/lib/seo/json-ld'
+
+import { localizedHref } from '@/i18n/href'
+import { useTranslations } from '@/i18n/translate'
+
+// @gen:agencies-imports (i generatori inseriscono i nuovi import SOPRA questa riga)
+
+const locale = Astro.currentLocale
+const t = useTranslations(locale)
+const title = t('page.perLeAgenzie.title')
+const description = t('page.perLeAgenzie.description')
+const content = await getAgenciesSections(locale)
+const jsonLd = [
+  buildBreadcrumbList([
+    { name: t('nav.home'), url: localizedHref(locale, '/') },
+    { name: t('nav.agencies'), url: localizedHref(locale, '/per-le-agenzie') },
+  ]),
+]
+---
+
+<MainLayout {title} {description} canonicalPath="/per-le-agenzie" {jsonLd}>
+  <Hero {...content.hero} />
+  <Terms {...content.terms} />
+  <Steps {...content.steps} />
+  <CaseStudy {...content.caseStudy} />
+  <Contact {...content.contact} />
+  {/* @gen:agencies-sections */}
+</MainLayout>

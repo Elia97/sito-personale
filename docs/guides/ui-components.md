@@ -643,8 +643,8 @@ Si accendono dalla pagina, `<MainLayout heroOverlay overlayChrome="light">`, e p
   comunque 80px sotto il bordo;
 - `transition:name="site-header"` in `header.astro` lega l'header delle pagine con e senza overlay:
   la view transition li tratta come lo stesso elemento e anima il passaggio dall'uno all'altro;
-- `src/pages/index.astro` non lo accende, benché l'hero di `src/components/homepage/hero.astro` sia
-  `min-h-svh`.
+- `src/pages/index.astro` non lo accende: la sua testata passa sotto l'header appiccicato, che resta
+  con lo scorrimento (§ L'header trasparente in cima alla home).
 
 ### L'header appiccicato sopra le sezioni d'inchiostro
 
@@ -658,6 +658,20 @@ sotto la sua metà, e con `.dark` il fondo diventa `bg-ink`. Porta tre fatti:
   JavaScript: `src/styles/contrast.test.ts` la legge da `header.astro` e la prova sul nero e sul bianco;
 - dentro un `.dark` locale `dark:` non dice più il tema della pagina: l'icona di `theme-toggle.astro`
   usa `in-[html.dark]:`.
+
+### L'header trasparente in cima alla home
+
+La testata della home è alta `100svh` con l'header dentro: `hero.astro` risale con un margine
+negativo pari all'altezza dell'header, `-mt-19` sul telefono e `md:-mt-24`, e la ridà come padding.
+Se cambia l'altezza dell'header cambiano anche quei due valori. Finché la pagina è in cima,
+`bindHeroScene()` (`src/lib/motion/hero-scene.ts`) mette `data-clear` sull'header, e
+`src/styles/home.css` gli toglie fondo e sfocatura, così non taglia la scena né la luce; al primo
+scorrimento torna di carta. Senza JavaScript resta di carta sempre.
+
+La scena è il filo disegnato su un `<canvas>`: `hero-thread.ts` ha la geometria, nelle coordinate
+della tavola da 1440×800, `hero-canvas.ts` la pittura, `hero-aim.ts` la posa verso cui il filo si
+muove. I colori sono le proprietà `--thread*` di `home.css`, rilette quando cambia il tema. La
+luce passa dietro i testi: `src/styles/contrast.test.ts` li prova sul suo punto più forte.
 
 ### Gusci condivisi con un'opinione, contro le primitive di `ui/`
 

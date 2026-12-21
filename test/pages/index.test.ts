@@ -1,6 +1,6 @@
 import { renderToFragment } from '@test/container'
 import { SECOND_LOCALE_DESCRIPTION, twoLocaleManifest } from '@test/helpers/second-locale'
-import { SCENE_WORKS } from '@test/helpers/works'
+import { HOME_WORKS } from '@test/helpers/works'
 import { describe, expect, it, vi } from 'vitest'
 
 import Homepage from '@/pages/index.astro'
@@ -12,17 +12,13 @@ vi.mock('@/i18n/ui', async (importOriginal) => {
 })
 vi.mock('@/lib/works', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/works')>()),
-  getWorks: async () => SCENE_WORKS,
+  getWorks: async () => HOME_WORKS,
 }))
 vi.mock('@/lib/homepage', () => {
   const cta = { label: 'Write', url: '/contatti' }
   return {
     getHomepageSections: async () => ({
-      hero: {
-        title: 'Title',
-        buttons: [],
-        scene: [{ work: 'smoothie-communicate' }, { work: 'pmli' }, { work: 'buondy' }],
-      },
+      hero: { title: 'Title', buttons: [] },
       services: {
         title: 'Services',
         items: [{ kind: 'Software', name: 'PMLI', proof: 'Proof', title: 'Software', text: 'Text' }],

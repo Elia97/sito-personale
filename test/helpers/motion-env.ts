@@ -1,6 +1,6 @@
 import { vi } from 'vitest'
 
-export interface MediaState {
+interface MediaState {
   reduced: boolean
   fine: boolean
   desktop: boolean
@@ -15,6 +15,7 @@ export interface MotionEnv {
   intersect: (target: Element, isIntersecting: boolean) => void
   observed: () => Element[]
   disconnected: () => number
+  resize: (target: Element) => void
 }
 
 type MediaListener = (event: { matches: boolean }) => void
@@ -107,9 +108,34 @@ function stubObservers(): Pick<MotionEnv, 'intersect' | 'observed' | 'disconnect
   }
 }
 
+function stubResizes(): Pick<MotionEnv, 'resize'> {
+  const observers = new Set<{ callback: () => void; target: Element | null }>()
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      private readonly self: { callback: () => void; target: Element | null }
+      constructor(callback: () => void) {
+        this.self = { callback, target: null }
+        observers.add(this.self)
+      }
+      observe(target: Element): void {
+        this.self.target = target
+      }
+      disconnect(): void {
+        observers.delete(this.self)
+      }
+    },
+  )
+  return {
+    resize: (target) => {
+      for (const observer of observers) if (observer.target === target) observer.callback()
+    },
+  }
+}
+
 export function installMotionEnv(initial: Partial<MediaState> = {}): MotionEnv {
   const media: MediaState = { reduced: false, fine: true, desktop: true, ...initial }
-  return { media, ...stubMedia(media), ...stubFrames(), ...stubObservers() }
+  return { media, ...stubMedia(media), ...stubFrames(), ...stubObservers(), ...stubResizes() }
 }
 
 export function placeAt(element: Element, rect: { left: number; top: number; width: number; height: number }): void {

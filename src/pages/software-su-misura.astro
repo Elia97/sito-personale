@@ -10,7 +10,6 @@ import MainLayout from '@/layouts/main.astro'
 
 import { buildBreadcrumbList } from '@/lib/seo/json-ld'
 import { assertSituationWorks, getSoftwareSections } from '@/lib/software'
-import { getWorks } from '@/lib/works'
 
 import { localizedHref } from '@/i18n/href'
 import { useTranslations } from '@/i18n/translate'
@@ -23,7 +22,6 @@ const title = t('page.softwareSuMisura.title')
 const description = t('page.softwareSuMisura.description')
 const content = await getSoftwareSections(locale)
 assertSituationWorks(content)
-const workTitles = Object.fromEntries((await getWorks()).map((work) => [work.id, work.data.title]))
 const jsonLd = [
   buildBreadcrumbList([
     { name: t('nav.home'), url: localizedHref(locale, '/') },
@@ -34,7 +32,7 @@ const jsonLd = [
 
 <MainLayout curtain={t('nav.software')} {title} {description} canonicalPath="/software-su-misura" {jsonLd}>
   <Hero {...content.hero} />
-  <Situations {...content.situations} {workTitles} />
+  <Situations {...content.situations} />
   <Works {...content.works} />
   <Steps {...content.steps} />
   <Features {...content.features} />

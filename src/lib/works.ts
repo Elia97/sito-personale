@@ -1,6 +1,10 @@
 import { type CollectionEntry, getCollection } from 'astro:content'
 
 import { WORK_CATEGORIES, type WorkCategory } from '@/lib/schemas/works'
+import type { ListEntry } from '@/lib/seo/json-ld'
+
+import { localizedHref } from '@/i18n/href'
+import { useTranslations } from '@/i18n/translate'
 
 export type Work = CollectionEntry<'works'>
 export type WorkSites = NonNullable<Work['data']['sites']>
@@ -16,6 +20,15 @@ export function workFilters(works: readonly Work[]): WorkCategory[] {
 
 export async function getWorks(): Promise<Work[]> {
   return publishedWorks(await getCollection('works'))
+}
+
+export function workBreadcrumb(work: Work, locale: string | undefined): ListEntry[] {
+  const t = useTranslations(locale)
+  return [
+    { name: t('nav.home'), url: localizedHref(locale, '/') },
+    { name: t('page.lavori.title'), url: localizedHref(locale, '/lavori') },
+    { name: work.data.title, url: localizedHref(locale, `/lavori/${work.id}`) },
+  ]
 }
 
 export function siteHost(url: string): string {

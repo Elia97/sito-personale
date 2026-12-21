@@ -1,0 +1,9 @@
+---
+import Hero from '@/components/agencies/hero.astro'
+
+import type { ProcessSections } from '@/lib/process'
+
+type Props = ProcessSections['hero']
+---
+
+<Hero {...Astro.props} titleClass="md:max-w-none" />

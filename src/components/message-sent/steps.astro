@@ -1,0 +1,9 @@
+---
+import Steps from '@/components/homepage/steps.astro'
+
+import type { MessageSentSections } from '@/lib/message-sent'
+
+type Props = MessageSentSections['steps']
+---
+
+<Steps {...Astro.props} now={0} />

@@ -22,8 +22,8 @@ importers:
         specifier: ^11.0.22
         version: 11.0.22(astro@7.5.1(@types/node@24.19.5)(@vercel/functions@3.11.3(ws@8.22.0))(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(supports-color@7.2.0)(ws@8.22.0)
       '@elia97/pannello':
-        specifier: ^0.3.2
-        version: 0.3.2(astro@7.5.1(@types/node@24.19.5)(@vercel/functions@3.11.3(ws@8.22.0))(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^0.4.2
+        version: 0.4.2(astro@7.5.1(@types/node@24.19.5)(@vercel/functions@3.11.3(ws@8.22.0))(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@lucide/astro':
         specifier: ^1.91.0
         version: 1.91.0(astro@7.5.1(@types/node@24.19.5)(@vercel/functions@3.11.3(ws@8.22.0))(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -59,8 +59,8 @@ importers:
         specifier: ^21.3.0
         version: 21.3.0
       '@elia97/officina':
-        specifier: ^0.24.0
-        version: 0.24.0(@biomejs/biome@2.6.11)(@types/node@24.19.5)(sharp@0.35.6(@types/node@24.19.5))
+        specifier: ^0.25.1
+        version: 0.25.1(@biomejs/biome@2.6.11)(@types/node@24.19.5)(sharp@0.35.6(@types/node@24.19.5))
       '@playwright/test':
         specifier: ^1.66.0
         version: 1.66.0
@@ -470,8 +470,8 @@ packages:
     resolution: {integrity: sha512-mHyyEL0eIEqJ6+aF24+AdZRo4bu4W5GdUiCiCx5X7kfDY51ye8GQJ264uOINObrRSKxtSRCOWPpl9hbOy4UzxQ==}
     engines: {node: '>=22'}
 
-  '@elia97/officina@0.24.0':
-    resolution: {integrity: sha512-LTX2cpcvP8Oc6Aqhpa1+53EG8PnSfDid6gEfI/DwfZPJOo4u5gnPoLaFSiwa8p5F+u6CBZmQkCEqcOO4eBwZ3A==}
+  '@elia97/officina@0.25.1':
+    resolution: {integrity: sha512-rxMocy7FWkfj/wiVl2xWmIHHADpKbtW/BDJrObF0y83lquZXyLabDWwz13rvuz7yRuVMh6KtT8JE4PuK2qH67Q==}
     engines: {node: '>=24.2.0'}
     hasBin: true
     peerDependencies:
@@ -481,8 +481,8 @@ packages:
       sharp:
         optional: true
 
-  '@elia97/pannello@0.3.2':
-    resolution: {integrity: sha512-/TSHIEKzzrmOZ15fUnUqdQZSkDEdpbOqGaOCguAczqNP0KAUTDYZrR9/ceRplZtfhJ4NNb1TUAVeCh5vfacYoA==}
+  '@elia97/pannello@0.4.2':
+    resolution: {integrity: sha512-btnGHlRMaWoBHOs7T14PPWpGG2W1H7v23FTt2ub9BKWL2DAWjFG633HHih3bC1aQbLag6HIpPu1kUQJjMf87BQ==}
     engines: {node: '>=24.0.0'}
     peerDependencies:
       astro: '>=7.0.0 <8.0.0'
@@ -2500,6 +2500,11 @@ packages:
     resolution: {integrity: sha512-8y/eV9QQZCiyn1SprXSrCmqJN0yNRATe+PO8ztwqrvrbdRLA3eYJF0yaR0YayLWkMbsQSKWS9N2gPcGEc4UsZg==}
     engines: {node: '>=0.10.0'}
 
+  marked@18.4.2:
+    resolution: {integrity: sha512-EHujIgGWudiac7qfNcbxZNaxyQej0dGsZhcxGzbnO4HeqaAntrvOnVE5RGrDRMMLjnmooblSINei/xD05Ma0wQ==}
+    engines: {node: '>= 20'}
+    hasBin: true
+
   mdast-util-to-hast@13.2.2:
     resolution: {integrity: sha512-l2pnmOuqs+SGLVpTVXnRLQu5v1AzvDe181404fbXzzqObVxrAnnVxapAP27pUwzLBL/ABIkgUhGlPVU7QSvIFg==}
 
@@ -3926,7 +3931,7 @@ snapshots:
 
   '@conventional-changelog/template@1.4.1': {}
 
-  '@elia97/officina@0.24.0(@biomejs/biome@2.6.11)(@types/node@24.19.5)(sharp@0.35.6(@types/node@24.19.5))':
+  '@elia97/officina@0.25.1(@biomejs/biome@2.6.11)(@types/node@24.19.5)(sharp@0.35.6(@types/node@24.19.5))':
     dependencies:
       '@biomejs/biome': 2.6.11
       plop: 4.0.5(@types/node@24.19.5)
@@ -3937,9 +3942,10 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@elia97/pannello@0.3.2(astro@7.5.1(@types/node@24.19.5)(@vercel/functions@3.11.3(ws@8.22.0))(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@elia97/pannello@0.4.2(astro@7.5.1(@types/node@24.19.5)(@vercel/functions@3.11.3(ws@8.22.0))(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       astro: 7.5.1(@types/node@24.19.5)(@vercel/functions@3.11.3(ws@8.22.0))(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      marked: 18.4.2
       yaml: 2.9.1
 
   '@emmetio/abbreviation@2.3.3':
@@ -5754,6 +5760,8 @@ snapshots:
       semver: 7.8.6
 
   map-cache@0.2.2: {}
+
+  marked@18.4.2: {}
 
   mdast-util-to-hast@13.2.2:
     dependencies:

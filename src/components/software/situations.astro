@@ -2,16 +2,18 @@
 import Container from '@/components/ui/container.astro'
 
 import type { SoftwareSections } from '@/lib/software'
+import { getWorks } from '@/lib/works'
 
 import { ctaHref } from '@/i18n/href'
 import { useTranslations } from '@/i18n/translate'
 
 import '@/styles/software.css'
 
-type Props = SoftwareSections['situations'] & { workTitles: Readonly<Record<string, string>> }
+type Props = SoftwareSections['situations']
 
-const { eyebrow, title, hint, items, empty, workTitles } = Astro.props
+const { eyebrow, title, hint, items, empty } = Astro.props
 const t = useTranslations(Astro.currentLocale)
+const workTitles = Object.fromEntries((await getWorks()).map((work) => [work.id, work.data.title]))
 ---
 
 <section data-situations aria-labelledby="software-situations-title" class="bg-background py-14 md:py-30">

@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content'
 import { describe, expect, it, vi } from 'vitest'
 
 import type { WorkCategory } from '@/lib/schemas/works'
-import { getWorks, pickWorks, publishedWorks, siteHost, type Work, workFilters } from '@/lib/works'
+import { getWorks, pickWorks, publishedWorks, siteHost, type Work, workBreadcrumb, workFilters } from '@/lib/works'
 
 vi.mock('astro:content')
 
@@ -47,6 +47,18 @@ describe('getWorks', () => {
 
     expect(getCollection).toHaveBeenCalledWith('works')
     expect(works.map((entry) => entry.id)).toEqual(['b'])
+  })
+})
+
+describe('workBreadcrumb', () => {
+  it('leads from the home to the list of works and to the case', () => {
+    const entry = { id: 'pmli', collection: 'works', data: { title: 'PMLI' } } as unknown as Work
+
+    const trail = workBreadcrumb(entry, 'it')
+
+    expect(trail).toHaveLength(3)
+    expect(trail.at(-1)?.name).toBe('PMLI')
+    expect(trail.at(-1)?.url).toContain('/lavori/pmli')
   })
 })
 

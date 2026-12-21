@@ -26,9 +26,9 @@ const features = {
 }
 
 describe('the software section schemas', () => {
-  it('accept well-formed situations and reject a work that is not a slug', () => {
+  it('accept well-formed situations and reject a work that does not exist', () => {
     expect(situationsSectionSchema().safeParse(situations).success).toBe(true)
-    const items = [situations.items[0], { ...situations.items[1], work: 'ABC Monitor' }]
+    const items = [situations.items[0], { ...situations.items[1], work: 'abc-monitors' }]
     expect(situationsSectionSchema().safeParse({ ...situations, items }).success).toBe(false)
   })
 

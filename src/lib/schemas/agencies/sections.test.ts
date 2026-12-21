@@ -51,8 +51,8 @@ describe('the agencies section schemas', () => {
     expect(termsSectionSchema().safeParse({ ...valid.terms, items }).success).toBe(false)
   })
 
-  it('reject a work that is not a slug', () => {
-    expect(caseStudySectionSchema().safeParse({ ...valid.caseStudy, work: 'Smoothie' }).success).toBe(false)
+  it('reject a work that does not exist', () => {
+    expect(caseStudySectionSchema().safeParse({ ...valid.caseStudy, work: 'smoothie' }).success).toBe(false)
   })
 
   it('route each file of the page to its section by the section key', () => {

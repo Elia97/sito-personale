@@ -7,7 +7,7 @@ const situationSchema = z.strictObject({
   text: z.string().min(1).meta({ label: 'Testo', widget: 'textarea' }),
   work: workSlugSchema.optional().meta({
     label: 'Lavoro che le risponde',
-    hint: 'Lo slug di uno dei lavori della sezione «I lavori»; senza, la riga invita a scrivere',
+    hint: 'Uno dei lavori della sezione «I lavori»; senza, la riga invita a scrivere',
   }),
 })
 

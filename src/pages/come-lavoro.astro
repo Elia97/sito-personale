@@ -1,6 +1,6 @@
 ---
 import Contact from '@/components/agencies/contact.astro'
-import Hero from '@/components/agencies/hero.astro'
+import Hero from '@/components/process/hero.astro'
 import LivePanel from '@/components/process/live-panel.astro'
 import Steps from '@/components/process/steps.astro'
 
@@ -28,7 +28,7 @@ const jsonLd = [
 ---
 
 <MainLayout curtain={t('nav.process')} {title} {description} canonicalPath="/come-lavoro" {jsonLd}>
-  <Hero {...content.hero} titleClass="md:max-w-none" />
+  <Hero {...content.hero} />
   <Steps {...content.steps} />
   <LivePanel {...content.livePanel} />
   <Contact {...content.contact} />

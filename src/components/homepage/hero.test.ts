@@ -1,19 +1,12 @@
 import { renderToFragment } from '@test/container'
-import { SCENE_WORKS } from '@test/helpers/works'
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import Hero from './hero.astro'
-
-vi.mock('@/lib/works', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/lib/works')>()),
-  getWorks: async () => SCENE_WORKS,
-}))
 
 const props = {
   section: 'hero',
   title: 'Titolo',
   buttons: [],
-  scene: [{ work: 'smoothie-communicate', label: 'Cinque siti' }, { work: 'pmli' }, { work: 'buondy' }],
 } as const
 
 describe('hero.astro', () => {
@@ -51,22 +44,8 @@ describe('the scene of the hero', () => {
   it('stays out of the accessibility tree, since the text says it all', async () => {
     const document = await renderToFragment(Hero, { props })
 
-    expect(document.querySelector('[data-hero-scene]')?.getAttribute('aria-hidden')).toBe('true')
-    expect(document.querySelectorAll('.hero-plane')).toHaveLength(3)
-  })
-
-  it('shows the screenshot of the front work with its label, decorative', async () => {
-    const document = await renderToFragment(Hero, { props })
-
-    const front = document.querySelector('.hero-plane-front')
-    expect(front?.querySelector('img')?.getAttribute('alt')).toBe('')
-    expect(front?.textContent).toContain('Cinque siti')
-  })
-
-  it('shows a placeholder thumbnail for a work without a screenshot', async () => {
-    const document = await renderToFragment(Hero, { props })
-
-    expect(document.querySelector('.hero-plane-back img')).toBeNull()
-    expect(document.querySelector('.hero-plane-back')?.textContent).toContain('PMLI')
+    const canvas = document.querySelector('[data-hero] [data-hero-thread]')
+    expect(canvas?.closest('[aria-hidden="true"]')).not.toBeNull()
+    expect(document.querySelector('.hero-light')?.getAttribute('aria-hidden')).toBe('true')
   })
 })

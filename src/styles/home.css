@@ -1,176 +1,69 @@
-.hero-scene {
-  position: relative;
-  order: 1;
-  perspective: 900px;
+.hero {
+  --thread: var(--foreground);
+  --thread-rust: var(--brand-500);
+  --thread-shadow: rgb(90 55 25 / 0.3);
+  --glow: color-mix(in oklab, var(--brand-300) 26%, transparent);
   @media (width >= 48rem) {
-    position: absolute;
-    inset: 0;
-    perspective: 1600px;
+    padding-top: clamp(6rem, 17svh, 8.5rem);
+    padding-bottom: 6.25rem;
+  }
+}
+
+:where(.dark) .hero {
+  --thread-rust: color-mix(in oklab, var(--brand-300) 70%, var(--brand-500));
+  --thread-shadow: rgb(0 0 0 / 0.65);
+  --glow: color-mix(in oklab, var(--brand-500) 34%, transparent);
+}
+
+.hero-copy {
+  @media (width >= 48rem) {
+    --heading-display-font-size: 3rem;
+    --heading-display-line-height: calc(52 / 48);
+    max-width: 50%;
+  }
+  @media (width >= 69rem) {
+    --heading-display-font-size: 3.5rem;
+    --heading-display-line-height: calc(60 / 56);
+  }
+  @media (width >= 80rem) {
+    --heading-display-font-size: 4.5rem;
+    --heading-display-line-height: calc(76 / 72);
+    max-width: 40rem;
   }
 }
 
 .hero-light {
-  display: none;
   position: absolute;
   inset: 0;
-  translate: calc(var(--light-x, 70%) - 50%) calc(var(--light-y, 40%) - 50%);
-  background: radial-gradient(
-    circle 450px at 50% 50%,
-    color-mix(in oklab, var(--brand-50) 90%, transparent),
-    color-mix(in oklab, var(--neutral-100) 50%, transparent) 55%,
-    transparent
-  );
-  pointer-events: none;
-  :where(.dark) & {
-    background: radial-gradient(
-      circle 450px at 50% 50%,
-      color-mix(in oklab, var(--brand-500) 30%, transparent),
-      color-mix(in oklab, var(--brand-900) 15%, transparent) 55%,
-      transparent
-    );
-  }
-  @media (width >= 48rem) {
-    display: block;
-  }
-}
-
-.hero-stage {
-  position: relative;
-  transform-style: preserve-3d;
-  @media (width >= 48rem) {
-    position: absolute;
-    inset: 0;
-    transform: rotateX(calc(var(--scene-y, 0) * -6deg)) rotateY(calc(var(--scene-x, 0) * 6deg));
-  }
-}
-
-.hero-sheet,
-.hero-plane {
-  translate: calc(var(--scene-x, 0) * var(--depth) * 28px) calc(var(--scene-y, 0) * var(--depth) * 18px)
-    calc(var(--depth) * 60px);
-}
-
-.hero-sheet {
-  display: none;
-  position: absolute;
-  border-radius: 12px;
-  background: linear-gradient(160deg, var(--neutral-100), var(--neutral-50));
-  box-shadow:
-    0 24px 60px rgb(28 26 23 / 0.05),
-    inset 0 1px 0 rgb(255 255 255 / 0.6);
-  :where(.dark) & {
-    background: linear-gradient(160deg, var(--neutral-800), var(--neutral-700));
-    box-shadow:
-      0 24px 60px rgb(0 0 0 / 0.25),
-      inset 0 1px 0 rgb(255 255 255 / 0.06);
-  }
-  @media (width >= 48rem) {
-    display: block;
-  }
-}
-
-.hero-sheet-back {
-  --depth: 0.1;
-  left: 50%;
-  top: 40px;
-  width: 880px;
-  height: 600px;
-  rotate: -6deg;
-}
-
-.hero-sheet-front {
-  --depth: 0.2;
-  left: calc(50% + 140px);
-  top: 600px;
-  width: 760px;
-  height: 420px;
-  rotate: 3deg;
-}
-
-.hero-stack-frame {
-  transform-style: preserve-3d;
-  @media (width >= 48rem) {
-    position: absolute;
-    inset-inline: 0;
-    top: 160px;
-  }
-}
-
-.hero-stack {
-  position: relative;
-  width: min(60vw, 15rem);
-  aspect-ratio: 544 / 520;
-  margin-inline: auto;
-  transform-style: preserve-3d;
-  @media (width >= 48rem) {
-    width: 34rem;
-    margin-inline: auto calc(var(--container-gutter) * -1);
-  }
-}
-
-.hero-plane {
-  position: absolute;
   overflow: hidden;
-  border-radius: 6px;
-  container-type: inline-size;
-  box-shadow:
-    0 32px 64px -8px rgb(28 26 23 / 0.14),
-    0 2px 6px rgb(28 26 23 / 0.06);
-  @media (prefers-reduced-motion: no-preference) {
-    animation: hero-plane-in 900ms var(--ease-emphasized) both;
-    animation-delay: calc(var(--i) * 120ms);
+  pointer-events: none;
+  mask-image: linear-gradient(#000 calc(100% - 12rem), transparent);
+  &::before {
+    content: "";
+    position: absolute;
+    left: -34.375rem;
+    top: -34.375rem;
+    width: 68.75rem;
+    height: 68.75rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    translate: var(--light-x, 74vw) var(--light-y, 42svh);
   }
 }
 
-.hero-plane-back {
-  --depth: 0.35;
-  left: 17.6%;
-  top: 0;
-  width: 80.9%;
-  height: 52.9%;
-  rotate: 4deg;
-}
-
-.hero-plane-front {
-  --depth: 0.7;
-  left: 0;
-  top: 36.5%;
-  width: 80.9%;
-  height: 52.9%;
-  rotate: -3deg;
-}
-
-.hero-plane-side {
-  --depth: 1;
-  left: 69.9%;
-  top: 34.6%;
-  width: 27.6%;
-  height: 62.5%;
-  rotate: 6deg;
-}
-
-@keyframes hero-plane-in {
-  from {
-    opacity: 0;
-    transform: translateY(48px);
+.hero-scene {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0.75rem var(--container-gutter) 0;
+  @media (width >= 48rem) {
+    position: absolute;
+    inset: 0 0 0 calc(50% - 3rem);
+    margin: 0;
   }
 }
 
-@media (width < 48rem) and (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .hero-stage {
-      animation: hero-tilt linear both;
-      animation-timeline: view();
-      animation-range: cover;
-    }
-  }
-}
-
-@keyframes hero-tilt {
-  from {
-    transform: rotateX(6deg) rotateY(-3deg);
-  }
-  to {
-    transform: rotateX(-6deg) rotateY(3deg);
-  }
+[data-header-tone][data-clear] {
+  background-color: transparent;
+  backdrop-filter: none;
 }

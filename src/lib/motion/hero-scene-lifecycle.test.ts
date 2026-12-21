@@ -1,88 +1,143 @@
 // @vitest-environment happy-dom
 
-import { installMotionEnv, type MediaState, type MotionEnv, placeAt, pointerAt } from '@test/helpers/motion-env'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { drawAll, renderHero, stubCanvas } from '@test/helpers/hero'
+import { installMotionEnv, type MotionEnv, placeAt, pointerAt } from '@test/helpers/motion-env'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { bindHeroScene } from '@/lib/motion/hero-scene'
 
-function renderHero(): { hero: HTMLElement; scene: HTMLElement } {
-  document.body.innerHTML = '<section data-hero><div data-hero-scene></div></section>'
-  const hero = document.querySelector<HTMLElement>('[data-hero]') as HTMLElement
-  const scene = document.querySelector<HTMLElement>('[data-hero-scene]') as HTMLElement
-  placeAt(hero, { left: 0, top: 0, width: 1000, height: 600 })
-  placeAt(scene, { left: 500, top: 100, width: 400, height: 400 })
-  return { hero, scene }
-}
-
-const tilt = (hero: HTMLElement): boolean => hero.dispatchEvent(pointerAt('pointermove', 1000, 0))
-
 let env: MotionEnv
+let drawing: ReturnType<typeof stubCanvas>
+
+beforeEach(() => {
+  drawing = stubCanvas()
+})
 
 afterEach(() => {
   document.dispatchEvent(new Event('astro:before-swap'))
   vi.unstubAllGlobals()
+  vi.restoreAllMocks()
 })
 
-describe('bindHeroScene — when it runs', () => {
-  it.each<[string, Partial<MediaState>]>([
-    ['with reduced motion', { reduced: true }],
-    ['without a fine pointer', { fine: false }],
-    ['below the desktop breakpoint', { desktop: false }],
-  ])('stays off %s', (_, media) => {
-    env = installMotionEnv(media)
+const move = (): boolean => document.dispatchEvent(pointerAt('pointermove', 1300, 700))
+
+describe('bindHeroScene — reduced motion', () => {
+  it('draws the whole thread once, at rest, and does not follow', () => {
+    env = installMotionEnv({ reduced: true })
+    renderHero()
+    bindHeroScene()
+
+    env.runFrames(1)
+    expect(drawing.dot).toEqual([1412, 512])
+    expect(env.pendingFrames()).toBe(0)
+
+    move()
+    document.dispatchEvent(new Event('scroll'))
+    expect(env.pendingFrames()).toBe(0)
+  })
+
+  it('stops following when it turns on, and starts again when it turns off', () => {
+    env = installMotionEnv()
     const { hero } = renderHero()
     bindHeroScene()
-
-    tilt(hero)
-
-    expect(env.pendingFrames()).toBe(0)
-    expect(env.observed()).toEqual([])
-  })
-
-  it('switches off and clears the scene when the viewport drops below desktop', () => {
-    env = installMotionEnv()
-    const { hero, scene } = renderHero()
-    bindHeroScene()
-    tilt(hero)
-    env.runFrames(10)
-
-    env.setMedia({ desktop: false })
-
-    expect(scene.getAttribute('style') ?? '').toBe('')
-    expect(env.pendingFrames()).toBe(0)
-  })
-
-  it('stops when reduced motion turns on, and starts again when it turns off', () => {
-    env = installMotionEnv()
-    const { hero, scene } = renderHero()
-    bindHeroScene()
+    move()
+    drawAll(env)
 
     env.setMedia({ reduced: true })
-    tilt(hero)
+    env.runFrames(5)
+    expect(hero.style.getPropertyValue('--light-x')).toBe('1066.0px')
+    move()
     expect(env.pendingFrames()).toBe(0)
 
     env.setMedia({ reduced: false })
-    tilt(hero)
-    env.runFrames(10)
-    expect(scene.style.getPropertyValue('--scene-x')).not.toBe('')
+    move()
+    drawAll(env)
+    expect(hero.style.getPropertyValue('--light-x')).toBe('1300.0px')
   })
 })
 
-describe('bindHeroScene — off screen', () => {
-  it('pauses while the section is off screen and resumes when it comes back', () => {
+describe('bindHeroScene — when it draws', () => {
+  it('rests while the hero is off screen and resumes when it comes back', () => {
     env = installMotionEnv()
-    const { hero, scene } = renderHero()
+    const { hero } = renderHero()
     bindHeroScene()
-    tilt(hero)
 
     env.intersect(hero, false)
-    expect(env.pendingFrames()).toBe(0)
-    tilt(hero)
+    move()
     expect(env.pendingFrames()).toBe(0)
 
     env.intersect(hero, true)
-    env.runFrames(200)
-    expect(scene.style.getPropertyValue('--scene-x')).toBe('1.0000')
+    expect(env.pendingFrames()).toBe(1)
+  })
+
+  it('does not draw again for a scroll that changes nothing', () => {
+    env = installMotionEnv()
+    renderHero()
+    bindHeroScene()
+    drawAll(env)
+    const { frames } = drawing
+
+    document.dispatchEvent(new Event('scroll'))
+    env.runFrames(3)
+
+    expect(drawing.frames).toBe(frames)
+  })
+})
+
+describe('bindHeroScene — what makes it draw again', () => {
+  it('draws again at the new size', () => {
+    env = installMotionEnv()
+    const { canvas } = renderHero()
+    bindHeroScene()
+    drawAll(env)
+
+    placeAt(canvas, { left: 672, top: 0, width: 500, height: 600 })
+    env.resize(canvas)
+    env.runFrames(1)
+
+    expect([canvas.width, canvas.height]).toEqual([500, 600])
+  })
+
+  it('takes the colours of the theme when it changes', async () => {
+    env = installMotionEnv()
+    const { canvas } = renderHero()
+    canvas.style.setProperty('--thread', 'black')
+    bindHeroScene()
+    drawAll(env)
+    expect(drawing.strokes[0]?.color).toBe('black')
+
+    canvas.style.setProperty('--thread', 'white')
+    document.documentElement.classList.toggle('dark')
+    await vi.waitFor(() => expect(env.pendingFrames()).toBe(1))
+    env.runFrames(1)
+
+    expect(drawing.strokes[0]?.color).toBe('white')
+    document.documentElement.classList.remove('dark')
+  })
+})
+
+describe('bindHeroScene — the header', () => {
+  it('is clear only at the top of the page', () => {
+    env = installMotionEnv()
+    const { header } = renderHero()
+    const scroll = vi.spyOn(window, 'scrollY', 'get').mockReturnValue(0)
+    bindHeroScene()
+    expect(header.hasAttribute('data-clear')).toBe(true)
+
+    scroll.mockReturnValue(40)
+    document.dispatchEvent(new Event('scroll'))
+
+    expect(header.hasAttribute('data-clear')).toBe(false)
+  })
+
+  it('stays as it is on a page without the hero', () => {
+    env = installMotionEnv()
+    document.body.innerHTML = '<header data-header-tone></header>'
+
+    bindHeroScene()
+
+    expect(document.querySelector('[data-clear]')).toBeNull()
+    expect(env.observed()).toEqual([])
   })
 })
 
@@ -97,26 +152,25 @@ describe('bindHeroScene — the binding', () => {
     expect(env.observed()).toHaveLength(1)
   })
 
-  it('leaves a section without its scene alone', () => {
+  it('leaves the page alone without a 2D context', () => {
     env = installMotionEnv()
-    document.body.innerHTML = '<section data-hero></section>'
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
+    renderHero()
 
     bindHeroScene()
 
-    expect(env.observed()).toEqual([])
+    expect(env.pendingFrames()).toBe(0)
   })
 
-  it('clears the scene and lets go before the page swaps', () => {
+  it('lets go before the page swaps', () => {
     env = installMotionEnv()
-    const { hero, scene } = renderHero()
+    renderHero()
     bindHeroScene()
-    tilt(hero)
     env.runFrames(5)
 
     document.dispatchEvent(new Event('astro:before-swap'))
-    tilt(hero)
+    move()
 
-    expect(scene.getAttribute('style') ?? '').toBe('')
     expect(env.disconnected()).toBe(1)
     expect(env.pendingFrames()).toBe(0)
   })

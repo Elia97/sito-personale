@@ -1,133 +1,168 @@
 // @vitest-environment happy-dom
 
+import { drawAll, renderHero, stubCanvas } from '@test/helpers/hero'
 import { installMotionEnv, type MotionEnv, placeAt, pointerAt } from '@test/helpers/motion-env'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { bindHeroScene, easePose, isPoseSettled, pointerToScene } from '@/lib/motion/hero-scene'
-
-const RECT = { left: 100, top: 50, width: 400, height: 200 }
-const REST = { x: 0, y: 0, lightX: 70, lightY: 40 }
-
-describe('pointerToScene', () => {
-  it('puts the centre at zero and the light in the middle', () => {
-    expect(pointerToScene(300, 150, RECT)).toEqual({ x: 0, y: 0, lightX: 50, lightY: 50 })
-  })
-
-  it('reaches one at the edges', () => {
-    expect(pointerToScene(100, 250, RECT)).toEqual({ x: -1, y: 1, lightX: 0, lightY: 100 })
-  })
-
-  it('stays within the edges when the pointer is outside', () => {
-    expect(pointerToScene(900, -100, RECT)).toEqual({ x: 1, y: -1, lightX: 100, lightY: 0 })
-  })
-})
-
-describe('easePose', () => {
-  const target = { x: 1, y: -1, lightX: 100, lightY: 0 }
-
-  it('covers a tenth of the way in a frame at 60 Hz', () => {
-    expect(easePose(REST, target, 1000 / 60).x).toBeCloseTo(0.1)
-  })
-
-  it('covers the same ground in two short frames as in one long one', () => {
-    const twice = easePose(easePose(REST, target, 1000 / 120), target, 1000 / 120)
-
-    expect(twice.lightX).toBeCloseTo(easePose(REST, target, 1000 / 60).lightX)
-  })
-
-  it('stays put over no time', () => {
-    expect(easePose(REST, target, 0)).toEqual(REST)
-  })
-})
-
-describe('isPoseSettled', () => {
-  it('needs both the tilt and the light to be close', () => {
-    expect(isPoseSettled({ ...REST, x: 0.0005, lightX: 70.01 }, REST)).toBe(true)
-    expect(isPoseSettled({ ...REST, x: 0.01 }, REST)).toBe(false)
-    expect(isPoseSettled({ ...REST, lightY: 41 }, REST)).toBe(false)
-  })
-})
-
-function renderHero(): { hero: HTMLElement; scene: HTMLElement } {
-  document.body.innerHTML = '<section data-hero><div data-hero-scene></div></section>'
-  const hero = document.querySelector<HTMLElement>('[data-hero]') as HTMLElement
-  const scene = document.querySelector<HTMLElement>('[data-hero-scene]') as HTMLElement
-  placeAt(hero, { left: 0, top: 0, width: 1000, height: 600 })
-  placeAt(scene, { left: 500, top: 100, width: 400, height: 400 })
-  return { hero, scene }
-}
-
-const poseOf = (scene: HTMLElement): string[] =>
-  ['--scene-x', '--scene-y', '--light-x', '--light-y'].map((name) => scene.style.getPropertyValue(name))
+import { easePose, isPoseSettled } from '@/lib/motion/hero-aim'
+import { bindHeroScene } from '@/lib/motion/hero-scene'
+import { POINT_COUNT, REST_POSE } from '@/lib/motion/hero-thread'
 
 let env: MotionEnv
+let drawing: ReturnType<typeof stubCanvas>
+
+beforeEach(() => {
+  drawing = stubCanvas()
+})
 
 afterEach(() => {
   document.dispatchEvent(new Event('astro:before-swap'))
   vi.unstubAllGlobals()
+  vi.restoreAllMocks()
 })
 
-describe('bindHeroScene — following the pointer', () => {
-  it('tilts toward the pointer and moves the light under it', () => {
+const lightOf = (hero: HTMLElement): string[] =>
+  ['--light-x', '--light-y'].map((name) => hero.style.getPropertyValue(name))
+const startOfThread = (): [number, number] | undefined => drawing.strokes[0]?.points[0]
+const REST_LIGHT = ['1066.0px', '336.0px']
+
+describe('easePose', () => {
+  const target = { x: 100, y: 0, near: 1, loose: 1 }
+
+  it('covers the same ground in two short frames as in one long one', () => {
+    const twice = easePose(easePose(REST_POSE, target, 1000 / 120), target, 1000 / 120)
+
+    expect(twice.x).toBeCloseTo(easePose(REST_POSE, target, 1000 / 60).x)
+  })
+
+  it('stays put over no time', () => {
+    expect(easePose(REST_POSE, target, 0)).toEqual(REST_POSE)
+  })
+})
+
+describe('isPoseSettled', () => {
+  it('needs both the place and the blend to be close', () => {
+    expect(isPoseSettled({ ...REST_POSE, x: REST_POSE.x + 0.1, near: 0.0001 }, REST_POSE)).toBe(true)
+    expect(isPoseSettled({ ...REST_POSE, x: REST_POSE.x + 1 }, REST_POSE)).toBe(false)
+    expect(isPoseSettled({ ...REST_POSE, loose: 0.1 }, REST_POSE)).toBe(false)
+  })
+})
+
+describe('bindHeroScene — the arrival', () => {
+  it('draws the thread a stretch at a time, then the rust end and its dot, and stops', () => {
     env = installMotionEnv()
-    const { hero, scene } = renderHero()
+    renderHero()
     bindHeroScene()
 
-    hero.dispatchEvent(pointerAt('pointermove', 1000, 300))
-    env.runFrames(200)
+    env.runFrames(40)
+    expect(drawing.strokes).toHaveLength(1)
+    expect(drawing.strokes[0]?.points.length).toBeLessThan(POINT_COUNT / 2)
 
-    expect(poseOf(scene)).toEqual(['1.0000', '0.0000', '100.00%', '50.00%'])
+    drawAll(env)
+    expect(drawing.strokes).toHaveLength(2)
+    expect(drawing.dot).toEqual([1412, 512])
+    expect(drawing.dotRadius).toBe(7)
     expect(env.pendingFrames()).toBe(0)
   })
 
-  it('moves a step at a time rather than jumping', () => {
+  it('waits for the curtain between pages to be over', () => {
     env = installMotionEnv()
-    const { hero, scene } = renderHero()
+    renderHero()
+    document.documentElement.setAttribute('data-page-transition', 'curtain')
     bindHeroScene()
 
-    hero.dispatchEvent(pointerAt('pointermove', 1000, 300))
-    env.runFrames(1, 1000 / 60)
+    env.runFrames(200)
+    expect(drawing.frames).toBe(0)
 
-    expect(Number(scene.style.getPropertyValue('--scene-x'))).toBeCloseTo(0.1, 2)
+    document.documentElement.removeAttribute('data-page-transition')
+    env.runFrames(2)
+    expect(drawing.strokes[0]?.points.length).toBeLessThan(20)
+  })
+})
+
+describe('bindHeroScene — following the pointer', () => {
+  it('brings the light under the pointer and undoes the thread on the right', () => {
+    env = installMotionEnv()
+    const { hero } = renderHero()
+    bindHeroScene()
+    drawAll(env)
+
+    hero.dispatchEvent(pointerAt('pointermove', 1300, 700))
+    env.runFrames(200)
+
+    expect(lightOf(hero)).toEqual(['1300.0px', '700.0px'])
+    expect(startOfThread()?.[0]).toBeCloseTo(752, 0)
+    expect(env.pendingFrames()).toBe(0)
   })
 
-  it('goes back to rest when the pointer leaves', () => {
+  it.each([
+    ['the pointer leaves the page', () => document.documentElement.dispatchEvent(new PointerEvent('pointerleave'))],
+    ['the pointer goes below the hero', () => document.dispatchEvent(pointerAt('pointermove', 1300, 900))],
+  ])('goes back to rest when %s', (_, leave) => {
     env = installMotionEnv()
-    const { hero, scene } = renderHero()
+    const { hero } = renderHero()
     bindHeroScene()
-    hero.dispatchEvent(pointerAt('pointermove', 1000, 0))
+    hero.dispatchEvent(pointerAt('pointermove', 1300, 700))
+    drawAll(env)
+
+    leave()
     env.runFrames(200)
 
-    hero.dispatchEvent(new PointerEvent('pointerleave'))
-    env.runFrames(200)
-
-    expect(poseOf(scene)).toEqual(['0.0000', '0.0000', '70.00%', '40.00%'])
+    expect(lightOf(hero)).toEqual(REST_LIGHT)
   })
 
   it('ignores touch pointers', () => {
     env = installMotionEnv()
     const { hero } = renderHero()
     bindHeroScene()
+    drawAll(env)
 
-    hero.dispatchEvent(pointerAt('pointermove', 1000, 0, 'touch'))
+    hero.dispatchEvent(pointerAt('pointermove', 1300, 700, 'touch'))
 
     expect(env.pendingFrames()).toBe(0)
   })
+
+  it('measures again after a scroll, with the pointer where it was', () => {
+    env = installMotionEnv()
+    const { hero } = renderHero()
+    bindHeroScene()
+    hero.dispatchEvent(pointerAt('pointermove', 1300, 300))
+    drawAll(env)
+
+    placeAt(hero, { left: 0, top: -200, width: 1440, height: 800 })
+    document.dispatchEvent(new Event('scroll'))
+    env.runFrames(200)
+
+    expect(lightOf(hero)).toEqual(['1300.0px', '500.0px'])
+  })
 })
 
-describe('bindHeroScene — geometry', () => {
-  it('measures again after a scroll', () => {
-    env = installMotionEnv()
-    const { hero, scene } = renderHero()
+describe('bindHeroScene — without a pointer', () => {
+  it.each([
+    ['below the desktop breakpoint', { desktop: false }],
+    ['on a touch screen', { fine: false }],
+  ])('undoes the thread with the scroll %s', (_, media) => {
+    env = installMotionEnv(media)
+    const { hero } = renderHero()
     bindHeroScene()
-    hero.dispatchEvent(pointerAt('pointermove', 500, 300))
-    env.runFrames(200)
+    drawAll(env)
+    expect(startOfThread()?.[1]).not.toBeCloseTo(470, 0)
 
-    placeAt(hero, { left: 0, top: -300, width: 1000, height: 600 })
+    placeAt(hero, { left: 0, top: -400, width: 1440, height: 800 })
     document.dispatchEvent(new Event('scroll'))
-    hero.dispatchEvent(pointerAt('pointermove', 500, 300))
     env.runFrames(200)
 
-    expect(scene.style.getPropertyValue('--scene-y')).toBe('1.0000')
+    expect(startOfThread()).toEqual([expect.closeTo(752, 0), expect.closeTo(470, 0)])
+  })
+
+  it('draws nothing when the buttons leave no room', () => {
+    env = installMotionEnv({ desktop: false })
+    renderHero(60)
+    bindHeroScene()
+
+    drawAll(env)
+
+    expect(drawing.strokes).toEqual([])
+    expect(drawing.dot).toBeNull()
   })
 })

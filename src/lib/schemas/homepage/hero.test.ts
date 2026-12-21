@@ -7,21 +7,11 @@ const hero = {
   section: 'hero',
   title: 'Titolo',
   buttons: [{ label: 'Azione', url: '/contatti' }],
-  scene: [{ work: 'smoothie-communicate', label: 'Cinque siti' }, { work: 'pmli' }, { work: 'buondy' }],
 }
 
 describe('heroSectionSchema', () => {
   it('accepts a well-formed section', () => {
     expect(heroSectionSchema().safeParse(hero).success).toBe(true)
-  })
-
-  it('wants exactly three works in the scene', () => {
-    expect(heroSectionSchema().safeParse({ ...hero, scene: hero.scene.slice(0, 2) }).success).toBe(false)
-  })
-
-  it('rejects a work that is not a slug', () => {
-    const scene = [{ work: 'Smoothie Communicate' }, { work: 'pmli' }, { work: 'buondy' }]
-    expect(heroSectionSchema().safeParse({ ...hero, scene }).success).toBe(false)
   })
 
   it('rejects an unknown key instead of stripping it', () => {
@@ -47,7 +37,6 @@ describe('heroSectionSchema', () => {
       ['title', 'Titolo'],
       ['subtitle', 'Sottotitolo'],
       ['buttons', 'Pulsanti'],
-      ['scene', 'I lavori sospesi'],
     ])
   })
 })

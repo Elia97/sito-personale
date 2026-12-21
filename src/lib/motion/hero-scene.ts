@@ -1,108 +1,48 @@
 import { createMotionBinding } from './binding'
 import { gatedEffect } from './gated-effect'
-import { hasFinePointer, isDesktopViewport, prefersReducedMotion } from './media-queries'
-import type { Point } from './spring'
+import { aimOf, easePose, isPoseSettled } from './hero-aim'
+import { createPainter } from './hero-canvas'
+import { REST_POSE, smoothstep } from './hero-thread'
+import { prefersReducedMotion } from './media-queries'
 
-interface ScenePose {
-  x: number
-  y: number
-  lightX: number
-  lightY: number
-}
-
-interface Rect {
-  left: number
-  top: number
-  width: number
-  height: number
-}
-
-const REST_POSE: ScenePose = { x: 0, y: 0, lightX: 70, lightY: 40 }
-const EASE_PER_FRAME = 0.1
-const FRAME_MS = 1000 / 60
+const DRAW_MS = 2600
 const MAX_FRAME_MS = 34
-const TILT_EPSILON = 0.001
-const LIGHT_EPSILON = 0.05
 
-const clampUnit = (value: number): number => Math.max(-1, Math.min(1, value))
+// page-transition.ts tiene `data-page-transition` sul documento finché la view transition non è finita.
+const isCurtainDown = (): boolean => document.documentElement.hasAttribute('data-page-transition')
 
-export function pointerToScene(clientX: number, clientY: number, rect: Rect): ScenePose {
-  const x = clampUnit(((clientX - rect.left) / rect.width) * 2 - 1)
-  const y = clampUnit(((clientY - rect.top) / rect.height) * 2 - 1)
-  return { x, y, lightX: (x + 1) * 50, lightY: (y + 1) * 50 }
+interface Changes {
+  resized: () => void
+  recoloured: () => void
+  seen: (inSight: boolean) => void
 }
 
-export function easePose(current: ScenePose, target: ScenePose, elapsedMs: number): ScenePose {
-  const amount = 1 - (1 - EASE_PER_FRAME) ** (elapsedMs / FRAME_MS)
-  const ease = (from: number, to: number): number => from + (to - from) * amount
-  return {
-    x: ease(current.x, target.x),
-    y: ease(current.y, target.y),
-    lightX: ease(current.lightX, target.lightX),
-    lightY: ease(current.lightY, target.lightY),
+function watch(hero: HTMLElement, canvas: HTMLCanvasElement, { resized, recoloured, seen }: Changes): () => void {
+  const size = new ResizeObserver(resized)
+  size.observe(canvas)
+  const theme = new MutationObserver(recoloured)
+  theme.observe(document.documentElement, { attributeFilter: ['class'] })
+  const sight = new IntersectionObserver((entries) => {
+    for (const entry of entries) seen(entry.isIntersecting)
+  })
+  sight.observe(hero)
+  return () => {
+    for (const observer of [size, theme, sight]) observer.disconnect()
   }
 }
 
-export function isPoseSettled(current: ScenePose, target: ScenePose): boolean {
-  const tilt = Math.max(Math.abs(target.x - current.x), Math.abs(target.y - current.y))
-  const light = Math.max(Math.abs(target.lightX - current.lightX), Math.abs(target.lightY - current.lightY))
-  return tilt < TILT_EPSILON && light < LIGHT_EPSILON
-}
-
-const SCENE_PROPERTIES = ['--scene-x', '--scene-y', '--light-x', '--light-y'] as const
-
-function paintPose(scene: HTMLElement, pose: ScenePose): void {
-  scene.style.setProperty('--scene-x', pose.x.toFixed(4))
-  scene.style.setProperty('--scene-y', pose.y.toFixed(4))
-  scene.style.setProperty('--light-x', `${pose.lightX.toFixed(2)}%`)
-  scene.style.setProperty('--light-y', `${pose.lightY.toFixed(2)}%`)
-}
-
-function targetFor(pointer: Point, hero: Rect, scene: Rect): ScenePose {
-  const { x, y } = pointerToScene(pointer.x, pointer.y, hero)
-  const { lightX, lightY } = pointerToScene(pointer.x, pointer.y, scene)
-  return { x, y, lightX, lightY }
-}
-
-interface HeroHandlers {
-  move: (pointer: Point) => void
-  leave: () => void
-  invalidate: () => void
-}
-
-function listenToHero(hero: HTMLElement, { move, leave, invalidate }: HeroHandlers, signal: AbortSignal): void {
-  const onMove = (event: PointerEvent): void => {
-    if (event.pointerType !== 'touch') move({ x: event.clientX, y: event.clientY })
-  }
-  hero.addEventListener('pointermove', onMove, { passive: true, signal })
-  hero.addEventListener('pointerleave', leave, { signal })
-  hero.addEventListener('pointerenter', invalidate, { signal })
-  document.addEventListener('scroll', invalidate, { capture: true, passive: true, signal })
-  window.addEventListener('resize', invalidate, { signal })
-}
-
-function followHero(hero: HTMLElement, scene: HTMLElement, signal: AbortSignal): () => void {
+function runScene(hero: HTMLElement, canvas: HTMLCanvasElement, still: boolean): () => void {
+  const context = canvas.getContext('2d')
+  if (!context) return () => {}
+  const abort = new AbortController()
+  const painter = createPainter(hero, canvas, context)
   let current = REST_POSE
-  let target = REST_POSE
-  let pointer: Point | null = null
-  let rects: { hero: Rect; scene: Rect } | null = null
+  let drawn = still ? 1 : 0
+  let started: number | null = null
+  let last = 0
   let visible = true
   let frame = 0
-  let last = 0
 
-  const tick = (now: number): void => {
-    frame = 0
-    const elapsed = Math.min(now - last, MAX_FRAME_MS)
-    last = now
-    if (pointer) {
-      rects ??= { hero: hero.getBoundingClientRect(), scene: scene.getBoundingClientRect() }
-      target = targetFor(pointer, rects.hero, rects.scene)
-    }
-    const next = easePose(current, target, elapsed)
-    current = isPoseSettled(next, target) ? target : next
-    paintPose(scene, current)
-    if (current !== target) request()
-  }
   const request = (): void => {
     if (frame === 0 && visible) frame = requestAnimationFrame(tick)
   }
@@ -110,53 +50,84 @@ function followHero(hero: HTMLElement, scene: HTMLElement, signal: AbortSignal):
     cancelAnimationFrame(frame)
     frame = 0
   }
+  const thenDraw = (change: () => void) => (): void => {
+    change()
+    request()
+  }
+  const aim = still ? () => REST_POSE : aimOf(hero, abort.signal, request)
 
-  listenToHero(
-    hero,
-    {
-      move: (next) => {
-        pointer = next
-        request()
-      },
-      leave: () => {
-        pointer = null
-        target = REST_POSE
-        request()
-      },
-      invalidate: () => {
-        rects = null
-      },
+  function tick(now: number): void {
+    frame = 0
+    if (isCurtainDown()) {
+      request()
+      return
+    }
+    const stale = painter.isStale()
+    const target = aim(painter.viewNow())
+    if (drawn === 1 && !stale && isPoseSettled(current, target)) return
+    started ??= now
+    const next = easePose(current, target, Math.min(now - last, MAX_FRAME_MS))
+    last = now
+    current = isPoseSettled(next, target) ? target : next
+    drawn = still ? 1 : smoothstep((now - started) / DRAW_MS)
+    painter.paint(current, drawn)
+    if (drawn < 1 || current !== target) request()
+  }
+
+  const stopWatching = watch(hero, canvas, {
+    resized: thenDraw(painter.resized),
+    recoloured: thenDraw(painter.recoloured),
+    seen: (inSight) => {
+      visible = inSight
+      if (visible) request()
+      else pause()
     },
-    signal,
-  )
-
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) visible = entry.isIntersecting
-    if (visible) request()
-    else pause()
   })
-  observer.observe(hero)
+  request()
 
-  return () => {
-    observer.disconnect()
-    pause()
-    for (const property of SCENE_PROPERTIES) scene.style.removeProperty(property)
-  }
-}
-
-function startHeroScenes(): () => void {
-  const abort = new AbortController()
-  const stops: Array<() => void> = []
-  for (const hero of document.querySelectorAll<HTMLElement>('[data-hero]')) {
-    const scene = hero.querySelector<HTMLElement>('[data-hero-scene]')
-    if (scene) stops.push(followHero(hero, scene, abort.signal))
-  }
   return () => {
     abort.abort()
-    for (const stop of stops) stop()
+    stopWatching()
+    pause()
   }
 }
 
-const heroScene = gatedEffect(() => !prefersReducedMotion() && hasFinePointer() && isDesktopViewport(), startHeroScenes)
+function startScene(still: boolean): () => void {
+  const hero = document.querySelector<HTMLElement>('[data-hero]')
+  const canvas = hero?.querySelector<HTMLCanvasElement>('[data-hero-thread]')
+  return hero && canvas ? runScene(hero, canvas, still) : () => {}
+}
 
-export const bindHeroScene = createMotionBinding(heroScene.setup, heroScene.cleanup)
+const moving = gatedEffect(
+  () => !prefersReducedMotion(),
+  () => startScene(false),
+)
+const resting = gatedEffect(prefersReducedMotion, () => startScene(true))
+
+let headerWatch: AbortController | null = null
+
+function clearHeaderAtTop(): void {
+  if (headerWatch) return
+  const header = document.querySelector('[data-hero]') && document.querySelector('[data-header-tone]')
+  if (!header) return
+  headerWatch = new AbortController()
+  const sync = (): void => {
+    header.toggleAttribute('data-clear', window.scrollY < 1)
+  }
+  document.addEventListener('scroll', sync, { passive: true, signal: headerWatch.signal })
+  sync()
+}
+
+export const bindHeroScene = createMotionBinding(
+  () => {
+    clearHeaderAtTop()
+    moving.setup()
+    resting.setup()
+  },
+  () => {
+    headerWatch?.abort()
+    headerWatch = null
+    moving.cleanup()
+    resting.cleanup()
+  },
+)

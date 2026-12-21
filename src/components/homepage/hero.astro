@@ -1,10 +1,8 @@
 ---
-import HeroPlane from '@/components/homepage/hero-plane.astro'
 import Button from '@/components/ui/button.astro'
 import Container from '@/components/ui/container.astro'
 
 import type { HomepageSections } from '@/lib/homepage'
-import { getWorks, pickWorks } from '@/lib/works'
 
 import { ctaHref } from '@/i18n/href'
 import { useTranslations } from '@/i18n/translate'
@@ -13,38 +11,19 @@ import '@/styles/home.css'
 
 type Props = HomepageSections['hero']
 
-const { eyebrow, title, subtitle, buttons, scene } = Astro.props
+const { eyebrow, title, subtitle, buttons } = Astro.props
 const href = (url: string) => ctaHref(Astro.currentLocale, url)
 const t = useTranslations(Astro.currentLocale)
-
-const [front, back, side] = pickWorks(
-  await getWorks(),
-  scene.map((plane) => plane.work),
-)
-const [frontPlane, backPlane, sidePlane] = scene
 ---
 
 <section
   data-hero
-  class="relative isolate flex flex-col overflow-hidden bg-background pb-12 md:-mt-24 md:min-h-200 md:flex-row md:items-center md:pt-24 md:pb-0"
+  class="hero relative isolate -mt-19 flex min-h-svh flex-col overflow-hidden bg-background pt-19 md:-mt-24 md:justify-center"
 >
-  <div data-hero-scene class="hero-scene" aria-hidden="true">
-    <div class="hero-light"></div>
-    <div class="hero-stage">
-      <div class="hero-sheet hero-sheet-back"></div>
-      <div class="hero-sheet hero-sheet-front"></div>
-      <Container class="hero-stack-frame">
-        <div class="hero-stack">
-          {back && backPlane && <HeroPlane work={back} label={backPlane.label} position="back" index={0} />}
-          {front && frontPlane && <HeroPlane work={front} label={frontPlane.label} position="front" index={1} />}
-          {side && sidePlane && <HeroPlane work={side} label={sidePlane.label} position="side" index={2} />}
-        </div>
-      </Container>
-    </div>
-  </div>
+  <div class="hero-light" aria-hidden="true"></div>
 
-  <Container class="relative z-raised pt-6 pb-10 md:py-0">
-    <div class="flex max-w-160 flex-col gap-4 md:gap-7">
+  <Container class="relative z-raised pt-6 md:pt-0">
+    <div class="hero-copy flex flex-col gap-4 md:gap-7">
       {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
       <h1 class="type-heading-display heading-size-display text-balance text-foreground">{title}</h1>
       {subtitle && <p class="max-w-130 text-lg text-muted-foreground md:text-xl">{subtitle}</p>}
@@ -71,6 +50,10 @@ const [frontPlane, backPlane, sidePlane] = scene
       }
     </div>
   </Container>
+
+  <div class="hero-scene" aria-hidden="true">
+    <canvas data-hero-thread class="absolute inset-0 size-full"></canvas>
+  </div>
 
   <Container class="absolute inset-x-0 bottom-10 z-raised hidden md:block" aria-hidden="true">
     <p class="flex items-center gap-3 font-mono text-muted-foreground text-xs uppercase">

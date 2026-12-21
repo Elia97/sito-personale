@@ -129,3 +129,24 @@ describe.each(HEADER_SURFACES)("l'intestazione %s, sul fondo peggiore", (_name, 
     expect(hoverRatio(role(tokens, text, file), role(tokens, surface, file), page, mix)).toBeGreaterThanOrEqual(4.5)
   })
 })
+
+const home = readFileSync(new URL('./home.css', import.meta.url), 'utf8')
+
+function glowOf(selector: string): { name: string; transparency: number } {
+  const rule = home.slice(home.indexOf(`${selector} {`))
+  const [, name, percent] = rule.match(/--glow: color-mix\(in oklab, var\(--([\w-]+)\) (\d+)%, transparent\)/) ?? []
+  if (!name || !percent) throw new Error(`home.css non ha più un --glow in ${selector}`)
+  return { name, transparency: 1 - Number(percent) / 100 }
+}
+
+describe.each([
+  ['chiara', light, 'light.css', '.hero'],
+  ['scura', dark, 'dark.css', ':where(.dark) .hero'],
+] as const)('la testata %s, al centro della luce', (_name, tokens, file, selector) => {
+  it.each(['primary', 'foreground', 'muted-foreground'])('%s supera 4,5:1', (text) => {
+    const { name, transparency } = glowOf(selector)
+    const mix = { color: 'transparent', amount: transparency } as const
+    const [ink, paper] = [role(tokens, text, file), role(tokens, 'background', file)]
+    expect(hoverRatio(ink, role(palette, name, 'tokens.css'), paper, mix)).toBeGreaterThanOrEqual(4.5)
+  })
+})

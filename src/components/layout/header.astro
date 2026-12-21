@@ -104,8 +104,8 @@ const toggleClass = lightChrome ? controlClass : 'text-primary hover:mix:bg-fore
 
 <script>
   import { bindHeaderTone } from '@/lib/motion/header-tone'
-  import { bindMagnetic } from '@/lib/motion/magnetic'
 
   bindHeaderTone()
-  bindMagnetic()
+  // Differito: con `magnetic.ts` statico /contatti pesa 20,2 KB, oltre i 20 di `perf:bundle`.
+  import('@/lib/motion/magnetic').then(({ bindMagnetic }) => bindMagnetic())
 </script>

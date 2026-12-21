@@ -16,7 +16,7 @@ const t = useTranslations(Astro.currentLocale)
 <div class="flex flex-col items-start gap-3">
   <Heading as="h2" size="h3">{title}</Heading>
   <p class="text-muted-foreground">
-    {text}{' '}<a href={`mailto:${COMPANY.email}`} class="focus-ring underline decoration-border underline-offset-4 hover:decoration-current"
+    {text}{' '}<a href={`mailto:${COMPANY.email}`} class="focus-ring underline underline-offset-4"
       >{COMPANY.email}</a
     >.
   </p>

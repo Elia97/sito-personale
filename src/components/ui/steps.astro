@@ -29,12 +29,11 @@ const nowAttributes = now === undefined ? {} : { 'data-template-now': t('steps.s
 const featured = now !== undefined
 const later = (index: number) => featured && index !== now
 const viewportClass = featured ? 'md:flex' : 'md:grid-cols-3'
-const titleClass = featured
-  ? 'type-heading-minor heading-size-h4 md:text-2xl/7.5'
-  : 'type-heading heading-size-h4 md:mt-5'
+const titleClass = featured ? 'type-heading-minor heading-size-h4 md:text-2xl' : 'type-heading heading-size-h4 md:mt-5'
 const statusClass = featured ? 'text-primary' : 'text-muted-foreground'
-const panelClass = (index: number) => cn(featured && 'md:w-99 md:pt-6', later(index) && 'md:opacity-30')
-const numberClass = (index: number) => cn(featured && 'md:text-7xl/[1.05]', later(index) && 'md:text-foreground')
+const panelClass = (index: number) => cn(featured && 'md:w-100 md:pt-6', later(index) && 'opacity-30')
+const numberClass = (index: number) =>
+  cn(featured ? 'heading-size-display' : 'text-6xl/none', later(index) && 'text-foreground')
 ---
 
 <div data-steps data-steps-scroll={scroll ? '' : undefined} class="flex flex-col gap-6 md:gap-0">
@@ -50,7 +49,7 @@ const numberClass = (index: number) => cn(featured && 'md:text-7xl/[1.05]', late
       </p>
     )
   }
-  {featured && <p class="mb-12 hidden font-mono text-primary text-xs uppercase md:block">{status(start + 1)}</p>}
+  {featured && <p class="mb-10 hidden font-mono text-primary text-xs uppercase md:block">{status(start + 1)}</p>}
   <div
     role="tablist"
     aria-label={t('steps.tabs')}
@@ -92,7 +91,7 @@ const numberClass = (index: number) => cn(featured && 'md:text-7xl/[1.05]', late
           <p
             data-steps-number
             class={cn(
-              'type-heading-display text-6xl/none text-brand-display max-md:[.js_&]:hidden',
+              'type-heading-display text-brand-display max-md:[.js_&]:hidden',
               numberClass(index),
             )}
             aria-hidden="true"

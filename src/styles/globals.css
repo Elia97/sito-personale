@@ -6,7 +6,6 @@
 @import "./menu.css";
 @import "./glow.css";
 @import "./works.css";
-@import "./home.css";
 @import "./sources.css";
 
 @custom-variant dark (&:where(.dark, .dark *));

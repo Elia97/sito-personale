@@ -1,0 +1,21 @@
+---
+interface Props {
+  name: string
+}
+
+const { name } = Astro.props
+---
+
+<div
+  data-page-curtain
+  aria-hidden="true"
+  class="dark pointer-events-none fixed inset-0 hidden items-center justify-center bg-ink px-6 text-center text-foreground"
+>
+  <p class="type-heading-display heading-size-display text-balance">{name}</p>
+</div>
+
+<script>
+  import { bindPageTransition } from '@/lib/motion/page-transition'
+
+  bindPageTransition()
+</script>

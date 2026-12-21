@@ -28,7 +28,7 @@ const jsonLd = [
 ]
 ---
 
-<MainLayout {title} {description} canonicalPath="/per-le-agenzie" {jsonLd}>
+<MainLayout curtain={t('nav.agencies')} {title} {description} canonicalPath="/per-le-agenzie" {jsonLd}>
   <Hero {...content.hero} />
   <Terms {...content.terms} />
   <Steps {...content.steps} />

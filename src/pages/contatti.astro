@@ -27,7 +27,7 @@ const jsonLd = [
 ]
 ---
 
-<MainLayout {title} {description} canonicalPath="/contatti" {jsonLd}>
+<MainLayout curtain={t('nav.contact')} {title} {description} canonicalPath="/contatti" {jsonLd}>
   <Hero {...content.hero} />
   <section class="py-18 md:pt-10 md:pb-24">
     <Container class="flex flex-col gap-6 md:flex-row md:gap-24">

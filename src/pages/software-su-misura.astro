@@ -32,7 +32,7 @@ const jsonLd = [
 ]
 ---
 
-<MainLayout {title} {description} canonicalPath="/software-su-misura" {jsonLd}>
+<MainLayout curtain={t('nav.software')} {title} {description} canonicalPath="/software-su-misura" {jsonLd}>
   <Hero {...content.hero} />
   <Situations {...content.situations} {workTitles} />
   <Works {...content.works} />

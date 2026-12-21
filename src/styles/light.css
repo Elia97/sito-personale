@@ -34,7 +34,7 @@
   --field: var(--neutral-50);
 
   --control-outline-border-color: var(--border);
-  --field-focus-border-color: var(--input);
-  --field-focus-shadow: 0 0 0 2px var(--ring);
+  --field-focus-border-color: var(--ring);
+  --field-focus-shadow: 0 0 0 1px var(--ring), 0 0 0 5px oklch(0.553 0.174 38.402 / 0.18);
   --eyebrow-color: var(--primary);
 }

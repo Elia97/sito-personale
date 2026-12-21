@@ -21,8 +21,10 @@ export const KO: BrevoResult = { ok: false, error: KO_ERROR }
 export const CONTACT_INPUT: ContactRequest = {
   locale: DEFAULT_LOCALE,
   [HONEYPOT_FIELD]: '',
-  firstName: 'Mario',
-  lastName: 'Rossi',
+  projectType: 'site',
+  audience: 'agency',
+  timing: 'quarter',
+  name: 'Mario Rossi',
   email: 'mario@example.test',
   message: 'Vorrei un preventivo.',
   consent: true,

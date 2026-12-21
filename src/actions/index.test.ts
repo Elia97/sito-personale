@@ -14,6 +14,8 @@ import {
 } from '@test/helpers/actions'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { COMPANY } from '@/lib/company'
+
 import { it as dictionary } from '@/i18n/strings/it'
 import { useTranslations } from '@/i18n/translate'
 
@@ -92,7 +94,7 @@ describe("il confine d'errore delle azioni registrate", () => {
     const error = await rejectionOf(registeredHandler(server.contact)(CONTACT_INPUT, CLIENT))
 
     expect(error.code).toBe('BAD_GATEWAY')
-    expect(error.message).toBe(dictionary['forms.action.sendFailed'])
+    expect(error.message).toBe(dictionary['forms.action.sendFailed'].replace('{email}', COMPANY.email))
     expect(consoleError).not.toHaveBeenCalledWith('[contact] unhandled error:', expect.anything())
   })
 })

@@ -23,7 +23,8 @@ function setPending(form: HTMLFormElement, pending: boolean): void {
   submit.disabled = false
   if (pending) submit.setAttribute('aria-disabled', 'true')
   else submit.removeAttribute('aria-disabled')
-  submit.textContent = label(form, pending ? 'i18nSending' : 'i18nSubmit')
+  const text = submit.querySelector<HTMLElement>('[data-magnetic-label]') ?? submit
+  text.textContent = label(form, pending ? 'i18nSending' : 'i18nSubmit')
 }
 
 function messageOf(form: HTMLFormElement, error: unknown): string {
@@ -57,11 +58,22 @@ function showFeedback(form: HTMLFormElement, success: string, error: string): vo
 // [HARD] Un'azione fallisce per due strade: l'`{ error }` restituito e un'eccezione — un 413
 // oltre `actionBodySizeLimit`, o un guasto di rete, arriva per la seconda. Non intercettata, il
 // form resta in attesa col pulsante bloccato e non dice niente.
-async function submitActionForm<P>(form: HTMLFormElement, payload: P, submit: ActionSubmit<P>): Promise<void> {
+async function submitActionForm<P>(
+  form: HTMLFormElement,
+  payload: P,
+  submit: ActionSubmit<P>,
+  onSuccess?: (form: HTMLFormElement) => void,
+): Promise<void> {
   setPending(form, true)
+  let leaving = false
   try {
     const { error } = await submit(payload)
 
+    if (!error && onSuccess) {
+      leaving = true
+      onSuccess(form)
+      return
+    }
     if (!error) {
       form.reset()
       clearFieldErrors(form)
@@ -72,7 +84,7 @@ async function submitActionForm<P>(form: HTMLFormElement, payload: P, submit: Ac
   } catch {
     showFeedback(form, '', label(form, 'i18nSendFailed'))
   } finally {
-    setPending(form, false)
+    if (!leaving) setPending(form, false)
   }
 }
 
@@ -80,6 +92,7 @@ export function createActionFormBinding<P>(config: {
   formSelector: string
   buildPayload: (form: HTMLFormElement) => P
   submit: ActionSubmit<P>
+  onSuccess?: (form: HTMLFormElement) => void
 }): () => void {
   async function handleSubmit(event: SubmitEvent): Promise<void> {
     event.preventDefault()
@@ -89,13 +102,14 @@ export function createActionFormBinding<P>(config: {
     if (pendingForms.has(form)) return
     showFeedback(form, '', '')
     clearFieldErrors(form)
-    await submitActionForm(form, config.buildPayload(form), config.submit)
+    await submitActionForm(form, config.buildPayload(form), config.submit, config.onSuccess)
   }
 
   function setup(): void {
     for (const form of document.querySelectorAll<HTMLFormElement>(config.formSelector)) {
       form.addEventListener('submit', handleSubmit)
       form.addEventListener('input', clearFieldErrorOnInput)
+      form.addEventListener('change', clearFieldErrorOnInput)
       setPending(form, false)
     }
   }
@@ -104,6 +118,7 @@ export function createActionFormBinding<P>(config: {
     for (const form of document.querySelectorAll<HTMLFormElement>(config.formSelector)) {
       form.removeEventListener('submit', handleSubmit)
       form.removeEventListener('input', clearFieldErrorOnInput)
+      form.removeEventListener('change', clearFieldErrorOnInput)
     }
   }
 

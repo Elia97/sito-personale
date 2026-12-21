@@ -5,7 +5,7 @@ import { ACTION_PATH, stubBotIdChallenge } from './support'
 const INPUT_ERROR = {
   type: 'AstroActionInputError',
   issues: [
-    { path: ['firstName'], message: 'first name is required' },
+    { path: ['projectType'], message: 'project type is required' },
     { path: ['email'], message: 'a valid email is required' },
   ],
 }
@@ -31,15 +31,16 @@ test('puts a rejected field in its own slot and focuses the first invalid one', 
 
   await page.locator(SUBMIT).click()
 
-  await expect(page.locator('[data-field-error="firstName"]')).toHaveText('first name is required')
+  const projectType = page.getByRole('combobox', { name: 'Tipo di lavoro' })
+  await expect(page.locator('[data-field-error="projectType"]')).toHaveText('project type is required')
   await expect(page.locator('[data-field-error="email"]')).toHaveText('a valid email is required')
-  await expect(page.locator('input[name="firstName"]')).toHaveAttribute('aria-invalid', 'true')
-  await expect(page.locator('input[name="firstName"]')).toBeFocused()
+  await expect(projectType).toHaveAttribute('aria-invalid', 'true')
+  await expect(projectType).toBeFocused()
 })
 
 // Un 204 è come il client di astro:actions legge un successo senza dati: deserializeActionResult()
 // restituisce `{ data: undefined, error: undefined }` senza toccare il corpo.
-test('reports success on a 204, without ever reaching Brevo', async ({ page }) => {
+test('takes a 204 to the message-sent page, without ever reaching Brevo', async ({ page }) => {
   const sent: string[] = []
   await page.route(ACTION_PATH, (route) => {
     sent.push(route.request().url())
@@ -48,15 +49,15 @@ test('reports success on a 204, without ever reaching Brevo', async ({ page }) =
   await page.goto('/contatti')
 
   const form = page.locator(FORM)
-  await form.locator('input[name="firstName"]').fill('Ada')
-  await form.locator('input[name="lastName"]').fill('Lovelace')
-  await form.locator('input[name="email"]').fill('ada@example.test')
+  await page.getByRole('combobox', { name: 'Tipo di lavoro' }).click()
+  await page.getByRole('option', { name: 'Sito' }).click()
   await form.locator('textarea[name="message"]').fill('A message long enough to pass the schema.')
+  await form.locator('input[name="email"]').fill('ada@example.test')
   await form.locator('input[name="consent"]').check()
   await form.locator('button[type="submit"]').click()
 
-  await expect(page.locator('[data-form-success]')).toBeVisible()
-  await expect(form.locator('input[name="email"]')).toHaveValue('')
+  await expect(page).toHaveURL(/\/contatti\/inviato$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Il messaggio è arrivato')
   expect(sent).toHaveLength(1)
 })
 

@@ -7,6 +7,7 @@ export const ROBOTS_DISALLOWED_PATHS: readonly string[] = [
 // biome-ignore format: una voce per riga, così i cherry-pick da vetrina non confliggono
 export const NOINDEX_PATHS: readonly string[] = [
   PANEL_ROUTE,
+  '/contatti/inviato',
 ]
 
 // biome-ignore format: una voce per riga, così i cherry-pick da vetrina non confliggono

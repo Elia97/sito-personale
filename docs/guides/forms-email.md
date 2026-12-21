@@ -19,7 +19,7 @@ Rimandi: `ui-components.md` (le primitive Field e Select), `seo.md` (i meta a li
 | Binder | `src/components/forms/action-submit.ts` | ciclo di invio, feedback, aggancio multi-istanza (condiviso) |
 | Errori di campo | `src/components/forms/field-errors.ts` | slot d'errore per campo, `aria-invalid`, focus (condiviso) |
 | Honeypot | `src/lib/forms/honeypot.ts` e `honeypot-schema.ts` | nome del campo esca e predicato, e la sua forma zod (condivisi) |
-| Identità | `src/lib/forms/identity-fields.ts` | `identityShape()`: nome, cognome ed email con i loro messaggi (condiviso) |
+| Identità | `src/lib/forms/identity-fields.ts` | `identityShape()`: email e nome facoltativo, con i loro messaggi (condiviso) |
 
 Gli strati si parlano attraverso interfacce strette: `ContactPayload` deriva dall'azione
 (`Parameters<typeof actions.contact>[0]`), quindi una modifica allo schema si propaga al client al
@@ -250,7 +250,9 @@ Regole che vale la pena tenere in un progetto:
   aggancia il form, ne cambia l'etichetta durante l'attesa (`data-i18n-sending` e
   `data-i18n-submit` sul form — i moduli di comportamento non portano stringhe), scrive il testo
   dei paragrafi `[data-form-success]` e `[data-form-error]` (`role="status"` e `role="alert"`), e
-  chiama `form.reset()` in caso di successo. I due paragrafi si rendono vuoti, con
+  chiama `form.reset()` in caso di successo; con `onSuccess` invece gli passa il form e lascia il
+  bottone in attesa, perché la pagina sta per cambiare: così il contatto porta a
+  `/contatti/inviato`, fuori dall'indice, che chi apre a mano torna al modulo. I due paragrafi si rendono vuoti, con
   `empty:sr-only` e mai `hidden`: una regione live che compare invece di cambiare testo non si
   annuncia in modo affidabile, e con NVDA su Firefox un `role="status"` mostrato così resta muto.
   Il binder li svuota all'inizio di ogni invio e ci scrive l'esito, la conferma da
@@ -307,7 +309,10 @@ in una riga di riepilogo:
 - un campo in errore si ripulisce mentre l'utente lo corregge: `createActionFormBinding` aggancia
   `clearFieldErrorOnInput` all'evento `input` del form, che svuota lo slot e riporta `aria-invalid`
   a `"false"` appena il valore è valido per il browser. Un valore ancora non valido non cambia
-  niente, quindi mentre si scrive non compaiono errori nuovi: quelli arrivano solo all'invio;
+  niente, quindi mentre si scrive non compaiono errori nuovi: arrivano all'invio, e nel contatto
+  anche all'uscita da un campo toccato, dove `contact-field-check.ts` scrive nello slot l'email
+  mancante o senza dominio e la annuncia in una regione `polite` mezzo secondo dopo, quando il
+  lettore di schermo ha già detto il campo che riceve il fuoco;
 - l'avviso `[data-form-error]` parla **solo** per i messaggi che non hanno uno slot in cui atterrare.
   Ripetere lì quello che un campo porta già farebbe annunciare due volte la stessa cosa a un lettore
   di schermo;
@@ -375,7 +380,7 @@ fixture condivise e i mock di fornitore e BotID stanno in `test/helpers/actions.
 ### Un form nuovo dietro un'azione
 
 1. **Schema** in un suo `src/lib/<nome>.ts` (zod, condiviso client e server), che include
-   `honeypotShape` e, se il form chiede nome, cognome ed email, `identityShape(locale)`: una funzione della lingua, con `locale: z.literal(locale)` e i messaggi di quella
+   `honeypotShape` e, se il form chiede email e nome, `identityShape(locale)`: una funzione della lingua, con `locale: z.literal(locale)` e i messaggi di quella
    lingua, che `schemaByLocale()` rende lo schema dell'azione (§ Validazione). Il form porta
    `data-locale={Astro.currentLocale}`, e `buildPayload` la manda. Un campo nascosto che il visitatore
    non vede prende `.catch(<ripiego>)`, non `.default()`: un valore inatteso si converte invece di

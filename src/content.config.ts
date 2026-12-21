@@ -2,7 +2,9 @@ import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 
 import { agenciesCollectionSchema } from '@/lib/schemas/agencies'
+import { contactPageCollectionSchema } from '@/lib/schemas/contact-page'
 import { homepageCollectionSchema } from '@/lib/schemas/homepage'
+import { messageSentCollectionSchema } from '@/lib/schemas/message-sent'
 import { processCollectionSchema } from '@/lib/schemas/process'
 import { softwareCollectionSchema } from '@/lib/schemas/software'
 import { worksSchema } from '@/lib/schemas/works'
@@ -53,6 +55,24 @@ const software = defineCollection({
   }),
   schema: softwareCollectionSchema,
 })
+const contactPage = defineCollection({
+  loader: glob({
+    pattern: '**/*.{yaml,yml}',
+    base: './src/content/contact-page',
+    // Il generateId di default minuscolizza i segmenti (en-US → en-us), legge `slug` e toglie /index.
+    generateId: ({ entry }) => entry.replace(/\.(yaml|yml)$/, ''),
+  }),
+  schema: contactPageCollectionSchema,
+})
+const messageSent = defineCollection({
+  loader: glob({
+    pattern: '**/*.{yaml,yml}',
+    base: './src/content/message-sent',
+    // Il generateId di default minuscolizza i segmenti (en-US → en-us), legge `slug` e toglie /index.
+    generateId: ({ entry }) => entry.replace(/\.(yaml|yml)$/, ''),
+  }),
+  schema: messageSentCollectionSchema,
+})
 
 export const collections = {
   // INJECTION POINT per `pnpm gen:collection` (ts-morph): il generatore verifica questo
@@ -62,4 +82,6 @@ export const collections = {
   agencies,
   process,
   software,
+  contactPage,
+  messageSent,
 }

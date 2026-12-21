@@ -1,0 +1,35 @@
+---
+import Hero from '@/components/agencies/hero.astro'
+import Steps from '@/components/homepage/steps.astro'
+
+import MainLayout from '@/layouts/main.astro'
+
+import { getMessageSentSections } from '@/lib/message-sent'
+
+import { localizedHref } from '@/i18n/href'
+import { useTranslations } from '@/i18n/translate'
+
+// @gen:message-sent-imports (i generatori inseriscono i nuovi import SOPRA questa riga)
+
+const locale = Astro.currentLocale
+const t = useTranslations(locale)
+const content = await getMessageSentSections(locale)
+---
+
+<MainLayout
+  title={t('page.contattiInviato.title')}
+  description={t('page.contattiInviato.description')}
+  canonicalPath="/contatti/inviato"
+>
+  <div data-message-sent data-contact-url={localizedHref(locale, '/contatti')}>
+    <Hero {...content.hero} />
+    <Steps {...content.steps} now={0} />
+    {/* @gen:message-sent-sections */}
+  </div>
+</MainLayout>
+
+<script>
+  import { bindMessageSentGuard } from '@/components/contact/message-sent'
+
+  bindMessageSentGuard()
+</script>

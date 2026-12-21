@@ -30,6 +30,14 @@ const LOCALES = Object.keys(dictionaries)
 describe.each(LOCALES)('i messaggi di validazione in %s vengono dal suo dizionario', (locale) => {
   const t = useTranslations(locale)
 
+  it("segnala un'email vuota", () => {
+    expect(firstIssue(emailField(locale), '')?.message).toBe(t('forms.error.emailRequired'))
+  })
+
+  it("segnala un'email senza dominio", () => {
+    expect(firstIssue(emailField(locale), 'davide@agenzia')?.message).toBe(t('forms.error.emailInvalid'))
+  })
+
   it("segnala un'email non valida", () => {
     expect(firstIssue(emailField(locale), 'not-an-email')?.message).toBe(t('forms.error.emailInvalid'))
   })
@@ -58,15 +66,15 @@ describe('schemaByLocale', () => {
   const schema = schemaByLocale((locale) =>
     z.object({
       locale: z.literal(locale),
-      firstName: requiredText(useTranslations(locale)('forms.error.firstNameRequired')),
+      name: requiredText(useTranslations(locale)('forms.error.emailRequired')),
     }),
   )
 
   it.each(LOCALES)('valida un payload in %s con i messaggi di quella lingua', (locale) => {
-    expect(firstIssue(schema, { locale, firstName: '' })).toEqual(
+    expect(firstIssue(schema, { locale, name: '' })).toEqual(
       expect.objectContaining({
-        path: ['firstName'],
-        message: useTranslations(locale)('forms.error.firstNameRequired'),
+        path: ['name'],
+        message: useTranslations(locale)('forms.error.emailRequired'),
       }),
     )
   })
@@ -75,7 +83,7 @@ describe('schemaByLocale', () => {
     ['senza lingua', {}],
     ['con una lingua che il sito non instrada', { locale: 'fr' }],
   ])('rifiuta un payload %s, e chiede nella lingua di default di ricaricare la pagina', (_case, payload) => {
-    expect(firstIssue(schema, { ...payload, firstName: 'Ada' })).toEqual(
+    expect(firstIssue(schema, { ...payload, name: 'Ada' })).toEqual(
       expect.objectContaining({ path: ['locale'], message: useTranslations(DEFAULT_LOCALE)('forms.error.reload') }),
     )
   })

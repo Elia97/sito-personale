@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 import ContactForm from '@/components/contact/contact-form.astro'
 import ContactFormFields from '@/components/contact/contact-form-fields.astro'
 
+import { COMPANY } from '@/lib/company'
 import { contactSchema } from '@/lib/contact'
 import { HONEYPOT_FIELD, isHoneypotFilled } from '@/lib/forms/honeypot'
 import { DEFAULT_LOCALE } from '@/lib/site'
@@ -107,8 +108,14 @@ describe('il campo trappola di contact-form-fields.astro', () => {
         control.getAttribute('type') === 'email' ? 'bot@example.com' : 'spam',
       ]),
     )
+    const chosen = Object.fromEntries(
+      [...document.querySelectorAll('select')].map((select) => [
+        select.getAttribute('name'),
+        select.querySelector('option:not([value=""])')?.getAttribute('value'),
+      ]),
+    )
 
-    const parsed = contactSchema.safeParse({ ...typed, locale: DEFAULT_LOCALE, consent: true })
+    const parsed = contactSchema.safeParse({ ...typed, ...chosen, locale: DEFAULT_LOCALE, consent: true })
 
     expect(parsed.success).toBe(true)
     if (parsed.success) expect(isHoneypotFilled(parsed.data)).toBe(true)
@@ -144,13 +151,15 @@ describe('il contratto di invio di contact-form.astro', () => {
   it("dà al binder il messaggio del dizionario per un invio che solleva un'eccezione", async () => {
     const form = await contactForm()
 
-    expect(form?.getAttribute('data-i18n-send-failed')).toBe(dictionary['contact.error'])
+    expect(form?.getAttribute('data-i18n-send-failed')).toBe(
+      dictionary['contact.error'].replace('{email}', COMPANY.email),
+    )
   })
 
-  it('dà al binder il messaggio del dizionario per un invio riuscito', async () => {
+  it("dà al binder l'indirizzo del messaggio inviato, dove porta un invio riuscito", async () => {
     const form = await contactForm()
 
-    expect(form?.getAttribute('data-i18n-success')).toBe(dictionary['contact.success'])
+    expect(form?.getAttribute('data-sent-url')).toBe('/contatti/inviato')
   })
 
   it("rende vuote e visibili all'albero dell'accessibilità le due regioni d'esito, che il binder scrive", async () => {

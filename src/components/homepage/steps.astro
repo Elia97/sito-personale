@@ -7,9 +7,9 @@ import type { HomepageSections } from '@/lib/homepage'
 
 import { ctaHref } from '@/i18n/href'
 
-type Props = HomepageSections['steps']
+type Props = HomepageSections['steps'] & { now?: number }
 
-const { eyebrow, title, items, button } = Astro.props
+const { eyebrow, title, items, button, now } = Astro.props
 const href = (url: string) => ctaHref(Astro.currentLocale, url)
 ---
 
@@ -20,7 +20,7 @@ const href = (url: string) => ctaHref(Astro.currentLocale, url)
       <h2 class="type-heading heading-size-h2 text-balance text-foreground">{title}</h2>
     </div>
     <div class="md:max-w-250">
-      <Steps id="home-steps" {items} />
+      <Steps id="home-steps" {items} {now} />
     </div>
     {
       button && (

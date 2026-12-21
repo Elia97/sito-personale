@@ -36,9 +36,7 @@ const isValidatedControl = (target: EventTarget | null): target is ValidatedCont
 export function clearFieldErrorOnInput(event: Event): void {
   const { target } = event
   if (!isValidatedControl(target) || !target.form || !target.validity.valid) return
-  const control = controlFor(target.form, target.name)
-  if (control?.getAttribute('aria-invalid') !== 'true') return
-  control.setAttribute('aria-invalid', NOT_INVALID)
+  controlFor(target.form, target.name)?.setAttribute('aria-invalid', NOT_INVALID)
   for (const slot of target.form.querySelectorAll(`[data-field-error="${target.name}"]`)) slot.textContent = ''
 }
 

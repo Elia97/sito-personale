@@ -17,8 +17,7 @@ describe('isHoneypotFilled', () => {
 describe('honeypot in the contact schema', () => {
   const contact = {
     locale: DEFAULT_LOCALE,
-    firstName: 'Ada',
-    lastName: 'Lovelace',
+    projectType: 'site',
     email: 'ada@example.com',
     message: 'Ciao',
     consent: true,

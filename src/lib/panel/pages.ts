@@ -4,6 +4,7 @@ import { caseStudySectionSchema } from '@/lib/schemas/agencies/case-study'
 import { contactSectionSchema } from '@/lib/schemas/agencies/contact'
 import { agenciesHeroSectionSchema } from '@/lib/schemas/agencies/hero'
 import { termsSectionSchema } from '@/lib/schemas/agencies/terms'
+import { emailSectionSchema } from '@/lib/schemas/contact-page/email'
 import { aboutSectionSchema } from '@/lib/schemas/homepage/about'
 import { ctaSectionSchema } from '@/lib/schemas/homepage/cta'
 import { heroSectionSchema } from '@/lib/schemas/homepage/hero'
@@ -70,6 +71,20 @@ export const pages = definePanelPages({
         schema: featuresSectionSchema(),
       },
       contact: { title: 'Banner finale', file: 'src/content/software/contact.yml', schema: contactSectionSchema() },
+    },
+  },
+  contactPage: {
+    title: 'Contatti',
+    sections: {
+      hero: { title: 'Testata', file: 'src/content/contact-page/hero.yml', schema: agenciesHeroSectionSchema() },
+      email: { title: 'L’email', file: 'src/content/contact-page/email.yml', schema: emailSectionSchema() },
+    },
+  },
+  messageSent: {
+    title: 'Messaggio inviato',
+    sections: {
+      hero: { title: 'Testata', file: 'src/content/message-sent/hero.yml', schema: agenciesHeroSectionSchema() },
+      steps: { title: 'Che cosa succede', file: 'src/content/message-sent/steps.yml', schema: stepsSectionSchema() },
     },
   },
 })

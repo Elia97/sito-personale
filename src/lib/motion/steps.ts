@@ -53,7 +53,8 @@ function render({ tabs, panels, next, statuses }: StepsParts, index: number): vo
   }
   for (const [position, panel] of panels.entries()) panel.toggleAttribute('data-active', position === index)
   for (const status of statuses) {
-    const template = status.dataset.template
+    const { template: other, templateNow, now } = status.dataset
+    const template = templateNow !== undefined && Number(now) === index ? templateNow : other
     if (template) {
       status.textContent = template.replace('{current}', String(index + 1)).replace('{total}', String(tabs.length))
     }

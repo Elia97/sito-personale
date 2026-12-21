@@ -14,17 +14,28 @@ const baseRequest: ContactRequest = {
   // Fa parte del payload validato, mai dell'email resa: una richiesta che arriva al
   // renderer ha già superato l'esca.
   [HONEYPOT_FIELD]: '',
-  firstName: 'Mario',
-  lastName: 'Rossi',
+  projectType: 'site',
+  audience: '',
+  timing: '',
+  name: 'Mario Rossi',
   email: 'mario@example.com',
   message: '',
   consent: true,
 }
 
 describe('renderContactNotification', () => {
-  it('builds the subject with the site name and the sender name', () => {
+  it('builds the subject with the site name, the project type and the sender name', () => {
     const { subject } = renderContactNotification(baseRequest)
-    expect(subject).toBe(`[${SITE.name}] ${dictionary['email.notificationSubject']} — Mario Rossi`)
+    expect(subject).toBe(
+      `[${SITE.name}] ${dictionary['email.notificationSubject']}: ${dictionary['contact.projectType.site']} — Mario Rossi`,
+    )
+  })
+
+  it('dice chi scrive e quando serve con le etichette del modulo', () => {
+    const { html } = renderContactNotification({ ...baseRequest, audience: 'agency', timing: 'quarter' })
+
+    expect(html).toContain(dictionary['contact.audience.agency'])
+    expect(html).toContain(dictionary['contact.timing.quarter'])
   })
 
   it('escapes HTML in user-provided fields', () => {
@@ -39,8 +50,7 @@ describe('renderContactNotification', () => {
   it('falls back to the email when no name is given', () => {
     const { subject } = renderContactNotification({
       ...baseRequest,
-      firstName: '',
-      lastName: '',
+      name: '',
       email: 'noname@example.com',
     })
     expect(subject).toContain('noname@example.com')
@@ -48,7 +58,9 @@ describe('renderContactNotification', () => {
 
   it('omits the row of an empty optional field', () => {
     const { html } = renderContactNotification(baseRequest)
-    expect(html).not.toContain(dictionary['email.messageLabel'])
+    for (const key of ['email.messageLabel', 'email.audienceLabel', 'email.timingLabel'] as const) {
+      expect(html).not.toContain(dictionary[key])
+    }
   })
 
   it('prende lingua, titolo ed etichette dal dizionario', () => {
@@ -57,6 +69,7 @@ describe('renderContactNotification', () => {
     expect(html).toContain(`<html lang="${dictionary['email.lang']}">`)
     for (const key of [
       'email.notificationHeading',
+      'email.projectTypeLabel',
       'email.nameLabel',
       'email.emailLabel',
       'email.messageLabel',

@@ -1,0 +1,45 @@
+---
+import { fieldErrorAttributes } from '@/components/forms/field-errors'
+import { Field, FieldError, FieldLabel } from '@/components/ui/field'
+import Select from '@/components/ui/select.astro'
+
+import { AUDIENCES, PROJECT_TYPES, TIMINGS } from '@/lib/contact'
+
+import { useTranslations } from '@/i18n/translate'
+
+const t = useTranslations(Astro.currentLocale)
+const projectTypes = PROJECT_TYPES.map((value) => ({ value, label: t(`contact.projectType.${value}`) }))
+const audiences = AUDIENCES.map((value) => ({ value, label: t(`contact.audience.${value}`) }))
+const timings = TIMINGS.map((value) => ({ value, label: t(`contact.timing.${value}`) }))
+---
+
+<Field>
+  <FieldLabel for="projectType" required>{t('contact.projectType')}</FieldLabel>
+  <Select
+    id="projectType"
+    name="projectType"
+    required
+    options={projectTypes}
+    placeholder={t('contact.projectType.placeholder')}
+    {...fieldErrorAttributes('projectType')}
+  />
+  <FieldError field="projectType" />
+</Field>
+
+<Field>
+  <FieldLabel for="audience">{t('contact.audience')}</FieldLabel>
+  <Select
+    id="audience"
+    name="audience"
+    options={audiences}
+    placeholder={t('contact.choose')}
+    {...fieldErrorAttributes('audience')}
+  />
+  <FieldError field="audience" />
+</Field>
+
+<Field>
+  <FieldLabel for="timing">{t('contact.timing')}</FieldLabel>
+  <Select id="timing" name="timing" options={timings} placeholder={t('contact.choose')} {...fieldErrorAttributes('timing')} />
+  <FieldError field="timing" />
+</Field>

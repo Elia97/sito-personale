@@ -1,6 +1,8 @@
 ---
 import { ArrowRight } from '@lucide/astro'
 
+import { cn } from '@/lib/utils'
+
 import { useTranslations } from '@/i18n/translate'
 
 interface Step {
@@ -12,12 +14,26 @@ interface Props {
   id: string
   items: readonly Step[]
   scroll?: boolean
+  now?: number | undefined
 }
 
-const { id, items, scroll = false } = Astro.props
+const { id, items, scroll = false, now } = Astro.props
 const t = useTranslations(Astro.currentLocale)
 const total = String(items.length)
-const status = (current: number) => t('steps.status').replace('{current}', String(current)).replace('{total}', total)
+const start = now ?? 0
+const fill = (template: string, current: number) =>
+  template.replace('{current}', String(current)).replace('{total}', total)
+const status = (current: number) =>
+  fill(now !== undefined && current === now + 1 ? t('steps.statusNow') : t('steps.status'), current)
+const nowAttributes = now === undefined ? {} : { 'data-template-now': t('steps.statusNow'), 'data-now': String(now) }
+const featured = now !== undefined
+const later = (index: number) => featured && index !== now
+const viewportClass = featured ? 'md:flex' : 'md:grid-cols-3'
+const titleClass = featured ? 'type-heading-minor heading-size-h4 md:text-2xl' : 'type-heading heading-size-h4 md:mt-5'
+const statusClass = featured ? 'text-primary' : 'text-muted-foreground'
+const panelClass = (index: number) => cn(featured && 'md:w-100 md:pt-6', later(index) && 'opacity-30')
+const numberClass = (index: number) =>
+  cn(featured ? 'heading-size-display' : 'text-6xl/none', later(index) && 'text-foreground')
 ---
 
 <div data-steps data-steps-scroll={scroll ? '' : undefined} class="flex flex-col gap-6 md:gap-0">
@@ -33,6 +49,7 @@ const status = (current: number) => t('steps.status').replace('{current}', Strin
       </p>
     )
   }
+  {featured && <p class="mb-10 hidden font-mono text-primary text-xs uppercase md:block">{status(start + 1)}</p>}
   <div
     role="tablist"
     aria-label={t('steps.tabs')}
@@ -45,10 +62,10 @@ const status = (current: number) => t('steps.status').replace('{current}', Strin
           type="button"
           role="tab"
           id={`${id}-tab-${String(index)}`}
-          aria-selected={index === 0 ? 'true' : 'false'}
-          tabindex={index === 0 ? 0 : -1}
+          aria-selected={index === start ? 'true' : 'false'}
+          tabindex={index === start ? 0 : -1}
           data-steps-tab
-          data-active={index === 0 ? '' : undefined}
+          data-active={index === start ? '' : undefined}
           class="type-heading-display cursor-pointer rounded-md text-5xl/none text-muted-foreground opacity-30 outline-none transition-opacity focus-visible:ring-2 focus-visible:ring-ring data-active:text-brand-display data-active:opacity-100 motion-reduce:transition-none"
         >
           {index + 1}
@@ -57,7 +74,7 @@ const status = (current: number) => t('steps.status').replace('{current}', Strin
     }
   </div>
 
-  <div data-steps-viewport class="grid md:grid-cols-3 md:gap-12">
+  <div data-steps-viewport class={cn('grid md:gap-12', viewportClass)}>
     {
       items.map((step, index) => (
         <div
@@ -65,17 +82,27 @@ const status = (current: number) => t('steps.status').replace('{current}', Strin
           id={`${id}-panel-${String(index)}`}
           aria-labelledby={`${id}-tab-${String(index)}`}
           data-steps-panel
-          data-active={index === 0 ? '' : undefined}
-          class="flex flex-col gap-3 max-md:[.js_&]:[grid-area:1/1] max-md:[.js_&]:not-data-active:invisible max-md:[html:not(.js)_&]:mb-8"
+          data-active={index === start ? '' : undefined}
+          class={cn(
+            'flex flex-col gap-3 max-md:[.js_&]:[grid-area:1/1] max-md:[.js_&]:not-data-active:invisible max-md:[html:not(.js)_&]:mb-8',
+            panelClass(index),
+          )}
         >
           <p
             data-steps-number
-            class="type-heading-display text-6xl/none text-brand-display max-md:[.js_&]:hidden"
+            class={cn(
+              'type-heading-display text-brand-display max-md:[.js_&]:hidden',
+              numberClass(index),
+            )}
             aria-hidden="true"
           >
             {index + 1}
           </p>
-          <h3 class="type-heading heading-size-h4 text-foreground md:mt-5">{step.title}</h3>
+          <h3
+            class={cn('text-foreground', titleClass)}
+          >
+            {step.title}
+          </h3>
           <p class="text-base text-muted-foreground">{step.text}</p>
         </div>
       ))
@@ -86,10 +113,11 @@ const status = (current: number) => t('steps.status').replace('{current}', Strin
     <p
       data-steps-status
       data-template={t('steps.status')}
+      {...nowAttributes}
       aria-live="polite"
-      class="font-mono text-muted-foreground text-xs uppercase"
+      class={cn('font-mono text-xs uppercase', statusClass)}
     >
-      {status(1)}
+      {status(start + 1)}
     </p>
     <button
       type="button"

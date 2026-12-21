@@ -20,7 +20,7 @@ export function bindValidity(native: HTMLSelectElement, trigger: HTMLButtonEleme
     if (isFirstInvalidControl(native)) setTimeout(() => trigger.focus())
   }
   const onChange = () => {
-    if (native.validity.valid) trigger.removeAttribute('aria-invalid')
+    if (native.validity.valid) trigger.setAttribute('aria-invalid', 'false')
   }
 
   native.addEventListener('invalid', onInvalid)

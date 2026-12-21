@@ -1,14 +1,14 @@
+import { clamp01, frameEase } from './easing'
 import type { View } from './hero-canvas'
-import { clamp01, REST_POSE, type ThreadPose } from './hero-thread'
+import { REST_POSE, type ThreadPose } from './hero-thread'
 import { hasFinePointer, isDesktopViewport } from './media-queries'
 import type { Point } from './spring'
 
 const EASE_PER_FRAME = 0.085
-const FRAME_MS = 1000 / 60
 const LOOSE_AT = 0.5
 
 export function easePose(current: ThreadPose, target: ThreadPose, elapsedMs: number): ThreadPose {
-  const amount = 1 - (1 - EASE_PER_FRAME) ** (elapsedMs / FRAME_MS)
+  const amount = frameEase(EASE_PER_FRAME, elapsedMs)
   const ease = (from: number, to: number): number => from + (to - from) * amount
   return {
     x: ease(current.x, target.x),

@@ -150,3 +150,18 @@ describe.each([
     expect(hoverRatio(ink, role(palette, name, 'tokens.css'), paper, mix)).toBeGreaterThanOrEqual(4.5)
   })
 })
+
+const terms = readFileSync(new URL('./terms.css', import.meta.url), 'utf8')
+
+describe('il titolo dei termini per le agenzie', () => {
+  it.each([
+    ['front', /\.terms-lit-front \{\s*opacity: calc\(1 - var\(--b\) \* ([\d.]+)\)/, (off: number) => 1 - off],
+    ['back', /\.terms-lit-back \{\s*opacity: calc\(([\d.]+) \+/, (off: number) => off],
+  ] as const)('%s, spento, supera il 3:1 del testo grande', (_side, rule, opacityOf) => {
+    const [, value] = terms.match(rule) ?? []
+    if (!value) throw new Error('terms.css non ha più l’opacità di una metà del titolo')
+    const mix = { color: 'transparent', amount: 1 - opacityOf(Number(value)) } as const
+    const [text, ink] = [role(dark, 'foreground', 'dark.css'), role(dark, 'ink', 'dark.css')]
+    expect(hoverRatio(ink, text, ink, mix)).toBeGreaterThanOrEqual(3)
+  })
+})

@@ -1,8 +1,9 @@
 import { createMotionBinding } from './binding'
+import { smoothstep } from './easing'
 import { gatedEffect } from './gated-effect'
 import { aimOf, easePose, isPoseSettled } from './hero-aim'
 import { createPainter } from './hero-canvas'
-import { REST_POSE, smoothstep } from './hero-thread'
+import { REST_POSE } from './hero-thread'
 import { prefersReducedMotion } from './media-queries'
 
 const DRAW_MS = 2600

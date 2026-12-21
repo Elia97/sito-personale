@@ -673,6 +673,20 @@ della tavola da 1440×800, `hero-canvas.ts` la pittura, `hero-aim.ts` la posa ve
 muove. I colori sono le proprietà `--thread*` di `home.css`, rilette quando cambia il tema. La
 luce passa dietro i testi: `src/styles/contrast.test.ts` li prova sul suo punto più forte.
 
+### Il fondale dei termini per le agenzie
+
+`terms.astro` è un fondale di teatro in CSS 3D: davanti il sito del cliente, sul retro le garanzie.
+`bindTermsStage()` (`src/lib/motion/terms-stage.ts`) scrive la posa in proprietà `--*`, e il disegno
+sta tutto in `src/styles/terms.css`. Porta tre fatti:
+
+- la sezione resta ferma solo con JavaScript, senza moto ridotto e se titolo, bottoni e fondale stanno
+  nello schermo. Lo decide il CSS, così la pagina ha già la sua altezza quando il browser ripristina
+  lo scorrimento; lo script toglie il blocco con `data-unpinned` quando i testi non ci stanno, e lì il
+  fondale si gira solo con i bottoni;
+- senza JavaScript si vede il retro, con le quattro garanzie già appuntate;
+- Astro mette il CSS della pagina dentro l'HTML finché sta sotto i 4 KB minificati. Oltre, lo collega
+  come foglio e si somma a `main.css` nel tetto di `perf:bundle`: qui le misure comuni restano utility.
+
 ### Gusci condivisi con un'opinione, contro le primitive di `ui/`
 
 Quando lo stesso layout con uno sfondo decorativo si ripete su più pagine, si estrae un guscio di

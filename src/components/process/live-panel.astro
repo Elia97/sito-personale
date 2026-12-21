@@ -16,7 +16,7 @@ const t = useTranslations(Astro.currentLocale)
 ---
 
 <section class="dark relative overflow-hidden bg-ink py-14 text-foreground md:py-22">
-  <Container class="relative grid gap-8 md:grid-cols-[1fr_25rem] md:gap-x-16 md:gap-y-12">
+  <Container class="live-panel-layout relative grid gap-8">
     <div class="flex max-w-190 flex-col gap-3 md:gap-4">
         {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
         <h2 class="type-heading heading-size-h2 text-foreground">{title}</h2>
@@ -31,19 +31,19 @@ const t = useTranslations(Astro.currentLocale)
         variant="inverse"
         size="md"
         shape="pill"
-        class="max-md:control-lg"
+        class="live-panel-case-link"
       >
         {example.action.label}
       </Button>
     </div>
 
-    <div data-live-panel class="grid items-center gap-6 md:col-span-2 md:grid-cols-2 md:gap-12">
+    <div data-live-panel class="live-panel-demo grid items-center gap-6">
       <form
         data-live-panel-form
-        class="flex flex-col gap-3.5 rounded-xl border border-(--neutral-800) bg-(--neutral-900) p-5 md:p-7"
+        class="live-panel-form flex flex-col rounded-xl border"
       >
-        <p class="font-mono text-(--brand-300) text-xs uppercase">{t('livePanel.label')}</p>
-        <label for="live-panel-title" class="text-(--neutral-400) text-sm">{t('livePanel.titleField')}</label>
+        <p class="live-panel-kicker font-mono text-xs uppercase">{t('livePanel.label')}</p>
+        <label for="live-panel-title" class="live-panel-label text-sm">{t('livePanel.titleField')}</label>
         <input
           id="live-panel-title"
           name="title"
@@ -51,15 +51,15 @@ const t = useTranslations(Astro.currentLocale)
           autocomplete="off"
           data-live-panel-title
           data-text={demo.after.title}
-          class="live-panel-field live-panel-title rounded-lg px-3.5 py-3 text-base"
+          class="live-panel-field live-panel-title text-base"
         />
-        <label for="live-panel-text" class="max-md:hidden text-(--neutral-400) text-sm">{t('livePanel.textField')}</label>
+        <label for="live-panel-text" class="live-panel-label live-panel-wide text-sm">{t('livePanel.textField')}</label>
         <textarea
           id="live-panel-text"
           name="text"
           rows="1"
           data-live-panel-text
-          class="live-panel-field live-panel-text max-md:hidden resize-none rounded-lg px-3.5 py-3 text-sm">{demo.after.text}</textarea
+          class="live-panel-field live-panel-text live-panel-wide text-sm">{demo.after.text}</textarea
         >
         <Button type="submit" variant="glow" size="md" shape="pill" class="self-start">
           {t('livePanel.publish')}
@@ -71,15 +71,15 @@ const t = useTranslations(Astro.currentLocale)
         <article
           aria-label={t('livePanel.preview')}
           aria-live="polite"
-          class="live-panel-preview relative flex flex-col gap-3 rounded-xl border bg-(--neutral-50) p-5 md:p-8"
+          class="live-panel-preview relative flex flex-col gap-3 rounded-xl border"
         >
-          <p class="text-(--neutral-500) text-sm">{demo.address}</p>
-          <p class="font-mono text-(--brand-700) text-xs uppercase">{demo.date}</p>
-          <h3 data-live-panel-preview-title class="type-heading text-(--neutral-900) text-3xl">
+          <p class="live-panel-address text-sm">{demo.address}</p>
+          <p class="live-panel-date font-mono text-xs uppercase">{demo.date}</p>
+          <h3 data-live-panel-preview-title class="live-panel-article-title type-heading text-3xl">
             {demo.before.title}
           </h3>
-          <p data-live-panel-preview-text class="text-(--neutral-700) text-sm">{demo.before.text}</p>
-          <div class="h-18 rounded-lg bg-(--neutral-300) max-md:hidden" aria-hidden="true"></div>
+          <p data-live-panel-preview-text class="live-panel-article-text text-sm">{demo.before.text}</p>
+          <div class="live-panel-image live-panel-wide rounded-lg" aria-hidden="true"></div>
         </article>
       </div>
     </div>

@@ -57,7 +57,7 @@ const status = (current: number) => t('steps.status').replace('{current}', Strin
     }
   </div>
 
-  <div data-steps-viewport class="grid md:auto-cols-fr md:grid-flow-col md:gap-12">
+  <div data-steps-viewport class="grid md:grid-cols-3 md:gap-12">
     {
       items.map((step, index) => (
         <div

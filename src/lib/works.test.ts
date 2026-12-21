@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content'
 import { describe, expect, it, vi } from 'vitest'
 
 import type { WorkCategory } from '@/lib/schemas/works'
-import { getWorks, publishedWorks, type Work, workFilters } from '@/lib/works'
+import { getWorks, publishedWorks, siteHost, type Work, workFilters } from '@/lib/works'
 
 vi.mock('astro:content')
 
@@ -47,5 +47,15 @@ describe('getWorks', () => {
 
     expect(getCollection).toHaveBeenCalledWith('works')
     expect(works.map((entry) => entry.id)).toEqual(['b'])
+  })
+})
+
+describe('siteHost', () => {
+  it('keeps only the domain of the address', () => {
+    expect(siteHost('https://atc.srl/it/prodotti?x=1')).toBe('atc.srl')
+  })
+
+  it('drops the www prefix', () => {
+    expect(siteHost('https://www.ogunsequipment.com')).toBe('ogunsequipment.com')
   })
 })

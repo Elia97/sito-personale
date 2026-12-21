@@ -1,0 +1,69 @@
+title: Smoothie Communicate
+order: 0
+kind: Siti ed ecommerce
+status: in corso
+categories: [siti, ecommerce]
+summary: "Da maggio 2026 sviluppo i siti dell’agenzia: il suo e quelli dei suoi clienti, sei in tutto, fra cui un ecommerce in tre lingue."
+description: Da maggio 2026 sviluppo io i siti di Smoothie Communicate.
+image:
+  src: /lavori/smoothie-communicate/agency-desktop.webp
+  alt: La home del sito di Smoothie Communicate
+phoneImage:
+  src: /lavori/smoothie-communicate/agency-phone.webp
+  alt: La home del sito di Smoothie Communicate, da telefono
+problem: "I siti dell’agenzia uscivano in WordPress. Servivano siti più veloci, fedeli al suo design, che il cliente aggiorna senza chiamare nessuno."
+solution: "Da maggio 2026 ogni sito nasce dallo stesso modello, fedele al design dell’agenzia, e ogni sito nuovo arriva con il suo pannello."
+results:
+  - value: "5"
+    label: siti dei suoi clienti online, ognuno con il suo link qui sotto
+  - value: "1"
+    label: ecommerce in tre lingue
+  - value: Da sola
+    label: l’agenzia aggiorna il suo blog dal pannello
+facts:
+  sector: Agenzia di comunicazione, Bassano del Grappa (VI) · dal 2026
+  stack: Astro e TypeScript, su Vercel; Keystatic come pannello dei contenuti
+  editors: L’agenzia, dal pannello
+sites:
+  title: In ordine di uscita
+  roles: "Il disegno è dell’agenzia; analisi tecnica e sviluppo sono miei."
+  items:
+    - service: Software
+      name: ItaJourney
+      text: Le prenotazioni dirette senza intermediari, con le disponibilità prese dal gestionale Hostaway.
+      url: https://itajourney.com
+      image:
+        src: /lavori/smoothie-communicate/itajourney.webp
+        alt: La home di ItaJourney, da desktop
+    - service: Sito
+      name: ATC
+      text: Il catalogo dei prodotti con le schede tecniche e il configuratore guidato che porta richieste, in italiano e inglese.
+      url: https://atc.srl
+      image:
+        src: /lavori/smoothie-communicate/atc.webp
+        alt: La home di ATC, da desktop
+    - service: Sito
+      name: Red Solutions
+      text: Il sito nuovo di una società di consulenza, con il blog Red Notes e la newsletter.
+      url: https://redsolutions.it
+      image:
+        src: /lavori/smoothie-communicate/redsolutions.webp
+        alt: La home di Red Solutions, da desktop
+    - service: Sito
+      name: Alberi di Mango
+      text: Il sito di una cooperativa di comunità, in due lingue, con le adesioni.
+      url: https://alberidimango.it
+      image:
+        src: /lavori/smoothie-communicate/alberidimango.webp
+        alt: La home di Alberi di Mango, da desktop
+    - service: Ecommerce
+      name: O’Guns Equipment
+      text: Il negozio con il back office, il canale USA e i pagamenti.
+      url: https://ogunsequipment.com
+      image:
+        src: /lavori/smoothie-communicate/oguns.webp
+        alt: La home del negozio di O’Guns Equipment, da desktop
+contact:
+  title: Sei un’agenzia?
+  text: "Mandami il lavoro di un tuo cliente: ti rispondo entro un giorno lavorativo."
+  cta: Scrivimi come agenzia

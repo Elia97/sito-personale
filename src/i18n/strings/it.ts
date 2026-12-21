@@ -110,6 +110,7 @@ export const it = {
   'works.facts.stack': 'Tecnologie',
   'works.facts.editors': 'Chi aggiorna i contenuti',
   'works.contactCta': 'Scrivimi di un lavoro come questo',
+  'works.sites': 'I siti',
 } as const
 
 export type UIKey = keyof typeof it

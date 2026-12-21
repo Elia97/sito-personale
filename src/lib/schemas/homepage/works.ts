@@ -3,7 +3,7 @@ import { z } from 'astro/zod'
 import { ctaSchema, workSlugSchema } from '../common'
 
 const featuredWorkSchema = z.strictObject({
-  work: workSlugSchema.meta({ label: 'Lavoro', hint: 'Lo slug del lavoro, come pmli' }),
+  work: workSlugSchema.meta({ label: 'Lavoro' }),
   summary: z.string().min(1).optional().meta({
     label: 'Frase',
     widget: 'textarea',

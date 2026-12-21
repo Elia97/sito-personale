@@ -26,6 +26,8 @@ export const ctaSchema = z.strictObject({
 })
 export type Cta = z.infer<typeof ctaSchema>
 
-export const workSlugSchema = z
-  .string()
-  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, { message: 'Scrivi lo slug del lavoro, come smoothie-communicate' })
+// Nel canvas @elia97/pannello marca ogni testo col nome del campo, non un `z.enum` (suo README, § L'anteprima
+// mentre si scrive): uno slug marcato non trova il suo lavoro.
+export const workSlugSchema = z.enum(
+  Object.keys(import.meta.glob('/src/content/works/*.yml')).map((file) => file.replace(/^.*\/|\.yml$/g, '')),
+)

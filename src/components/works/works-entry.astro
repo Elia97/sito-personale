@@ -1,0 +1,21 @@
+---
+import CaseContact from '@/components/works/case-contact.astro'
+import CaseHeader from '@/components/works/case-header.astro'
+import CaseStory from '@/components/works/case-story.astro'
+import SiteGallery from '@/components/works/site-gallery.astro'
+
+import { type Work, workBreadcrumb } from '@/lib/works'
+
+interface Props {
+  entry: Work
+}
+
+const { entry } = Astro.props
+const { sites } = entry.data
+---
+
+<CaseHeader work={entry} breadcrumb={workBreadcrumb(entry, Astro.currentLocale)} />
+<CaseStory work={entry}>
+  {sites && <SiteGallery {sites} />}
+</CaseStory>
+<CaseContact work={entry} />

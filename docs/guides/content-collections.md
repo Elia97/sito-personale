@@ -210,8 +210,9 @@ salvataggio. Qui sta ciò che il sito porta dal suo lato.
 
 - **I due registri.** `src/lib/panel/pages.ts` elenca le pagine a sezioni, con
   `definePanelPages`: per ogni sezione il titolo nel menu, il file del contenuto nella lingua di
-  default e lo schema. `src/lib/panel/collections.ts` elenca le collection di dati e di documenti,
-  con `definePanelCollections`: cartella, formato `yaml` o `markdown` e schema. Li legge
+  default, lo schema e il componente che la rende. `src/lib/panel/collections.ts` elenca le
+  collection di dati e di documenti, con `definePanelCollections`: cartella, formato `yaml` o
+  `markdown` e schema, con un componente facoltativo per il canvas. Li legge
   l'integrazione in `astro.config.mjs`, e li scrivono i generatori (§ Punti di iniezione): a mano si
   tocca solo il titolo che il generatore ha dedotto dal nome.
 - **Le etichette.** Il modulo nasce dallo schema, e ogni campo che chi scrive vede porta
@@ -223,12 +224,28 @@ salvataggio. Qui sta ciò che il sito porta dal suo lato.
   mai `image()` di Astro, che accetta solo file locali e che il pannello non sa compilare. `src` è
   un indirizzo di Cloudinary o un percorso del sito che comincia con `/`, e il componente lo rende
   con `src/components/ui/panel-image.astro` (`docs/guides/rendering-performance.md` § Immagini).
+- **Il canvas di anteprima.** Accanto al modulo il pannello mostra la sezione com'è sul sito, e la
+  aggiorna mentre si scrive: è un iframe su `/pannello/anteprima`, che rende il `component` del
+  registro dentro il `layout` dato all'integrazione, `src/layouts/document.astro`, il guscio senza
+  header, footer e tracciamento. Una sezione registrata senza `component` resta senza canvas, e il
+  test dei registri la ferma. Nel canvas i testi portano in coda il nome del campo in caratteri
+  invisibili: un componente non confronta un testo libero con un valore fisso, per quello lo schema
+  ha `z.enum`. Lo slug di un lavoro è una scelta per questo: `workSlugSchema` elenca i file di
+  `src/content/works/`, quindi un lavoro nuovo si può scegliere in una sezione dopo che il sito è
+  uscito con lui. L'iframe lo ammettono la CSP e un'eccezione di `vercel.json` (`deploy-ops.md`
+  § Content-Security-Policy).
+- **Una sezione si rende con i soli valori del suo schema**, perché dal canvas non riceve altro: ciò
+  che la pagina le passerebbe in più lo legge da sé, come `software/situations.astro` con i titoli dei
+  lavori, o lo porta un componente sottile usato dalla pagina e dal registro, come
+  `process/hero.astro`. Una voce della collection dei lavori la rende `works/works-entry.astro`, che è
+  anche tutto il corpo di `/lavori/[slug]`.
 - **Le Action** si registrano in `src/actions/index.ts` con la chiave `panel`, che la pagina del
   pannello chiama per nome.
 - **Fuori dall'indice.** `/pannello` sta in `NOINDEX_PATHS` di `src/lib/seo/crawl-paths.ts`, quindi
   fuori dalla sitemap e con `X-Robots-Tag` sulle sue risposte; non sta in `robots.txt`, che lo
   annuncerebbe a chiunque lo legga. La sua CSP, scritta dal middleware, ammette
-  `https://api.cloudinary.com` fra le connessioni, che le altre pagine non hanno.
+  `https://api.cloudinary.com` fra le connessioni e `'self'` fra gli iframe, che le altre pagine non
+  hanno.
 
 ### Le variabili e la GitHub App di un sito
 
@@ -296,8 +313,8 @@ silenzioso nulla di fatto):
   di Astro, e nell'unione la sezione entra come `<nome>SectionSchema()`.
 
   **Il pannello.** `gen:section` aggiunge la sezione nel `sections` della sua pagina in
-  `src/lib/panel/pages.ts`, con il titolo, il file del contenuto nella lingua di default e lo schema;
-  se la pagina non c'è ancora, la apre.
+  `src/lib/panel/pages.ts`, con il titolo, il file del contenuto nella lingua di default, lo
+  schema e il componente; se la pagina non c'è ancora, la apre.
 - `gen:collection` con la pagina a sezioni crea la collection insieme alla sua prima sezione, perché
   i tipi di zod vogliono almeno un membro nell'unione. La registra in `src/content.config.ts` con il
   `generateId` della homepage, scrive barrel e strato dati, la pagina al percorso scelto con l'`h1`
@@ -306,7 +323,8 @@ silenzioso nulla di fatto):
   pagina, barrel, strato dati e file della sezione non esistano, che nessuna pagina porti già i
   marcatori e che le chiavi dei dizionari siano libere. Nel pannello apre la pagina in
   `src/lib/panel/pages.ts`, con il titolo dal percorso e la prima sezione; una collection di dati o
-  di documenti entra invece in `src/lib/panel/collections.ts`, con cartella, formato e schema.
+  di documenti entra invece in `src/lib/panel/collections.ts`, con cartella, formato,
+  schema e il componente `<collection>-entry.astro` che il generatore scrive.
 - `gen:page` scrive le chiavi della pagina in ogni dizionario di `src/i18n/strings/`:
   `page.<nome>.title`, e per una pagina statica anche `page.<nome>.description`, che nasce
   `'<PAGE_DESCRIPTION>'` e che `check:placeholders` ferma al deploy. Le scrive in tutti perché

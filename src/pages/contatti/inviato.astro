@@ -1,6 +1,6 @@
 ---
 import Hero from '@/components/agencies/hero.astro'
-import Steps from '@/components/homepage/steps.astro'
+import Steps from '@/components/message-sent/steps.astro'
 
 import MainLayout from '@/layouts/main.astro'
 
@@ -23,7 +23,7 @@ const content = await getMessageSentSections(locale)
 >
   <div data-message-sent data-contact-url={localizedHref(locale, '/contatti')}>
     <Hero {...content.hero} />
-    <Steps {...content.steps} now={0} />
+    <Steps {...content.steps} />
     {/* @gen:message-sent-sections */}
   </div>
 </MainLayout>

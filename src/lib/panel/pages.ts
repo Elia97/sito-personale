@@ -1,4 +1,24 @@
+// biome-ignore-all lint/style/noExcessiveLinesPerFile: `pnpm gen` registra ogni sezione in questo letterale, e un file per pagina non lo riconosce.
 import { definePanelPages } from '@elia97/pannello'
+
+import CaseStudy from '@/components/agencies/case-study.astro'
+import Contact from '@/components/agencies/contact.astro'
+import AgenciesHero from '@/components/agencies/hero.astro'
+import Terms from '@/components/agencies/terms.astro'
+import ContactDetails from '@/components/contact/contact-details.astro'
+import About from '@/components/homepage/about.astro'
+import Cta from '@/components/homepage/cta.astro'
+import Hero from '@/components/homepage/hero.astro'
+import Services from '@/components/homepage/services.astro'
+import Steps from '@/components/homepage/steps.astro'
+import Works from '@/components/homepage/works.astro'
+import MessageSentSteps from '@/components/message-sent/steps.astro'
+import ProcessHero from '@/components/process/hero.astro'
+import LivePanel from '@/components/process/live-panel.astro'
+import ProcessSteps from '@/components/process/steps.astro'
+import Features from '@/components/software/features.astro'
+import Situations from '@/components/software/situations.astro'
+import SoftwareWorks from '@/components/software/works.astro'
 
 import { caseStudySectionSchema } from '@/lib/schemas/agencies/case-study'
 import { contactSectionSchema } from '@/lib/schemas/agencies/contact'
@@ -19,72 +39,171 @@ export const pages = definePanelPages({
   homepage: {
     title: 'Homepage',
     sections: {
-      hero: { title: 'Testata', file: 'src/content/homepage/hero.yml', schema: heroSectionSchema() },
+      hero: { title: 'Testata', file: 'src/content/homepage/hero.yml', schema: heroSectionSchema(), component: Hero },
       services: {
         title: 'Che cosa faccio',
         file: 'src/content/homepage/services.yml',
         schema: servicesSectionSchema(),
+        component: Services,
       },
-      works: { title: 'Lavori', file: 'src/content/homepage/works.yml', schema: worksSectionSchema() },
-      steps: { title: 'Come lavoro', file: 'src/content/homepage/steps.yml', schema: stepsSectionSchema() },
-      about: { title: 'Chi sono', file: 'src/content/homepage/about.yml', schema: aboutSectionSchema() },
-      cta: { title: 'Banner finale', file: 'src/content/homepage/cta.yml', schema: ctaSectionSchema() },
+      works: {
+        title: 'Lavori',
+        file: 'src/content/homepage/works.yml',
+        schema: worksSectionSchema(),
+        component: Works,
+      },
+      steps: {
+        title: 'Come lavoro',
+        file: 'src/content/homepage/steps.yml',
+        schema: stepsSectionSchema(),
+        component: Steps,
+      },
+      about: {
+        title: 'Chi sono',
+        file: 'src/content/homepage/about.yml',
+        schema: aboutSectionSchema(),
+        component: About,
+      },
+      cta: { title: 'Banner finale', file: 'src/content/homepage/cta.yml', schema: ctaSectionSchema(), component: Cta },
     },
   },
   agencies: {
     title: 'Per le agenzie',
     sections: {
-      hero: { title: 'Testata', file: 'src/content/agencies/hero.yml', schema: agenciesHeroSectionSchema() },
-      terms: { title: 'I termini', file: 'src/content/agencies/terms.yml', schema: termsSectionSchema() },
-      steps: { title: 'Come lavoriamo', file: 'src/content/agencies/steps.yml', schema: stepsSectionSchema() },
-      caseStudy: { title: 'Il caso', file: 'src/content/agencies/case-study.yml', schema: caseStudySectionSchema() },
-      contact: { title: 'Banner finale', file: 'src/content/agencies/contact.yml', schema: contactSectionSchema() },
+      hero: {
+        title: 'Testata',
+        file: 'src/content/agencies/hero.yml',
+        schema: agenciesHeroSectionSchema(),
+        component: AgenciesHero,
+      },
+      terms: {
+        title: 'I termini',
+        file: 'src/content/agencies/terms.yml',
+        schema: termsSectionSchema(),
+        component: Terms,
+      },
+      steps: {
+        title: 'Come lavoriamo',
+        file: 'src/content/agencies/steps.yml',
+        schema: stepsSectionSchema(),
+        component: Steps,
+      },
+      caseStudy: {
+        title: 'Il caso',
+        file: 'src/content/agencies/case-study.yml',
+        schema: caseStudySectionSchema(),
+        component: CaseStudy,
+      },
+      contact: {
+        title: 'Banner finale',
+        file: 'src/content/agencies/contact.yml',
+        schema: contactSectionSchema(),
+        component: Contact,
+      },
     },
   },
   process: {
     title: 'Come lavoro',
     sections: {
-      hero: { title: 'Testata', file: 'src/content/process/hero.yml', schema: agenciesHeroSectionSchema() },
-      steps: { title: 'I passi', file: 'src/content/process/steps.yml', schema: stepsSectionSchema() },
+      hero: {
+        title: 'Testata',
+        file: 'src/content/process/hero.yml',
+        schema: agenciesHeroSectionSchema(),
+        component: ProcessHero,
+      },
+      steps: {
+        title: 'I passi',
+        file: 'src/content/process/steps.yml',
+        schema: stepsSectionSchema(),
+        component: ProcessSteps,
+      },
       livePanel: {
         title: 'Chi aggiorna i contenuti',
         file: 'src/content/process/live-panel.yml',
         schema: livePanelSectionSchema(),
+        component: LivePanel,
       },
-      contact: { title: 'Banner finale', file: 'src/content/process/contact.yml', schema: contactSectionSchema() },
+      contact: {
+        title: 'Banner finale',
+        file: 'src/content/process/contact.yml',
+        schema: contactSectionSchema(),
+        component: Contact,
+      },
     },
   },
   software: {
     title: 'Software su misura',
     sections: {
-      hero: { title: 'Testata', file: 'src/content/software/hero.yml', schema: agenciesHeroSectionSchema() },
+      hero: {
+        title: 'Testata',
+        file: 'src/content/software/hero.yml',
+        schema: agenciesHeroSectionSchema(),
+        component: AgenciesHero,
+      },
       situations: {
         title: 'Quando serve',
         file: 'src/content/software/situations.yml',
         schema: situationsSectionSchema(),
+        component: Situations,
       },
-      works: { title: 'I lavori', file: 'src/content/software/works.yml', schema: worksSectionSchema() },
-      steps: { title: 'Come si comincia', file: 'src/content/software/steps.yml', schema: stepsSectionSchema() },
+      works: {
+        title: 'I lavori',
+        file: 'src/content/software/works.yml',
+        schema: worksSectionSchema(),
+        component: SoftwareWorks,
+      },
+      steps: {
+        title: 'Come si comincia',
+        file: 'src/content/software/steps.yml',
+        schema: stepsSectionSchema(),
+        component: Steps,
+      },
       features: {
         title: 'Che cosa ti resta',
         file: 'src/content/software/features.yml',
         schema: featuresSectionSchema(),
+        component: Features,
       },
-      contact: { title: 'Banner finale', file: 'src/content/software/contact.yml', schema: contactSectionSchema() },
+      contact: {
+        title: 'Banner finale',
+        file: 'src/content/software/contact.yml',
+        schema: contactSectionSchema(),
+        component: Contact,
+      },
     },
   },
   contactPage: {
     title: 'Contatti',
     sections: {
-      hero: { title: 'Testata', file: 'src/content/contact-page/hero.yml', schema: agenciesHeroSectionSchema() },
-      email: { title: 'L’email', file: 'src/content/contact-page/email.yml', schema: emailSectionSchema() },
+      hero: {
+        title: 'Testata',
+        file: 'src/content/contact-page/hero.yml',
+        schema: agenciesHeroSectionSchema(),
+        component: AgenciesHero,
+      },
+      email: {
+        title: 'L’email',
+        file: 'src/content/contact-page/email.yml',
+        schema: emailSectionSchema(),
+        component: ContactDetails,
+      },
     },
   },
   messageSent: {
     title: 'Messaggio inviato',
     sections: {
-      hero: { title: 'Testata', file: 'src/content/message-sent/hero.yml', schema: agenciesHeroSectionSchema() },
-      steps: { title: 'Che cosa succede', file: 'src/content/message-sent/steps.yml', schema: stepsSectionSchema() },
+      hero: {
+        title: 'Testata',
+        file: 'src/content/message-sent/hero.yml',
+        schema: agenciesHeroSectionSchema(),
+        component: AgenciesHero,
+      },
+      steps: {
+        title: 'Che cosa succede',
+        file: 'src/content/message-sent/steps.yml',
+        schema: stepsSectionSchema(),
+        component: MessageSentSteps,
+      },
     },
   },
 })

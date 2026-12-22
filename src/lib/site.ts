@@ -17,6 +17,7 @@ export const SITE = {
   nav: [
     { key: 'nav.works', href: '/lavori' },
     { key: 'nav.agencies', href: '/per-le-agenzie' },
+    { key: 'nav.companies', href: '/per-le-aziende' },
     { key: 'nav.process', href: '/come-lavoro' },
     { key: 'nav.contact', href: '/contatti' },
   ],

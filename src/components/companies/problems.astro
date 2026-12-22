@@ -1,0 +1,89 @@
+---
+import Button from '@/components/ui/button.astro'
+import Container from '@/components/ui/container.astro'
+
+import type { CompaniesSections } from '@/lib/companies'
+import { piecesOf } from '@/lib/motion/problem-pieces'
+import { getWorks, pickWorks } from '@/lib/works'
+
+import { ctaHref, localizedHref } from '@/i18n/href'
+
+import '@/styles/problems.css'
+
+type Props = CompaniesSections['problems']
+
+const { eyebrow, title, hint, back, items } = Astro.props
+const works = await getWorks()
+const answers = items.map(({ work: slug, url = '', ...item }) => {
+  const [work] = slug ? pickWorks(works, [slug]) : []
+  return {
+    ...item,
+    href: work ? localizedHref(Astro.currentLocale, `/lavori/${work.id}`) : ctaHref(Astro.currentLocale, url),
+  }
+})
+const DEPTHS_PX = [6, -10, 14, -18, 9, -7, 12, 20, -24, 16, -14, 8, 30, -9]
+---
+
+<section
+  data-problems
+  aria-labelledby="problems-title"
+  class="problems dark relative overflow-hidden bg-ink text-foreground"
+>
+  <Container class="problems-grid grid">
+    <div>
+      {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
+      <h2 id="problems-title" class="problems-title mt-2.5 type-heading heading-size-h1 text-balance lg:mt-4">{title}</h2>
+      <p class="problems-hint mt-2 font-mono text-primary text-xs uppercase lg:mt-3.5">{hint}</p>
+      <ul class="problems-list grid">
+        {
+          items.map((item) => (
+            <li class="problem grid">
+              <button
+                type="button"
+                aria-pressed="false"
+                data-problem={item.drawing}
+                class="problem-phrase focus-ring type-heading cursor-pointer rounded-md text-left"
+              >
+                <span class="block">«{item.phrase}»</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+      <button type="button" data-problems-back class="problems-back focus-ring cursor-pointer text-muted-foreground text-sm underline underline-offset-4">
+        {back}
+      </button>
+    </div>
+
+    <div>
+      <div class="problems-board relative" aria-hidden="true">
+        {
+          piecesOf('mucchio').map((pose, index) => (
+            <i data-problems-piece class="problem-piece absolute" style={{ ...pose, '--i': index, '--dep': DEPTHS_PX[index] }} />
+          ))
+        }
+      </div>
+      <div class="problems-answers grid" aria-live="polite">
+        {
+          answers.map((answer) => (
+            <div data-problems-answer class="problem-answer">
+              <p class="problem-said type-heading text-primary">«{answer.phrase}»</p>
+              <h3 class="type-heading heading-size-h3">{answer.title}</h3>
+              <p class="mt-2 text-muted-foreground lg:mt-3 lg:text-lg">{answer.text}</p>
+              {answer.proof && <p class="mt-2 text-muted-foreground text-sm lg:mt-4">{answer.proof}</p>}
+              <Button as="a" href={answer.href} variant="inverse" size="lg" shape="pill" class="mt-4 w-full md:w-auto lg:mt-6">
+                {answer.linkLabel}
+              </Button>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  import { bindProblems } from '@/lib/motion/problems'
+
+  bindProblems()
+</script>

@@ -1,0 +1,6 @@
+section: contact
+title: Che cosa vorresti che funzionasse meglio?
+text: 'Scrivimelo con parole tue: ti rispondo entro un giorno lavorativo.'
+action:
+  label: Scrivimi
+  url: /contatti

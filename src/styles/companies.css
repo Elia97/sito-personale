@@ -1,0 +1,31 @@
+.companies-headline {
+  max-width: 63.125rem;
+}
+
+.price {
+  padding: clamp(1.375rem, 4vw, 2.5rem);
+}
+
+@media (width >= 48rem) {
+  .guarantees-list,
+  .pricing {
+    grid-template-columns: 1fr 1fr;
+  }
+  .guarantees-list {
+    gap: 3.5rem 3rem;
+  }
+  .guarantee-title {
+    --heading-h4-font-size: 1.5rem;
+    --heading-h4-line-height: calc(30 / 24);
+  }
+}
+
+@media (width >= 64rem) {
+  .guarantees {
+    grid-template-columns: 5fr 7fr;
+  }
+  .price-text {
+    font-size: 1.125rem;
+    line-height: calc(28 / 18);
+  }
+}

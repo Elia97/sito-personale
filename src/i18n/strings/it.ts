@@ -11,6 +11,7 @@ export const it = {
   'nav.home': 'Home',
   'nav.works': 'Lavori',
   'nav.agencies': 'Per le agenzie',
+  'nav.companies': 'Per le aziende',
   'nav.process': 'Come lavoro',
   'nav.software': 'Software e gestionali su misura',
   'nav.contact': 'Contatti',
@@ -137,6 +138,9 @@ export const it = {
   'page.perLeAgenzie.title': 'Sviluppo web per agenzie, per conto tuo',
   'page.perLeAgenzie.description':
     'Sviluppo i siti e i gestionali dei tuoi clienti dietro le quinte: il cliente resta tuo, il codice nel tuo repository, la stima scritta prima.',
+  'page.perLeAziende.title': 'Siti, ecommerce e software per aziende',
+  'page.perLeAziende.description':
+    'Parti dal problema: ti dico se serve un sito, un ecommerce o un gestionale. Codice, dati e dominio restano alla tua azienda.',
   'page.comeLavoro.title': 'Come lavoro, e quanto costa un sito web',
   'page.comeLavoro.description':
     'Quanto costa un sito o un gestionale su misura: come arrivo alla stima a giornate, scritta prima di cominciare, e che cosa succede dopo.',

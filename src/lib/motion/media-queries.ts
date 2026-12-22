@@ -5,23 +5,33 @@ export function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-// [HARD] 768px è il breakpoint `md` di Tailwind, dove il drawer mobile si nasconde.
+// [HARD] 768px è il breakpoint `md` di Tailwind.
 const DESKTOP_QUERY = '(min-width: 768px)'
 
-export function isDesktopViewport(): boolean {
+// 1024px è il `lg` di Tailwind: lì header.astro mostra il menu e mobile-nav.astro nasconde il drawer.
+const WIDE_QUERY = '(min-width: 1024px)'
+
+function matches(query: string): boolean {
   if (typeof window === 'undefined') return false
-  return window.matchMedia(DESKTOP_QUERY).matches
+  return window.matchMedia(query).matches
 }
 
-export function onDesktopViewportChange(listener: (isDesktop: boolean) => void): () => void {
+function onQueryChange(media: string, listener: (matches: boolean) => void): () => void {
   if (typeof window === 'undefined') return () => {}
-  const query = window.matchMedia(DESKTOP_QUERY)
+  const query = window.matchMedia(media)
   const handler = (event: MediaQueryListEvent): void => listener(event.matches)
   query.addEventListener('change', handler)
   return () => query.removeEventListener('change', handler)
 }
 
-export function hasFinePointer(): boolean {
-  if (typeof window === 'undefined') return false
-  return window.matchMedia('(hover: hover) and (pointer: fine)').matches
-}
+export const isDesktopViewport = (): boolean => matches(DESKTOP_QUERY)
+
+export const isWideViewport = (): boolean => matches(WIDE_QUERY)
+
+export const onDesktopViewportChange = (listener: (isDesktop: boolean) => void): (() => void) =>
+  onQueryChange(DESKTOP_QUERY, listener)
+
+export const onWideViewportChange = (listener: (isWide: boolean) => void): (() => void) =>
+  onQueryChange(WIDE_QUERY, listener)
+
+export const hasFinePointer = (): boolean => matches('(hover: hover) and (pointer: fine)')

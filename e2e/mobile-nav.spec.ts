@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 import { stubBotIdChallenge } from './support'
 
-// Il pannello e il suo interruttore sono `md:hidden`: sopra i 768px non si aprono.
+// `lg:hidden` in mobile-nav.astro e header.astro: da 1024px il pannello non si apre.
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
 
 test.describe('mobile nav', () => {

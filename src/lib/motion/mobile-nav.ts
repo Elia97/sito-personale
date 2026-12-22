@@ -2,7 +2,7 @@ import { lockScroll, unlockScroll } from '@/lib/overlay/scroll-lock'
 import { cycleFocus } from '@/lib/overlay/trap-focus'
 
 import { createMotionBinding } from './binding'
-import { onDesktopViewportChange } from './media-queries'
+import { onWideViewportChange } from './media-queries'
 
 const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])'
 
@@ -70,10 +70,10 @@ function bindMobileNavHandlers(panel: HTMLElement, toggle: HTMLButtonElement): (
     if (event.key === 'Tab') cycleFocus(focusableElements(panel), event)
   }
 
-  // Pannello e interruttore sono entrambi `md:hidden`, e un telefono in orizzontale supera il
-  // breakpoint di 768px (un 14 Pro è largo 852px) col cassetto che tiene ancora bloccata la pagina.
-  const stopViewportWatch = onDesktopViewportChange((isDesktop) => {
-    if (isDesktop && !panel.hidden) closeMenu(panel, toggle)
+  // Un iPad Air girato in orizzontale (1180px) supera `lg`: il cassetto si nasconde via CSS,
+  // ma la pagina resta bloccata.
+  const stopViewportWatch = onWideViewportChange((isWide) => {
+    if (isWide && !panel.hidden) closeMenu(panel, toggle)
   })
 
   toggle.addEventListener('click', onToggleClick)

@@ -1,0 +1,38 @@
+---
+import Contact from '@/components/agencies/contact.astro'
+import Guarantees from '@/components/companies/guarantees.astro'
+import Hero from '@/components/companies/hero.astro'
+import Pricing from '@/components/companies/pricing.astro'
+import Problems from '@/components/companies/problems.astro'
+
+import MainLayout from '@/layouts/main.astro'
+
+import { getCompaniesSections } from '@/lib/companies'
+import { buildBreadcrumbList } from '@/lib/seo/json-ld'
+
+import { localizedHref } from '@/i18n/href'
+import { useTranslations } from '@/i18n/translate'
+
+// @gen:companies-imports (i generatori inseriscono i nuovi import SOPRA questa riga)
+
+const locale = Astro.currentLocale
+const t = useTranslations(locale)
+const title = t('page.perLeAziende.title')
+const description = t('page.perLeAziende.description')
+const content = await getCompaniesSections(locale)
+const jsonLd = [
+  buildBreadcrumbList([
+    { name: t('nav.home'), url: localizedHref(locale, '/') },
+    { name: t('nav.companies'), url: localizedHref(locale, '/per-le-aziende') },
+  ]),
+]
+---
+
+<MainLayout curtain={t('nav.companies')} {title} {description} canonicalPath="/per-le-aziende" {jsonLd}>
+  <Hero {...content.hero} />
+  <Problems {...content.problems} />
+  <Guarantees {...content.guarantees} />
+  <Pricing {...content.pricing} />
+  <Contact {...content.contact} />
+  {/* @gen:companies-sections */}
+</MainLayout>

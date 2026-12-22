@@ -1,0 +1,11 @@
+section: pricing
+eyebrow: Quanto costa
+title: Lo sai prima di decidere
+items:
+  - title: Per un sito o un ecommerce
+    text: Bastano poche domande, comprese nel lavoro. Poi ti arriva una stima a giornate, scritta.
+  - title: Per un gestionale
+    text: Si comincia dall’analisi, stimata a parte. Il documento che ne esce è tuo, anche se ti fermi lì. Vale anche per un ecommerce da collegare al gestionale.
+action:
+  label: Come lavoro
+  url: /come-lavoro

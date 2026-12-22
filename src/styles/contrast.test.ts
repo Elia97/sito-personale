@@ -45,6 +45,9 @@ const TEXT_PAIRS = [
   // Il testo delle varianti di stato di alert.astro sta sul loro fondo `muted`.
   ['foreground', 'muted'],
   ['foreground', 'field'],
+  // Le due schede del costo di companies/pricing.astro.
+  ['primary', 'muted'],
+  ['muted-foreground', 'muted'],
 ] as const
 
 // WCAG 1.4.11, confini di un componente di interfaccia.
@@ -163,5 +166,17 @@ describe('il titolo dei termini per le agenzie', () => {
     const mix = { color: 'transparent', amount: 1 - opacityOf(Number(value)) } as const
     const [text, ink] = [role(dark, 'foreground', 'dark.css'), role(dark, 'ink', 'dark.css')]
     expect(hoverRatio(ink, text, ink, mix)).toBeGreaterThanOrEqual(3)
+  })
+})
+
+const problems = readFileSync(new URL('./problems.css', import.meta.url), 'utf8')
+
+describe('le frasi non scelte della pagina per le aziende', () => {
+  it("superano il 4,5:1 sull'inchiostro", () => {
+    const [, value] = problems.match(/\[data-has-choice\] & \{\s*opacity: ([\d.]+)/) ?? []
+    if (!value) throw new Error('problems.css non ha più l’opacità delle frasi non scelte')
+    const mix = { color: 'transparent', amount: 1 - Number(value) } as const
+    const [text, ink] = [role(dark, 'foreground', 'dark.css'), role(dark, 'ink', 'dark.css')]
+    expect(hoverRatio(ink, text, ink, mix)).toBeGreaterThanOrEqual(4.5)
   })
 })

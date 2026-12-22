@@ -1,0 +1,186 @@
+.problems {
+  padding-block: 4rem 3rem;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.problems-grid {
+  gap: 1rem;
+}
+
+.problems-title {
+  @media (width < 64rem) {
+    --heading-h1-font-size: 1.75rem;
+    --heading-h1-line-height: calc(32 / 28);
+  }
+}
+
+.problems-list {
+  margin-top: 0.75rem;
+  scroll-margin-top: 1rem;
+}
+
+.problem-phrase {
+  font-size: 1.0625rem;
+  line-height: calc(22 / 17);
+  transition:
+    opacity 300ms,
+    color 300ms;
+  & span {
+    padding-block: 0.6875rem;
+  }
+  [data-has-choice] & {
+    opacity: 0.5;
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+  [data-has-choice] &[aria-pressed="true"] {
+    color: var(--primary);
+    opacity: 1;
+  }
+}
+
+.problems-back {
+  display: none;
+  height: 2.75rem;
+}
+
+.problems-board {
+  width: min(100%, 80svh);
+  aspect-ratio: 16 / 9;
+  pointer-events: none;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -25%;
+    z-index: -1;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--brand-500) 45%, transparent), transparent);
+    filter: blur(30px);
+    opacity: 0.35;
+    transition: opacity 800ms;
+  }
+  [data-has-choice] &::before {
+    opacity: 1;
+  }
+}
+
+.problem-piece {
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  rotate: var(--r);
+  border-radius: var(--radius);
+  background: var(--c);
+}
+
+.problems-answers {
+  gap: 3rem;
+  .js & {
+    margin-top: 1rem;
+  }
+}
+
+.problem-said {
+  margin-bottom: 0.75rem;
+  .js & {
+    display: none;
+  }
+}
+
+.js .problem-answer:not([data-now]),
+html:not(.js) :is(.problems-hint, .problems-list, .problems-board) {
+  display: none;
+}
+
+@media (width < 64rem) {
+  .problem {
+    grid-template-rows: 1fr;
+  }
+  .problem-phrase {
+    min-height: 0;
+    overflow: hidden;
+  }
+  [data-has-choice] {
+    & .problem:not([data-now]) {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+    }
+    & .problems-hint {
+      display: none;
+    }
+    & .problems-back {
+      display: block;
+    }
+  }
+}
+
+@media (width >= 64rem) {
+  .problems {
+    min-height: 100svh;
+    padding-block: 6.875rem 5rem;
+  }
+  .problems-grid {
+    grid-template-columns: 5fr 6fr;
+    gap: 4rem;
+  }
+  .problems-list {
+    margin-top: 2rem;
+    gap: 1.5rem;
+  }
+  .problem-phrase {
+    font-size: 1.4375rem;
+    line-height: calc(30 / 23);
+    & span {
+      padding-block: 0;
+    }
+  }
+  .problems-board {
+    width: auto;
+    aspect-ratio: 16 / 10;
+    .problems:not([data-has-choice]) & {
+      translate: 0 26%;
+    }
+  }
+  .js .problems-answers {
+    margin-top: 2rem;
+    min-height: 14.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .problem {
+    transition:
+      grid-template-rows 450ms var(--ease-emphasized),
+      opacity 300ms;
+  }
+  .problems-board {
+    transition: translate 900ms var(--ease-emphasized);
+  }
+  .problem-piece {
+    --turn: 900ms var(--ease-emphasized) calc(var(--i) * 22ms);
+    transition:
+      left var(--turn),
+      top var(--turn),
+      width var(--turn),
+      height var(--turn),
+      rotate var(--turn),
+      background-color 600ms calc(var(--i) * 22ms),
+      translate 400ms ease-out;
+    .problems:not([data-has-choice]) & {
+      translate: calc(var(--mx, 0) * var(--dep) * 1px) calc(var(--my, 0) * var(--dep) * 1px);
+    }
+  }
+  .problem-answer[data-now] {
+    animation: problem-answer 500ms 250ms var(--ease-emphasized) backwards;
+  }
+}
+
+@keyframes problem-answer {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}

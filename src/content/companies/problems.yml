@@ -1,0 +1,33 @@
+section: problems
+eyebrow: Il problema
+title: Quale di queste frasi potrebbe essere la tua?
+hint: 'Scegline una: i pezzi si mettono in ordine'
+back: Le altre frasi
+items:
+  - phrase: Il sito non ci somiglia più, e per cambiare una riga dobbiamo chiamare qualcuno.
+    drawing: sito
+    title: Un sito nuovo
+    text: Dice che cosa fa oggi la tua azienda e porta richieste di contatto. Testi e foto li cambi tu, dal pannello.
+    proof: 'Smoothie Communicate: l’agenzia aggiorna da sola il suo blog.'
+    linkLabel: Leggi il caso
+    work: smoothie-communicate
+  - phrase: Vendiamo per telefono e per email, e fuori orario perdiamo ordini.
+    drawing: negozio
+    title: Un ecommerce
+    text: Chi compra ordina e paga a qualunque ora, anche in un’altra lingua. Se usi un gestionale, gli ordini ci arrivano da soli.
+    proof: 'Smoothie Communicate: fra i siti dei suoi clienti c’è un ecommerce in tre lingue.'
+    linkLabel: Leggi il caso
+    work: smoothie-communicate
+  - phrase: Ogni settimana rifacciamo lo stesso lavoro su un foglio Excel.
+    drawing: gestionale
+    title: Un gestionale
+    text: 'Un programma fatto per come lavori: i dati stanno in un posto solo, e i passaggi che si ripetono li fa lui.'
+    proof: 'PMLI: un manuale nuovo parte da uno che c’è, fino al PDF di stampa.'
+    linkLabel: Software su misura
+    url: /software-su-misura
+  - phrase: Qualcosa non va, ma non sappiamo che cosa ci serve.
+    drawing: domanda
+    title: Lo capiamo insieme
+    text: 'Scrivimi che cosa non va: ti dico se basta un sito, se serve un programma, o se non ti serve niente di tutto questo.'
+    linkLabel: Scrivimi
+    url: /contatti

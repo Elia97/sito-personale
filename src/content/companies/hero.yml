@@ -1,0 +1,7 @@
+section: hero
+eyebrow: Per le aziende
+title: Tu porti il problema, io il sito o il software che lo risolve
+subtitle: 'Non serve sapere come si chiama quello che ti serve: lo capiamo partendo da come lavori oggi.'
+button:
+  label: Raccontami il problema
+  url: /contatti

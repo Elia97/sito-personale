@@ -47,17 +47,17 @@ const toggleClass = lightChrome ? controlClass : 'text-primary hover:mix:bg-fore
 ---
 
 <header transition:name="site-header" data-header-tone={heroOverlay ? undefined : ''} class={cn('w-full', headerClass)}>
-  <Container class="flex items-center justify-between py-4 md:grid md:grid-cols-[1fr_auto_1fr] md:py-6">
+  <Container class="flex items-center justify-between py-4 md:h-24 lg:grid lg:grid-cols-[1fr_auto_1fr]">
     <a href={href('/')} class={cn('type-wordmark justify-self-start motion-safe:transition-colors', wordmarkClass)}>{SITE.name}</a>
 
-    <nav aria-label={t('a11y.primaryNav')} class="hidden items-center gap-8 md:flex">
+    <nav aria-label={t('a11y.primaryNav')} class="hidden items-center gap-8 lg:flex">
       {
         SITE.nav.map((link) => (
           <NavLink
             href={link.href}
             data-magnetic
             class={cn(
-              'font-medium text-sm underline-offset-4 transition-colors aria-[current]:underline',
+              'font-medium text-sm underline-offset-4 transition-colors aria-[current]:*:underline',
               navLinkClass,
             )}
           >
@@ -70,8 +70,8 @@ const toggleClass = lightChrome ? controlClass : 'text-primary hover:mix:bg-fore
     </nav>
 
     <div class="flex items-center gap-3 justify-self-end">
-      <LanguageSwitcher {locales} prefetch={languagePrefetch} class="hidden md:flex" itemClass={navLinkClass} />
-      <ThemeToggle magnetic class={cn('hidden md:inline-flex', toggleClass)} />
+      <LanguageSwitcher {locales} prefetch={languagePrefetch} class="hidden lg:flex" itemClass={navLinkClass} />
+      <ThemeToggle magnetic class={cn('hidden lg:inline-flex', toggleClass)} />
       <Button
         as="a"
         href={href(SITE.cta.href)}
@@ -79,7 +79,7 @@ const toggleClass = lightChrome ? controlClass : 'text-primary hover:mix:bg-fore
         size="xl"
         shape="pill"
         data-magnetic
-        class="hidden px-8 md:inline-flex"
+        class="hidden px-8 lg:inline-flex"
       >
         <span data-magnetic-label class="inline-block">{t(SITE.cta.key)}</span>
       </Button>
@@ -92,7 +92,7 @@ const toggleClass = lightChrome ? controlClass : 'text-primary hover:mix:bg-fore
         aria-expanded="false"
         aria-controls="mobile-nav"
         aria-label={t('a11y.openMenu')}
-        class={cn('md:hidden', controlClass)}
+        class={cn('lg:hidden', controlClass)}
       >
         <Menu aria-hidden="true" class="size-5" />
       </Button>

@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 
 import { agenciesCollectionSchema } from '@/lib/schemas/agencies'
+import { companiesCollectionSchema } from '@/lib/schemas/companies'
 import { contactPageCollectionSchema } from '@/lib/schemas/contact-page'
 import { homepageCollectionSchema } from '@/lib/schemas/homepage'
 import { messageSentCollectionSchema } from '@/lib/schemas/message-sent'
@@ -36,6 +37,15 @@ const agencies = defineCollection({
     generateId: ({ entry }) => entry.replace(/\.(yaml|yml)$/, ''),
   }),
   schema: agenciesCollectionSchema,
+})
+const companies = defineCollection({
+  loader: glob({
+    pattern: '**/*.{yaml,yml}',
+    base: './src/content/companies',
+    // Il generateId di default minuscolizza i segmenti (en-US → en-us), legge `slug` e toglie /index.
+    generateId: ({ entry }) => entry.replace(/\.(yaml|yml)$/, ''),
+  }),
+  schema: companiesCollectionSchema,
 })
 const process = defineCollection({
   loader: glob({
@@ -80,6 +90,7 @@ export const collections = {
   homepage,
   works,
   agencies,
+  companies,
   process,
   software,
   contactPage,

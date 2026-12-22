@@ -1,0 +1,12 @@
+section: guarantees
+eyebrow: Le garanzie
+title: Lavori con una persona sola, e non resti legato a lei
+items:
+  - title: Parli sempre con me
+    text: Chi capisce il lavoro è chi lo sviluppa, dal primo messaggio alla messa online.
+  - title: Codice e dati sono tuoi
+    text: Alla consegna restano alla tua azienda, e puoi affidarli a un altro sviluppatore.
+  - title: Dominio e account a tuo nome
+    text: Dominio, hosting e servizi collegati sono intestati a te, non a me.
+  - title: Ci sono anche dopo
+    text: Se dopo la consegna qualcosa non funziona, scrivi a me e non a un centralino.

@@ -1,0 +1,11 @@
+---
+import Hero from '@/components/agencies/hero.astro'
+
+import type { CompaniesSections } from '@/lib/companies'
+
+import '@/styles/companies.css'
+
+type Props = CompaniesSections['hero']
+---
+
+<Hero {...Astro.props} titleClass="companies-headline" />

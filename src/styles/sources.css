@@ -1,3 +1,10 @@
 @source not "../**/*.test.ts";
 /* Lo scanner di Tailwind legge come utility i comandi dei tracciati SVG: `m-1729` diventa un margine. */
 @source not "../assets";
+/* Primitive di ui/ che nessuna pagina usa: le loro classi porterebbero main.css oltre i 12 KB di `perf:bundle`.
+   Chi ne usa una toglie la sua riga, o la vede senza stili. */
+@source not "../components/ui/alert";
+@source not "../components/ui/badge.astro";
+@source not "../components/ui/card";
+@source not "../components/ui/cta-banner.astro";
+@source not "../components/ui/section-label.astro";

@@ -6,6 +6,10 @@ import Contact from '@/components/agencies/contact.astro'
 import AgenciesHero from '@/components/agencies/hero.astro'
 import Panel from '@/components/agencies/panel.astro'
 import Terms from '@/components/agencies/terms.astro'
+import Guarantees from '@/components/companies/guarantees.astro'
+import CompaniesHero from '@/components/companies/hero.astro'
+import Pricing from '@/components/companies/pricing.astro'
+import Problems from '@/components/companies/problems.astro'
 import ContactDetails from '@/components/contact/contact-details.astro'
 import About from '@/components/homepage/about.astro'
 import Cta from '@/components/homepage/cta.astro'
@@ -26,6 +30,9 @@ import { contactSectionSchema } from '@/lib/schemas/agencies/contact'
 import { agenciesHeroSectionSchema } from '@/lib/schemas/agencies/hero'
 import { panelSectionSchema } from '@/lib/schemas/agencies/panel'
 import { termsSectionSchema } from '@/lib/schemas/agencies/terms'
+import { guaranteesSectionSchema } from '@/lib/schemas/companies/guarantees'
+import { pricingSectionSchema } from '@/lib/schemas/companies/pricing'
+import { problemsSectionSchema } from '@/lib/schemas/companies/problems'
 import { emailSectionSchema } from '@/lib/schemas/contact-page/email'
 import { aboutSectionSchema } from '@/lib/schemas/homepage/about'
 import { ctaSectionSchema } from '@/lib/schemas/homepage/cta'
@@ -105,6 +112,41 @@ export const pages = definePanelPages({
       contact: {
         title: 'Banner finale',
         file: 'src/content/agencies/contact.yml',
+        schema: contactSectionSchema(),
+        component: Contact,
+      },
+    },
+  },
+  companies: {
+    title: 'Per le aziende',
+    sections: {
+      hero: {
+        title: 'Testata',
+        file: 'src/content/companies/hero.yml',
+        schema: agenciesHeroSectionSchema(),
+        component: CompaniesHero,
+      },
+      problems: {
+        title: 'Il problema',
+        file: 'src/content/companies/problems.yml',
+        schema: problemsSectionSchema(),
+        component: Problems,
+      },
+      guarantees: {
+        title: 'Le garanzie',
+        file: 'src/content/companies/guarantees.yml',
+        schema: guaranteesSectionSchema(),
+        component: Guarantees,
+      },
+      pricing: {
+        title: 'Quanto costa',
+        file: 'src/content/companies/pricing.yml',
+        schema: pricingSectionSchema(),
+        component: Pricing,
+      },
+      contact: {
+        title: 'Banner finale',
+        file: 'src/content/companies/contact.yml',
         schema: contactSectionSchema(),
         component: Contact,
       },

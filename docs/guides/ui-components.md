@@ -646,6 +646,13 @@ Si accendono dalla pagina, `<MainLayout heroOverlay overlayChrome="light">`, e p
 - `src/pages/index.astro` non lo accende: la sua testata passa sotto l'header appiccicato, che resta
   con lo scorrimento (§ L'header trasparente in cima alla home).
 
+### Il menu a cinque voci
+
+Le voci del menu si vedono da 1024 px: a 768 cinque voci vanno a capo. Sotto c'è il menu del telefono, e
+il breakpoint sta in `header.astro`, in `mobile-nav.astro` e in `isWideViewport()` di
+`src/lib/motion/media-queries.ts`, che chiude il cassetto quando la finestra si allarga. L'altezza
+dell'header cambia invece a 768 px, da 76 a 96.
+
 ### L'header appiccicato sopra le sezioni d'inchiostro
 
 Senza `heroOverlay` l'header prende il colore della sezione che ha sotto: `bindHeaderTone()`, in
@@ -686,6 +693,19 @@ sta tutto in `src/styles/terms.css`. Porta tre fatti:
 - senza JavaScript si vede il retro, con le quattro garanzie già appuntate;
 - Astro mette il CSS della pagina dentro l'HTML finché sta sotto i 4 KB minificati. Oltre, lo collega
   come foglio e si somma a `main.css` nel tetto di `perf:bundle`: qui le misure comuni restano utility.
+
+### I pezzi della pagina per le aziende
+
+«Il problema» è `companies/problems.astro`: quattordici pezzi, sempre gli stessi, che dal mucchio si
+compongono nel disegno della frase scelta. Porta tre fatti:
+
+- le posizioni dei cinque disegni stanno in `src/lib/motion/problem-pieces.ts`, una riga per pezzo e
+  nello stesso ordine: la pagina rende il mucchio, `bindProblems()` scrive le proprietà `--*` del
+  disegno scelto, e il movimento è una transizione di `src/styles/problems.css`;
+- sotto i 1024 px è a una colonna: scelta una frase le altre si chiudono, e la pagina scorre fino alla
+  frase solo se la risposta non sta nello schermo;
+- ogni risposta porta anche la sua frase, nascosta con JavaScript: senza, l'elenco e i pezzi non ci
+  sono, e si leggono le quattro frasi con la loro risposta.
 
 ### Gusci condivisi con un'opinione, contro le primitive di `ui/`
 

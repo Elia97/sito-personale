@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.1.0](https://github.com/Elia97/sito-personale/compare/v1.0.0...v1.1.0) (2026-12-22)
+
+
+### Features
+
+* **content:** il pannello fra i lavori e nella pagina per le agenzie ([#62](https://github.com/Elia97/sito-personale/issues/62)) ([5fff581](https://github.com/Elia97/sito-personale/commit/5fff581c0c2bd8618f856aaee4085d111006b9c5))
+* **panel:** il sito ammette il canvas di anteprima del pannello ([#61](https://github.com/Elia97/sito-personale/issues/61)) ([6ad693f](https://github.com/Elia97/sito-personale/commit/6ad693fe9854866b0b438aadf955f0950649911c))
+* **ui:** i termini per le agenzie sono un fondale che gira ([#59](https://github.com/Elia97/sito-personale/issues/59)) ([c109b69](https://github.com/Elia97/sito-personale/commit/c109b69631ec8a3cba511a749a3e6313264c40a9))
+* **ui:** la scena della testata è un filo che disegna la pagina ([#57](https://github.com/Elia97/sito-personale/issues/57)) ([eb3838b](https://github.com/Elia97/sito-personale/commit/eb3838bbeb45f673a2daddf70488207561b9a052))
+
+
+### Bug Fixes
+
+* **ui:** l'intestazione resta leggibile sopra le sezioni scure ([#55](https://github.com/Elia97/sito-personale/issues/55)) ([f6bce54](https://github.com/Elia97/sito-personale/commit/f6bce5453aa315dd03373469fc302b1e02c8c4c4))
+* **ui:** la sezione Chi sono resta nello schermo a 768 px ([#63](https://github.com/Elia97/sito-personale/issues/63)) ([8b33115](https://github.com/Elia97/sito-personale/commit/8b331152cd1352af98ca7badc63abd24810a4de3))
+
 ## 1.0.0 (2026-12-21)
 
 

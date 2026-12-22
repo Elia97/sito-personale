@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.0](https://github.com/Elia97/sito-personale/compare/v1.1.0...v1.2.0) (2026-12-22)
+
+
+### Features
+
+* **content:** la pagina Per le aziende ([#65](https://github.com/Elia97/sito-personale/issues/65)) ([80c7414](https://github.com/Elia97/sito-personale/commit/80c7414a4061d89d76d97509f0c7c7291f4f3137))
+
+
+### Bug Fixes
+
+* **ui:** un select facoltativo torna vuoto dopo una scelta ([#67](https://github.com/Elia97/sito-personale/issues/67)) ([6371183](https://github.com/Elia97/sito-personale/commit/6371183545b12bd39760d36efe287bbff511ffed))
+
 ## [1.1.0](https://github.com/Elia97/sito-personale/compare/v1.0.0...v1.1.0) (2026-12-22)
 
 

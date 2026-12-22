@@ -1,4 +1,3 @@
-// biome-ignore-all lint/style/noExcessiveLinesPerFile: `pnpm gen` registra ogni sezione in questo letterale, e un file per pagina non lo riconosce.
 import { definePanelPages } from '@elia97/pannello'
 
 import CaseStudy from '@/components/agencies/case-study.astro'

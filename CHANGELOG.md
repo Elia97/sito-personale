@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/Elia97/sito-personale/compare/v1.2.0...v1.2.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **content:** contenuti aggiornati dal pannello ([#69](https://github.com/Elia97/sito-personale/issues/69)) ([f26a909](https://github.com/Elia97/sito-personale/commit/f26a90981518f4addc118e7a13d836f1dd0ee62d))
+
 ## [1.2.0](https://github.com/Elia97/sito-personale/compare/v1.1.0...v1.2.0) (2026-12-22)
 
 

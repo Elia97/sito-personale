@@ -3,8 +3,6 @@ import type { PageField } from '@/lib/motion/page-view'
 
 import { useTranslations } from '@/i18n/translate'
 
-import '@/styles/page-view.css'
-
 const t = useTranslations(Astro.currentLocale)
 const fields: PageField[] = [
   { selector: 'h1, h2', label: t('pageView.title') },
@@ -17,6 +15,7 @@ const fields: PageField[] = [
 ---
 
 <div
+  hidden
   data-page-view
   data-fields={JSON.stringify(fields)}
   data-code-label={t('pageView.code')}

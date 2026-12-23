@@ -718,7 +718,9 @@ compongono nel disegno della frase scelta. Porta tre fatti:
 - **La vista dal pannello** è `wordpress/page-view.astro`: `bindPageView()` cerca dentro `main` i testi dei
   selettori che il componente elenca, li contorna con il nome del campo e li rende modificabili sul posto,
   e alla chiusura li rimette com'erano. I componenti condivisi non ne sanno niente: un testo che non viene
-  dal pannello, come il contatore dei passi, si esclude da quell'elenco.
+  dal pannello, come il contatore dei passi, si esclude da quell'elenco. I suoi stili,
+  `src/styles/page-view.css`, li porta lo script, come quelli del sipario: collegati alla pagina la
+  farebbero uscire dal tetto dei fogli di `perf:bundle`.
 
 ### Gusci condivisi con un'opinione, contro le primitive di `ui/`
 

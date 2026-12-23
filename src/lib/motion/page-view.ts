@@ -1,4 +1,5 @@
 import { createMotionBinding } from './binding'
+import styles from '@/styles/page-view.css?inline'
 
 export interface PageField {
   selector: string
@@ -51,6 +52,15 @@ function openPageView(main: HTMLElement, fields: readonly PageField[]): OpenView
   }
 }
 
+let sheet: CSSStyleSheet | null = null
+
+function adoptStyles(): void {
+  if (sheet) return
+  sheet = new CSSStyleSheet()
+  sheet.replaceSync(styles)
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]
+}
+
 let controller: AbortController | null = null
 let view: OpenView | null = null
 
@@ -62,6 +72,8 @@ function setupPageView(): void {
   if (!root || !toggle || !main) return
   controller = new AbortController()
   const { signal } = controller
+  adoptStyles()
+  root.hidden = false
   const closer = root.querySelector('[data-page-view-close]') as HTMLButtonElement
 
   const open = (): void => {

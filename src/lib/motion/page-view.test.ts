@@ -17,7 +17,7 @@ const PAGE = `
     <p>Rifaccio il sito</p>
     <a href="/contatti">Scrivimi</a>
     <button type="button" data-page-view-toggle aria-pressed="false">Guarda</button>
-    <div data-page-view data-fields='${JSON.stringify(FIELDS)}' data-code-label="Lo sviluppo io">
+    <div hidden data-page-view data-fields='${JSON.stringify(FIELDS)}' data-code-label="Lo sviluppo io">
       <button type="button" data-page-view-close>Torna</button>
     </div>
   </main>`
@@ -49,6 +49,13 @@ describe('opening the page view', () => {
     expect(find('h1').getAttribute('contenteditable')).toBe('plaintext-only')
     expect(find('h1').getAttribute('aria-label')).toBe('Titolo')
     expect(document.activeElement).toBe(find('[data-page-view-close]'))
+  })
+
+  it('takes its styles along, and shows the bar only once they are there', () => {
+    renderPage()
+
+    expect(find('[data-page-view]').hidden).toBe(false)
+    expect(document.adoptedStyleSheets).toHaveLength(1)
   })
 
   it('names a text once, by the first field that matches it', () => {

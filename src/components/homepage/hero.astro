@@ -11,7 +11,7 @@ import '@/styles/home.css'
 
 type Props = HomepageSections['hero']
 
-const { eyebrow, title, subtitle, buttons } = Astro.props
+const { eyebrow, title, subtitle, availability, buttons } = Astro.props
 const href = (url: string) => ctaHref(Astro.currentLocale, url)
 const t = useTranslations(Astro.currentLocale)
 ---
@@ -27,6 +27,14 @@ const t = useTranslations(Astro.currentLocale)
       {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
       <h1 class="type-heading-display heading-size-display text-balance text-foreground">{title}</h1>
       {subtitle && <p class="max-w-130 text-lg text-muted-foreground md:text-xl">{subtitle}</p>}
+      {
+        availability && (
+          <p class="flex items-center gap-2.5 font-medium text-foreground text-sm md:text-base">
+            <span class="size-2 shrink-0 rounded-full bg-(--brand-500)" aria-hidden="true" />
+            {availability}
+          </p>
+        )
+      }
       {
         buttons.length > 0 && (
           <div class="mt-2 flex flex-col gap-3 md:mt-0 md:flex-row">

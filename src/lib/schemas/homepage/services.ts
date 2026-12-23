@@ -9,8 +9,15 @@ const serviceSchema = z.strictObject({
     hint: "Senza, al suo posto c'è la miniatura con il tipo e il nome qui sotto",
   }),
   kind: z.string().min(1).meta({ label: 'Tipo nella miniatura', hint: 'Come «Ecommerce» o «Software»' }),
-  name: z.string().min(1).meta({ label: 'Nome nella miniatura', hint: 'Il lavoro che fa da prova' }),
-  proof: z.string().min(1).meta({ label: 'La prova', hint: 'Come «Il caso PMLI»' }),
+  name: z
+    .string()
+    .min(1)
+    .meta({ label: 'Nome nella miniatura', hint: 'Il lavoro che fa da prova, o «Il tuo negozio» quando non c’è' }),
+  proof: z
+    .string()
+    .min(1)
+    .optional()
+    .meta({ label: 'La prova', hint: 'Come «Il caso ABC Monitor»; senza, la riga non si vede' }),
   title: z.string().min(1).meta({ label: 'Titolo' }),
   text: z.string().min(1).meta({ label: 'Testo', widget: 'textarea' }),
   link: ctaSchema.optional().meta({ label: 'Collegamento', hint: 'Al caso o alla pagina del servizio' }),

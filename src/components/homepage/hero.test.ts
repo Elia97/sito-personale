@@ -19,6 +19,7 @@ describe('hero.astro', () => {
   it.each([
     ['eyebrow', 'Novità'],
     ['subtitle', 'Sottotitolo'],
+    ['availability', 'Disponibile per nuovi lavori'],
   ])('renders the optional %s when the content provides it', async (field, value) => {
     const document = await renderToFragment(Hero, { props: { ...props, [field]: value } })
 

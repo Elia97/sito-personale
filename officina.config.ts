@@ -13,5 +13,5 @@ export default defineConfig({
     botId: 'required',
     links: 'required',
   },
-  routes: { representatives: { '/lavori/[slug]': '/lavori/pmli' } },
+  routes: { representatives: { '/lavori/[slug]': '/lavori/smoothie-communicate' } },
 })

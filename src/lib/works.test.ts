@@ -26,13 +26,26 @@ describe('publishedWorks', () => {
 
 describe('workFilters', () => {
   it('offers only the categories that have a work, in the fixed order', () => {
-    const filters = workFilters([work('a', 10, ['software']), work('b', 20, ['ecommerce', 'siti'])])
+    const filters = workFilters([
+      work('a', 10, ['software']),
+      work('b', 20, ['ecommerce', 'siti']),
+      work('c', 30, ['software']),
+      work('d', 40, ['siti']),
+    ])
 
     expect(filters).toEqual(['siti', 'ecommerce', 'software'])
   })
 
   it('offers only software when every work is software', () => {
-    expect(workFilters([work('a', 10, ['software'])])).toEqual(['software'])
+    const works = ['a', 'b', 'c', 'd'].map((id, index) => work(id, index, ['software']))
+
+    expect(workFilters(works)).toEqual(['software'])
+  })
+
+  it('offers nothing up to three works, which fit the page without filtering', () => {
+    const works = [work('a', 10, ['software']), work('b', 20, ['siti']), work('c', 30, ['ecommerce'])]
+
+    expect(workFilters(works)).toEqual([])
   })
 })
 

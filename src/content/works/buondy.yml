@@ -1,7 +1,8 @@
 title: Buondy
 order: 30
+draft: true
 kind: Software
-status: in uso
+status: in sviluppo
 categories: [software]
 summary: Le esperienze del territorio, prenotate dagli ospiti delle strutture.
 description: Il back office a canone per strutture ricettive e fornitori di esperienze, con il marketplace degli ospiti.

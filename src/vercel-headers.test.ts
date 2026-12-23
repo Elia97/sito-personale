@@ -10,7 +10,8 @@ import { PANEL_ROUTE } from '@/lib/panel/route'
 type HeaderEntry = { key: string; value: string }
 type HeaderRule = { source: string; has?: unknown[]; headers: HeaderEntry[] }
 type Rewrite = { source: string; destination: string }
-type VercelConfig = { headers: HeaderRule[]; rewrites: Rewrite[] }
+type Redirect = { source: string; destination: string; permanent: boolean }
+type VercelConfig = { headers: HeaderRule[]; rewrites: Rewrite[]; redirects: Redirect[] }
 
 const config = JSON.parse(
   readFileSync(fileURLToPath(new URL('../vercel.json', import.meta.url)), 'utf8'),
@@ -134,5 +135,15 @@ describe('the framing exception of the panel canvas', () => {
   it('comes after the general rule, which it overrides', () => {
     const general = config.headers.findIndex((rule) => rule.source === '/(.*)' && !rule.has)
     expect(config.headers.findIndex((rule) => canvasRules.includes(rule))).toBeGreaterThan(general)
+  })
+})
+
+describe('vercel.json redirects', () => {
+  it('sends the old panel case to the WordPress page', () => {
+    expect(config.redirects).toContainEqual({
+      source: '/lavori/pannello',
+      destination: '/da-wordpress-ad-astro',
+      permanent: true,
+    })
   })
 })

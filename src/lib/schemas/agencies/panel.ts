@@ -1,6 +1,7 @@
+import { imageSchema } from '@elia97/pannello'
 import { z } from 'astro/zod'
 
-import { workSlugSchema } from '../common'
+import { ctaSchema } from '../common'
 
 export function panelSectionSchema() {
   return z.strictObject({
@@ -8,7 +9,8 @@ export function panelSectionSchema() {
     eyebrow: z.string().optional().meta({ label: 'Occhiello' }),
     title: z.string().min(1).meta({ label: 'Titolo' }),
     text: z.string().min(1).meta({ label: 'Testo', widget: 'textarea' }),
-    work: workSlugSchema.meta({ label: 'Lavoro', hint: 'Da qui arrivano le schermate e il collegamento' }),
-    linkLabel: z.string().min(1).meta({ label: 'Il bottone verso il caso' }),
+    link: ctaSchema.meta({ label: 'Il bottone' }),
+    image: imageSchema().meta({ label: 'Schermata da desktop' }),
+    phoneImage: imageSchema().meta({ label: 'Schermata da telefono' }),
   })
 }

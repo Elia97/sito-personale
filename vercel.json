@@ -14,7 +14,8 @@
       "has": [{ "type": "host", "value": "www\\.eliazarantonello\\.dev" }],
       "destination": "https://eliazarantonello.dev/:path*",
       "permanent": true
-    }
+    },
+    { "source": "/lavori/pannello", "destination": "/da-wordpress-ad-astro", "permanent": true }
   ],
   "rewrites": [
     {

@@ -17,9 +17,9 @@ export function livePanelSectionSchema() {
       .strictObject({
         eyebrow: z.string().optional().meta({ label: 'Occhiello' }),
         text: z.string().min(1).meta({ label: 'Frase', widget: 'textarea' }),
-        action: ctaSchema.meta({ label: 'Il bottone verso il caso' }),
+        action: ctaSchema.meta({ label: 'Il bottone' }),
       })
-      .meta({ label: 'Il caso' }),
+      .meta({ label: 'L’esempio' }),
     demo: z
       .strictObject({
         address: z.string().min(1).meta({ label: 'Indirizzo del sito', hint: 'Finto, come il-tuo-sito.it/blog' }),

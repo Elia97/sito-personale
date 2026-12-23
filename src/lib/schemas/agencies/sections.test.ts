@@ -31,8 +31,9 @@ const valid = {
     section: 'panel',
     title: 'Il tuo cliente si aggiorna il sito da solo',
     text: 'Testi e foto li cambia lui.',
-    work: 'pannello',
-    linkLabel: 'Guarda il pannello',
+    link: { label: 'Guarda il pannello', url: '/da-wordpress-ad-astro' },
+    image: { src: '/da-wordpress-ad-astro/desktop.webp', alt: 'Il pannello' },
+    phoneImage: { src: '/da-wordpress-ad-astro/phone.webp', alt: 'Il pannello, da telefono' },
   },
   caseStudy: { section: 'caseStudy', title: 'Il caso', work: 'smoothie-communicate', linkLabel: 'Leggi il caso' },
   contact: {

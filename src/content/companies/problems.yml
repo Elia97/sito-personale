@@ -8,9 +8,8 @@ items:
     drawing: sito
     title: Un sito nuovo
     text: Dice che cosa fa oggi la tua azienda e porta richieste di contatto. Testi e foto li cambi tu, dal pannello.
-    proof: 'Smoothie Communicate: l’agenzia aggiorna da sola il suo blog.'
-    linkLabel: Leggi il caso
-    work: smoothie-communicate
+    linkLabel: Guarda il pannello
+    url: /da-wordpress-ad-astro
   - phrase: Vendiamo per telefono e per email, e fuori orario perdiamo ordini.
     drawing: negozio
     title: Un ecommerce

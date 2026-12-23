@@ -2,5 +2,12 @@ section: panel
 eyebrow: Il pannello
 title: Il tuo cliente si aggiorna il sito da solo
 text: Testi e foto li cambia lui, con l’anteprima accanto. Tu non ricevi la telefonata per una virgola, e il sito resta com’è stato disegnato.
-work: pannello
-linkLabel: Guarda il pannello
+link:
+  label: Guarda il pannello
+  url: /da-wordpress-ad-astro
+image:
+  src: /da-wordpress-ad-astro/desktop.webp
+  alt: 'Il pannello aperto sulla testata di questo sito: a sinistra il modulo, a destra l’anteprima'
+phoneImage:
+  src: /da-wordpress-ad-astro/phone.webp
+  alt: Il modulo della testata di questo sito nel pannello, da telefono

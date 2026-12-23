@@ -3,11 +3,11 @@ eyebrow: Dopo la consegna
 title: Chi aggiorna i contenuti
 text: 'Ogni sito arriva con il suo pannello: testi, immagini e articoli li aggiorni tu, senza toccare il codice. Per un’applicazione, i dati arrivano dal gestionale che usi già.'
 example:
-  eyebrow: Il caso
-  text: Smoothie Communicate aggiorna da sola il blog del suo sito, dal suo pannello.
+  eyebrow: L’esempio
+  text: I testi di questo sito passano dal suo pannello.
   action:
-    label: Leggi il caso
-    url: /lavori/smoothie-communicate
+    label: Guarda il pannello
+    url: /da-wordpress-ad-astro
 demo:
   address: il-tuo-sito.it/blog
   date: Blog · 19 dicembre

@@ -709,6 +709,17 @@ compongono nel disegno della frase scelta. Porta tre fatti:
 - ogni risposta porta anche la sua frase, nascosta con JavaScript: senza, l'elenco e i pezzi non ci
   sono, e si leggono le quattro frasi con la loro risposta.
 
+### Le due interazioni di «Da WordPress ad Astro»
+
+- **Il filo** è `wordpress/limits.astro`: scelta una richiesta, `bindLimits()` calcola il percorso dai
+  riquadri della richiesta e della parola, e lo rifà al ridimensionamento. Sotto i 1024 px sale sul bordo
+  destro. Le risposte tengono il loro posto anche nascoste, così la sezione non cambia altezza; senza
+  JavaScript si leggono tutte, ciascuna con la sua richiesta.
+- **La vista dal pannello** è `wordpress/page-view.astro`: `bindPageView()` cerca dentro `main` i testi dei
+  selettori che il componente elenca, li contorna con il nome del campo e li rende modificabili sul posto,
+  e alla chiusura li rimette com'erano. I componenti condivisi non ne sanno niente: un testo che non viene
+  dal pannello, come il contatore dei passi, si esclude da quell'elenco.
+
 ### Gusci condivisi con un'opinione, contro le primitive di `ui/`
 
 Quando lo stesso layout con uno sfondo decorativo si ripete su più pagine, si estrae un guscio di

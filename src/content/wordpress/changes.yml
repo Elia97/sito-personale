@@ -1,0 +1,10 @@
+section: changes
+eyebrow: Che cosa cambia per te
+title: Per aggiornare il sito devi solo scrivere
+items:
+  - title: Entri con un link
+    text: Ti arriva via email, e non c’è una password da ricordare.
+  - title: Scrivi e vedi
+    text: Ogni sezione è un modulo, con l’anteprima accanto mentre scrivi.
+  - title: Salvi, poi pubblichi
+    text: Salva mette da parte le modifiche. Pubblica le porta online, dopo i controlli.

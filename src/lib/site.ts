@@ -22,6 +22,7 @@ export const SITE = {
     { key: 'nav.contact', href: '/contatti' },
   ],
   cta: { key: 'nav.cta', href: '/contatti' },
+  footer: [{ key: 'nav.wordpress', href: '/da-wordpress-ad-astro' }],
   legal: [
     { key: 'legal.privacy', href: '/privacy' },
     { key: 'legal.cookies', href: '/cookie-policy' },

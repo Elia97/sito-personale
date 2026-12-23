@@ -1,0 +1,36 @@
+@media (width >= 48rem) {
+  .change {
+    grid-template-columns: 13.75rem 1fr;
+  }
+}
+
+@media (width >= 64rem) {
+  .wordpress-split {
+    grid-template-columns: 4fr 5fr;
+  }
+}
+
+.proof-screens {
+  padding-bottom: 2.5rem;
+}
+
+.proof-desktop {
+  aspect-ratio: 1.6;
+  border-radius: 0.75rem;
+  box-shadow:
+    0 30px 70px -20px rgb(60 30 10 / 0.35),
+    0 0 0 1px rgb(0 0 0 / 0.06);
+}
+
+.proof-phone {
+  aspect-ratio: 390 / 844;
+  right: 0;
+  width: 21%;
+  border-radius: 0.875rem;
+  box-shadow:
+    0 24px 50px -14px rgb(40 20 5 / 0.5),
+    0 0 0 1px rgb(0 0 0 / 0.08);
+  @media (width >= 80rem) {
+    right: -0.875rem;
+  }
+}

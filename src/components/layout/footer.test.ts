@@ -44,6 +44,14 @@ describe('footer.astro', () => {
     for (const { href } of SITE.legal) expect(hrefs).toContain(href)
   })
 
+  it('collega le pagine che stanno solo nel piè di pagina', async () => {
+    const document = await renderFooter({}, '/da-wordpress-ad-astro')
+
+    const current = document.querySelector('nav a[aria-current]')
+    expect(current?.getAttribute('href')).toBe('/da-wordpress-ad-astro')
+    expect(current?.textContent?.trim()).toBe(dictionary['nav.wordpress'])
+  })
+
   it('collega ogni profilo social che SITE dichiara', async () => {
     mockSocial([PROFILE])
     const document = await renderFooter()

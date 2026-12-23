@@ -1,0 +1,38 @@
+---
+import type { PageField } from '@/lib/motion/page-view'
+
+import { useTranslations } from '@/i18n/translate'
+
+import '@/styles/page-view.css'
+
+const t = useTranslations(Astro.currentLocale)
+const fields: PageField[] = [
+  { selector: 'h1, h2', label: t('pageView.title') },
+  { selector: 'h3', label: t('pageView.itemTitle') },
+  { selector: '.type-eyebrow', label: t('pageView.eyebrow') },
+  { selector: '[data-limits-word]', label: t('pageView.word') },
+  { selector: 'p:not([data-steps-status], [data-steps-number])', label: t('pageView.text') },
+  { selector: '[data-magnetic-label], a:not(:has(*))', label: t('pageView.button') },
+]
+---
+
+<div
+  data-page-view
+  data-fields={JSON.stringify(fields)}
+  data-code-label={t('pageView.code')}
+  role="group"
+  aria-labelledby="page-view-legend"
+  class="page-view z-overlay"
+>
+  <div id="page-view-legend" class="page-view-legend">
+    <span class="page-view-key">{t('pageView.yours')}</span>
+    <span class="page-view-key page-view-key-code">{t('pageView.mine')}</span>
+  </div>
+  <button type="button" data-page-view-close class="page-view-close">{t('pageView.close')}</button>
+</div>
+
+<script>
+  import { bindPageView } from '@/lib/motion/page-view'
+
+  bindPageView()
+</script>

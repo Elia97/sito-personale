@@ -23,6 +23,9 @@ import ProcessSteps from '@/components/process/steps.astro'
 import Features from '@/components/software/features.astro'
 import Situations from '@/components/software/situations.astro'
 import SoftwareWorks from '@/components/software/works.astro'
+import Changes from '@/components/wordpress/changes.astro'
+import Limits from '@/components/wordpress/limits.astro'
+import Proof from '@/components/wordpress/proof.astro'
 
 import { caseStudySectionSchema } from '@/lib/schemas/agencies/case-study'
 import { contactSectionSchema } from '@/lib/schemas/agencies/contact'
@@ -42,6 +45,9 @@ import { worksSectionSchema } from '@/lib/schemas/homepage/works'
 import { livePanelSectionSchema } from '@/lib/schemas/process/live-panel'
 import { featuresSectionSchema } from '@/lib/schemas/software/features'
 import { situationsSectionSchema } from '@/lib/schemas/software/situations'
+import { changesSectionSchema } from '@/lib/schemas/wordpress/changes'
+import { limitsSectionSchema } from '@/lib/schemas/wordpress/limits'
+import { proofSectionSchema } from '@/lib/schemas/wordpress/proof'
 
 export const pages = definePanelPages({
   homepage: {
@@ -252,6 +258,47 @@ export const pages = definePanelPages({
         file: 'src/content/message-sent/steps.yml',
         schema: stepsSectionSchema(),
         component: MessageSentSteps,
+      },
+    },
+  },
+  wordpress: {
+    title: 'Da WordPress ad Astro',
+    sections: {
+      hero: {
+        title: 'Testata',
+        file: 'src/content/wordpress/hero.yml',
+        schema: agenciesHeroSectionSchema(),
+        component: CompaniesHero,
+      },
+      changes: {
+        title: 'Che cosa cambia',
+        file: 'src/content/wordpress/changes.yml',
+        schema: changesSectionSchema(),
+        component: Changes,
+      },
+      limits: {
+        title: 'Tu o io',
+        file: 'src/content/wordpress/limits.yml',
+        schema: limitsSectionSchema(),
+        component: Limits,
+      },
+      steps: {
+        title: 'Come si passa',
+        file: 'src/content/wordpress/steps.yml',
+        schema: stepsSectionSchema(),
+        component: Steps,
+      },
+      proof: {
+        title: 'La prova',
+        file: 'src/content/wordpress/proof.yml',
+        schema: proofSectionSchema(),
+        component: Proof,
+      },
+      contact: {
+        title: 'Banner finale',
+        file: 'src/content/wordpress/contact.yml',
+        schema: contactSectionSchema(),
+        component: Contact,
       },
     },
   },

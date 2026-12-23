@@ -28,7 +28,8 @@ const status = (current: number) =>
 const nowAttributes = now === undefined ? {} : { 'data-template-now': t('steps.statusNow'), 'data-now': String(now) }
 const featured = now !== undefined
 const later = (index: number) => featured && index !== now
-const viewportClass = featured ? 'md:flex' : 'md:grid-cols-3'
+const columnsClass = items.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'
+const viewportClass = featured ? 'md:flex' : columnsClass
 const titleClass = featured ? 'type-heading-minor heading-size-h4 md:text-2xl' : 'type-heading heading-size-h4 md:mt-5'
 const statusClass = featured ? 'text-primary' : 'text-muted-foreground'
 const panelClass = (index: number) => cn(featured && 'md:w-100 md:pt-6', later(index) && 'opacity-30')

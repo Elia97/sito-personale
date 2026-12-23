@@ -1,0 +1,6 @@
+section: contact
+title: Hai un sito in WordPress?
+text: 'Mandami l’indirizzo: ti rispondo entro un giorno lavorativo.'
+action:
+  label: Scrivimi
+  url: /contatti

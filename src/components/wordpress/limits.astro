@@ -1,0 +1,75 @@
+---
+import Container from '@/components/ui/container.astro'
+
+import { LIMIT_SIDES } from '@/lib/schemas/wordpress/limits'
+import type { WordpressSections } from '@/lib/wordpress'
+
+import '@/styles/limits.css'
+
+type Props = WordpressSections['limits']
+
+const { eyebrow, title, hint, sides, items } = Astro.props
+const answers = items.map((item, index) => ({ ...item, index }))
+---
+
+<section
+  data-limits
+  aria-labelledby="limits-title"
+  class="limits dark relative overflow-hidden bg-ink text-foreground"
+>
+  <Container class="relative">
+    {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
+    <h2 id="limits-title" class="limits-title mt-2.5 type-heading heading-size-h1 text-balance lg:mt-4">{title}</h2>
+    <p class="limits-hint mt-2 font-mono text-primary text-xs uppercase lg:mt-3.5">{hint}</p>
+    <div class="limits-grid relative grid">
+      <ul class="limits-list grid">
+        {
+          items.map((item) => (
+            <li>
+              <button
+                type="button"
+                aria-pressed="false"
+                data-limit={item.who}
+                class="limit-request focus-ring type-heading cursor-pointer rounded-md text-left"
+              >
+                {item.request}
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="limits-sides grid" aria-live="polite">
+        {
+          LIMIT_SIDES.map((side) => (
+            <div data-limits-side={side} class="limits-side grid">
+              <p data-limits-word class="limits-word type-heading">
+                {sides[side].word}
+              </p>
+              <div class="limits-answers grid">
+                {answers
+                  .filter(({ who }) => who === side)
+                  .map(({ index, request, answer }) => (
+                    <div data-limits-answer={index} class="limit-answer">
+                      <p class="limit-said type-heading">{request}</p>
+                      <p class="font-mono text-primary text-xs uppercase">{sides[side].label}</p>
+                      <p class="mt-1.5 lg:mt-2 lg:text-lg">{answer}</p>
+                    </div>
+                  ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <svg data-limits-thread class="limits-thread" aria-hidden="true">
+        <path pathLength="1"></path>
+        <circle r="8"></circle>
+      </svg>
+    </div>
+  </Container>
+</section>
+
+<script>
+  import { bindLimits } from '@/lib/motion/limits'
+
+  bindLimits()
+</script>

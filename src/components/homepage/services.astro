@@ -44,7 +44,7 @@ const href = (url: string) => ctaHref(Astro.currentLocale, url)
                   <WorkThumb kind={item.kind} title={item.name} />
                 )}
               </div>
-              <p class="font-mono text-muted-foreground text-xs uppercase">{item.proof}</p>
+              <p class="min-h-4 font-mono text-muted-foreground text-xs uppercase max-md:empty:hidden">{item.proof}</p>
               <h3 class="type-heading heading-size-h3 text-foreground">{item.title}</h3>
               <p class="text-base text-muted-foreground">{item.text}</p>
               {item.link && (

@@ -36,6 +36,7 @@ describe('heroSectionSchema', () => {
       ['eyebrow', 'Occhiello'],
       ['title', 'Titolo'],
       ['subtitle', 'Sottotitolo'],
+      ['availability', 'Disponibilità'],
       ['buttons', 'Pulsanti'],
     ])
   })

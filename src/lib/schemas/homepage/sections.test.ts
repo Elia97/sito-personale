@@ -45,6 +45,11 @@ describe('the homepage section schemas', () => {
     expect(servicesSectionSchema().safeParse({ ...valid.services, items: [service] }).success).toBe(true)
   })
 
+  it('accept a service without a proof, when no published work shows it', () => {
+    const { proof: _, ...unproven } = service
+    expect(servicesSectionSchema().safeParse({ ...valid.services, items: [unproven] }).success).toBe(true)
+  })
+
   it('accept at most three services', () => {
     const items = [service, service, service, service]
     expect(servicesSectionSchema().safeParse({ ...valid.services, items }).success).toBe(false)

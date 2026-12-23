@@ -17,6 +17,7 @@ const t = useTranslations(locale)
 const title = t('page.lavoriIndex.title')
 const description = t('page.lavoriIndex.description')
 const works = await getWorks()
+const filters = workFilters(works)
 
 const jsonLd = [
   buildBreadcrumbList([
@@ -33,7 +34,7 @@ const jsonLd = [
       <p class="type-eyebrow eyebrow-size text-primary">{t('page.lavori.title')}</p>
       <h1 class="type-heading-display heading-size-display text-foreground">{title}</h1>
       <p class="max-w-180 text-lg text-muted-foreground md:text-xl">{description}</p>
-      <WorkFilters filters={workFilters(works)} />
+      {filters.length > 0 && <WorkFilters {filters} />}
     </Container>
   </section>
 

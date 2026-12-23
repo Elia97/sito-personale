@@ -15,14 +15,13 @@ items:
     drawing: negozio
     title: Un ecommerce
     text: Chi compra ordina e paga a qualunque ora, anche in un’altra lingua. Se usi un gestionale, gli ordini ci arrivano da soli.
-    proof: 'Smoothie Communicate: fra i siti dei suoi clienti c’è un ecommerce in tre lingue.'
-    linkLabel: Leggi il caso
-    work: smoothie-communicate
+    linkLabel: Scrivimi
+    url: /contatti
   - phrase: Ogni settimana rifacciamo lo stesso lavoro su un foglio Excel.
     drawing: gestionale
     title: Un gestionale
     text: 'Un programma fatto per come lavori: i dati stanno in un posto solo, e i passaggi che si ripetono li fa lui.'
-    proof: 'PMLI: un manuale nuovo parte da uno che c’è, fino al PDF di stampa.'
+    proof: 'ABC Monitor: i permessi nuovi arrivano da soli, ogni settimana per email.'
     linkLabel: Software su misura
     url: /software-su-misura
   - phrase: Qualcosa non va, ma non sappiamo che cosa ci serve.

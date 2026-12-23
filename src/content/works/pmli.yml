@@ -1,7 +1,8 @@
 title: PMLI
 order: 10
+draft: true
 kind: Software
-status: in uso
+status: in prova
 categories: [software]
 summary: Un manuale nuovo da uno che c’è, fino al PDF di stampa.
 description: Un’applicazione per creare e mantenere i manuali di istruzioni di un’azienda.

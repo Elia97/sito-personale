@@ -2,6 +2,6 @@ section: works
 eyebrow: I lavori
 title: Software già al lavoro
 items:
-  - work: pmli
+  - work: smoothie-communicate
+    summary: 'Fra i siti che sviluppo per l’agenzia c’è ItaJourney: prenotazioni dirette, con le disponibilità prese dal gestionale.'
   - work: abc-monitor
-  - work: buondy

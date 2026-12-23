@@ -7,10 +7,10 @@ items:
     text: Gli stessi dati stanno in più file, e ogni mese qualcuno li rimette d’accordo a mano.
   - title: Le prenotazioni arrivano da più parti
     text: 'Portali, email e telefono: le disponibilità si allineano a mano, e un errore costa una prenotazione doppia.'
-    work: buondy
+    work: smoothie-communicate
   - title: Copi i dati da un programma all’altro
     text: Il gestionale c’è, ma per il sito o per i clienti i dati si ricopiano ogni volta.
-    work: pmli
+    work: smoothie-communicate
   - title: Un controllo che si ripete ogni settimana
     text: Lo stesso giro su un portale o su un file, a mano, per trovare che cosa è cambiato.
     work: abc-monitor

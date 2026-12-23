@@ -14,16 +14,15 @@ items:
       label: Vedi i siti
       url: /lavori/smoothie-communicate
   - kind: Ecommerce
-    name: Smoothie Communicate
-    proof: Il caso Smoothie Communicate
+    name: Il tuo negozio
     title: Ecommerce
     text: Un negozio online fatto su misura, anche in più lingue, valute e mercati, con pagamenti e ordini collegati al gestionale.
     link:
-      label: Vedi l’ecommerce
-      url: /lavori/smoothie-communicate
+      label: Scrivimi del tuo negozio
+      url: /contatti
   - kind: Software
-    name: PMLI
-    proof: Il caso PMLI
+    name: ABC Monitor
+    proof: Il caso ABC Monitor
     title: Software e gestionali su misura
     text: 'Quando il lavoro passa da fogli Excel e copie a mano: un gestionale fatto per la tua azienda lo mette in un posto solo.'
     link:

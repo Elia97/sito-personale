@@ -1,7 +1,8 @@
 section: hero
 eyebrow: Sviluppatore Web Freelance
 title: Siti e software su misura, dall’analisi alla messa online.
-subtitle: 'Sono Elia Zarantonello: capisco il lavoro, lo disegno e lo sviluppo, per agenzie e aziende.'
+subtitle: 'Sono Elia Zarantonello, sviluppatore full-stack: progetto e costruisco siti, ecommerce e gestionali, dall’interfaccia al database.'
+availability: Disponibile per nuovi lavori
 buttons:
   - label: Scrivimi del tuo progetto
     url: /contatti

@@ -35,7 +35,7 @@ export const worksSchema = z.strictObject({
     .min(0)
     .meta({ label: 'Posizione nella lista', hint: "Il più basso è il primo, e il primo è aperto all'arrivo" }),
   draft: z.boolean().default(false).meta({ label: 'Bozza', hint: 'Una bozza non compare nella lista e non ha pagina' }),
-  kind: z.string().min(1).meta({ label: 'Tipo', hint: 'Come «Software» o «Siti ed ecommerce»' }),
+  kind: z.string().min(1).meta({ label: 'Tipo', hint: 'Come «Software» o «Siti e software»' }),
   status: z.string().min(1).meta({ label: 'Stato', hint: 'Come «in uso» o «in corso»' }),
   categories: z
     .array(z.enum(WORK_CATEGORIES))

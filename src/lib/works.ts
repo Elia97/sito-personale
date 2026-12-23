@@ -14,7 +14,10 @@ export function publishedWorks(entries: readonly Work[]): Work[] {
   return entries.filter((entry) => !entry.data.draft).toSorted((a, b) => a.data.order - b.data.order)
 }
 
+const MAX_WORKS_WITHOUT_FILTERS = 3
+
 export function workFilters(works: readonly Work[]): WorkCategory[] {
+  if (works.length <= MAX_WORKS_WITHOUT_FILTERS) return []
   return WORK_CATEGORIES.filter((category) => works.some((work) => work.data.categories.includes(category)))
 }
 

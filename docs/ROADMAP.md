@@ -31,7 +31,8 @@
 |---|---|:-:|:-:|---|
 | 1 | Fondamenta | 1 | 0,5 | 🟢 **done** — [milestone #1](https://github.com/Elia97/sito-personale/milestone/1), issue #3–#9 |
 | 2 | Le pagine della grafica approvata | 1 | 5,5 | 🟢 **done** — [milestone #2](https://github.com/Elia97/sito-personale/milestone/2), issue #24–#32 e #36 |
-| | **TOTALE** | | **6** | |
+| 3 | Che cosa si mostra prima di pubblicare | 1 | 1,5 | 🟡 seeded — [milestone #3](https://github.com/Elia97/sito-personale/milestone/3), issue #72–#76 |
+| | **TOTALE** | | **7,5** | |
 
 <!-- Legenda: 🔲 planned (non ancora seminata) · 🟡 seeded (issue aperte su GitHub) · 🟢 done (Milestone GitHub chiusa) -->
 
@@ -40,6 +41,7 @@
 ```text
 1 (Fondamenta)
  └→ 2 (Le pagine della grafica approvata)
+     └→ 3 (Che cosa si mostra prima di pubblicare)
 ```
 
 ## Milestone 1 — Fondamenta
@@ -381,4 +383,115 @@ Checklist:
 - [ ] L'accesso con il link via email arriva solo agli indirizzi di `PANEL_ALLOWED_EMAILS`
 - [ ] Salva, anteprima, Pubblica e unione automatica provati su un testo e su una foto
 - [ ] La release di soli contenuti si unisce da sola, dal secondo tag
+- [ ] `pnpm run ci` e `pnpm run build` verdi
+
+## Milestone 3 — Che cosa si mostra prima di pubblicare
+
+**Fonte:** la revisione del sito prima di pubblicarlo
+**GitHub Milestone:** #3 (https://github.com/Elia97/sito-personale/milestone/3)
+**Fase 1** · **1,5 gg**
+
+Prima di passare a `eliazarantonello.dev` il sito mostra soltanto ciò che è finito, dice chi è Elia e che
+cosa ha fatto in ogni lavoro, e con che cosa lavora (D100–D104). Il pannello smette di essere un lavoro
+fra gli altri e diventa il motivo per lasciare WordPress: una sezione nella home e una pagina sua. La
+home, in ordine: testata, servizi, pannello, lavori, stack, come lavoro, chi sono, chiusura.
+
+La foto e il testo di «Chi sono» sono materiali: quando arrivano si cambiano dal pannello, senza una
+issue. I due riferimenti visivi stanno nella cartella del progetto, fuori dal repository.
+
+L'ordine: 3.1, 3.4, 3.5, 3.2, 3.3. La 3.1 toglie per prima ciò che non è vero.
+
+| Sotto-task | Issue |
+|---|---|
+| fix(content): solo lavori finiti, con stati e link veri | #72 |
+| feat(content): per chi, ruolo e tecnologie su ogni lavoro | #73 |
+| feat(content): lo stack a strati, nella home e per le agenzie | #74 |
+| feat(content): la pagina «Da WordPress ad Astro», con il pannello fuori dai lavori | #75 |
+| feat(content): nella home il pannello esce dagli strati del sito | #76 |
+
+### 3.1 fix(content): solo lavori finiti, con stati e link veri
+
+Il sito mostra soltanto lavori finiti (D101): il caso di Smoothie Communicate, con i suoi siti online,
+e ABC Monitor. Quelli che non lo sono restano salvati in bozza, senza perdere i testi. `pickWorks`
+ferma la build su un lavoro che non è pubblicato: le bozze e i rimandi che le citano cambiano nella
+stessa PR. Insieme si correggono le frasi che non sono vere e la testata, che dice chi è Elia.
+
+Checklist:
+- [ ] `draft: true` su `pmli` e `buondy`; nessuna pagina, sezione o situazione li nomina più
+- [ ] Dal caso di Smoothie Communicate esce la scheda di O'Guns, con i conteggi e le frasi sull'ecommerce; i siti dei clienti online sono quattro. Esce anche il racconto del passaggio da WordPress (D100)
+- [ ] Home, «Che cosa faccio»: Smoothie Communicate prova i siti, ABC Monitor il software; l'ecommerce resta senza prova e porta a Contatti, con `proof` facoltativo nello schema e una miniatura che non nomina un lavoro
+- [ ] Home, testata: «Sono Elia Zarantonello, sviluppatore full-stack: progetto e costruisco siti, ecommerce e gestionali, dall'interfaccia al database.» e la riga «Disponibile per nuovi lavori», un campo facoltativo dello schema; chiusura «Hai un progetto da costruire?»
+- [ ] Per le aziende e Software su misura: le prove sono i soli lavori pubblicati; le prenotazioni rimandano al caso di Smoothie Communicate, dove c'è ItaJourney, e ciò che non ha una prova invita a scrivere
+- [ ] La pagina dei lavori mostra i filtri solo sopra i tre lavori
+- [ ] `pnpm run ci` e `pnpm run build` verdi
+
+### 3.2 feat(content): per chi, ruolo e tecnologie su ogni lavoro
+
+dipende da: 3.1
+
+Che cosa ha fatto Elia in un lavoro, e per chi, oggi si legge soltanto aprendo il caso, fra i dati.
+Sale nella lista e nella testata del caso, con le tecnologie come etichette. In un caso con il disegno
+di altri il ruolo lo dice: il disegno fa parte dell'offerta (D101), non dei lavori in cui non c'è.
+
+Checklist:
+- [ ] `src/lib/schemas/works.ts`: per chi e ruolo in breve, e `stack` come elenco al posto della frase; etichette e suggerimenti del pannello compresi
+- [ ] La lista dei lavori mostra per chi e ruolo sotto il nome, anche a riga chiusa; a riga aperta anche le tecnologie
+- [ ] Il caso di Smoothie Communicate mostra già nella lista i nomi dei suoi siti
+- [ ] La testata del caso porta per chi e ruolo; le stesse etichette delle tecnologie nei dati
+- [ ] Le tecnologie di ogni lavoro vengono dal suo codice, non da quelle offerte in generale
+- [ ] A 390 e a 1440, in chiaro e in scuro; il movimento della lista resta com'è
+- [ ] `pnpm run ci` e `pnpm run build` verdi
+
+### 3.3 feat(content): lo stack a strati, nella home e per le agenzie
+
+«Con che cosa lavoro»: cinque strati, da quello che si vede a dove gira, e tre bottoni, Siti, Ecommerce
+e Software, che accendono le tecnologie di quel lavoro (D104). Il riferimento è la prova nel browser,
+`documenti/2026-12-23-prova-pannello-e-stack/index.html` nella cartella del progetto, versione «A · A
+strati»; la versione B non si costruisce. Non va nella pagina per le aziende (D102).
+
+Checklist:
+- [ ] Una sezione da `pnpm gen:section` nella home, dopo i lavori, e la stessa nella pagina per le agenzie, dopo «Come lavoriamo»; strati, tecnologie e tipi di lavoro si cambiano dal pannello
+- [ ] Che cosa è acceso non lo dice solo il colore: una tecnologia spenta si riconosce anche con un lettore di schermo
+- [ ] Senza JavaScript tutte le tecnologie sono accese e i bottoni non ci sono
+- [ ] A 390 e a 1440, in chiaro e in scuro, con il movimento ridotto
+- [ ] `pnpm run ci` e `pnpm run build` verdi
+
+### 3.4 feat(content): la pagina «Da WordPress ad Astro», con il pannello fuori dai lavori
+
+dipende da: 3.1
+
+Il pannello è un prodotto di Elia, ed è l'argomento per chi ha un sito in WordPress (D101, D102). Ha una
+pagina sua, `/da-wordpress-ad-astro`, e lascia i lavori: `/pannello` è già l'accesso al pannello vero.
+La pagina dice, in ordine: la promessa, cambi tecnologia e continui ad aggiornare il sito; che cosa
+cambia per te; che cosa il pannello non fa; come si passa; la prova, questo sito e il codice pubblico; il
+contatto. **La grafica si prova nel browser e si approva prima del codice**, come per la pagina delle
+aziende (D95).
+
+Checklist:
+- [ ] La prova nel browser, a 1440 e a 390, approvata
+- [ ] La pagina da `pnpm gen:collection` e `pnpm gen:section`, con titolo, descrizione e dati strutturati suoi
+- [ ] «Che cosa non fa» è scritto chiaro: il disegno non si cambia dal pannello, non si installano plugin, una sezione nuova si sviluppa
+- [ ] Il lavoro `pannello` esce dalla collection; la sezione della pagina per le agenzie prende da sé testi e schermate e porta alla pagina nuova; `/lavori/pannello` rimanda lì
+- [ ] Il primo problema della pagina per le aziende porta alla pagina nuova; l'esempio di Come lavoro è questo sito. I siti che usano un altro pannello non fanno da prova a questo
+- [ ] Il link nel piè di pagina; il menu resta di cinque voci
+- [ ] `pnpm run ci` e `pnpm run build` verdi
+
+### 3.5 feat(content): nella home il pannello esce dagli strati del sito
+
+dipende da: 3.4
+
+La sezione nuova della home, fra i servizi e i lavori: «Lascia WordPress, non l'autonomia.» (D102, D103).
+Gli strati sotto il sito cambiano fra WordPress e Astro; premendo il sito il pannello esce dalla pila, e
+da lì chi visita riscrive il titolo e il testo della sezione. «Chiudi» rimette tutto com'era. Il
+riferimento è `documenti/2026-12-23-prova-pannello-e-stack/index.html`, la prima sezione. L'invito porta
+alla pagina «Da WordPress ad Astro», che deve esistere: `check:routes` rifiuta il link prima.
+
+Checklist:
+- [ ] La sezione da `pnpm gen:section`, con i testi, i due stati e i nomi degli strati nel pannello
+- [ ] Il movimento in `src/lib/motion/`, con i suoi test: apre, riscrive, salva, pubblica per prova, chiude e ripristina
+- [ ] Quello che si scrive resta sullo schermo di chi scrive: nessuna richiesta, niente salvato, solo testo e mai HTML
+- [ ] Da tastiera: si apre, il fuoco entra nel pannello, Esc chiude e lo riporta al sito; il pannello chiuso è `inert`
+- [ ] Senza JavaScript la sezione mostra lo stato con Astro, senza comandi; con il movimento ridotto non si anima
+- [ ] Il titolo della pagina resta quello del contenuto per chi cerca e per i lettori di schermo all'arrivo
+- [ ] A 390 il titolo resta sopra il pannello mentre si scrive; a 390 e a 1440, in chiaro e in scuro; Lighthouse mobile almeno 95
 - [ ] `pnpm run ci` e `pnpm run build` verdi

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/Elia97/sito-personale/compare/v1.2.2...v1.3.0) (2026-12-23)
+
+
+### Features
+
+* **content:** la pagina «Da WordPress ad Astro», con il pannello fuori dai lavori ([#80](https://github.com/Elia97/sito-personale/issues/80)) ([9fe78c8](https://github.com/Elia97/sito-personale/commit/9fe78c88de56a2d03619d742f3b513e46b75efde))
+
 ## [1.2.2](https://github.com/Elia97/sito-personale/compare/v1.2.1...v1.2.2) (2026-12-23)
 
 

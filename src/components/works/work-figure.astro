@@ -1,9 +1,7 @@
 ---
-import PanelImage from '@/components/ui/panel-image.astro'
+import ScreenFrame from '@/components/ui/screen-frame.astro'
 import WorkThumb from '@/components/works/work-thumb.astro'
 
-import { panelImageSrcset } from '@/lib/panel/image-url'
-import { cn } from '@/lib/utils'
 import type { Work } from '@/lib/works'
 
 interface Props {
@@ -16,37 +14,10 @@ interface Props {
   'data-case-figure'?: boolean
 }
 
-const { work, sizes, loading = 'lazy', withPhoneView = false, class: className, ...attrs } = Astro.props
+const { work, withPhoneView = false, ...attrs } = Astro.props
 const { image, phoneImage, kind, title } = work.data
-const widths = [480, 760, 1280, 1520]
-const phone = withPhoneView ? phoneImage : undefined
 ---
 
-<div
-  {...attrs}
-  class={cn(
-    'relative aspect-[1.6] w-full overflow-hidden rounded-xl border border-white/70 shadow-[0_40px_80px_-20px_rgb(0_0_0/0.6),0_0_120px_0_color-mix(in_oklab,var(--brand-500)_55%,transparent)]',
-    phone && 'max-md:bg-(--neutral-100)',
-    className,
-  )}
->
-  {
-    image ? (
-      <picture>
-        {phone && (
-          <source media="(width < 48rem)" srcset={panelImageSrcset(phone.src, [390, 780]) ?? phone.src} sizes="100vw" />
-        )}
-        <PanelImage
-          src={image.src}
-          alt={image.alt}
-          {widths}
-          {sizes}
-          {loading}
-          class={cn('size-full object-cover', phone && 'max-md:object-contain')}
-        />
-      </picture>
-    ) : (
-      <WorkThumb {kind} {title} />
-    )
-  }
-</div>
+<ScreenFrame {image} phoneImage={withPhoneView ? phoneImage : undefined} {...attrs}>
+  <WorkThumb {kind} {title} />
+</ScreenFrame>

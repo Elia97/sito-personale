@@ -1,0 +1,30 @@
+section: limits
+eyebrow: I limiti del pannello
+title: I contenuti li cambi tu, il resto lo sviluppo io
+hint: 'Scegli una richiesta: a chi tocca?'
+sides:
+  tu:
+    word: tu
+    label: Dal pannello
+  io:
+    word: io
+    label: Con il codice
+items:
+  - request: Cambiare gli orari delle feste
+    who: tu
+    answer: Apri la sezione, riscrivi la riga e pubblichi.
+  - request: Rifare i colori del sito
+    who: io
+    answer: 'Il disegno non si cambia dal pannello: il sito resta com’è stato pensato.'
+  - request: Mettere una foto nuova
+    who: tu
+    answer: La carichi dal pannello, e la vedi al suo posto prima di pubblicarla.
+  - request: Aggiungere un plugin
+    who: io
+    answer: 'Non si installano plugin: la funzione che ti serve la sviluppo dentro il sito, e il costo lo sai prima.'
+  - request: Scrivere un articolo
+    who: tu
+    answer: 'Titolo, testo e foto: è una voce nuova, e la pagina si fa da sola.'
+  - request: Una sezione che oggi non c’è
+    who: io
+    answer: La disegno e la costruisco. Da lì in poi i suoi testi li cambi tu.

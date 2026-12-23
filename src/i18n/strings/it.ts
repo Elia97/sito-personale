@@ -14,6 +14,7 @@ export const it = {
   'nav.companies': 'Per le aziende',
   'nav.process': 'Come lavoro',
   'nav.software': 'Software e gestionali su misura',
+  'nav.wordpress': 'Da WordPress ad Astro',
   'nav.contact': 'Contatti',
   'nav.cta': 'Scrivimi',
 
@@ -104,6 +105,7 @@ export const it = {
 
   'seo.defaultOgImageAlt': 'Elia Zarantonello, sviluppatore web — eliazarantonello.dev',
 
+  'footer.pages': 'Altre pagine',
   'footer.legalHeading': 'Note legali',
   'footer.vatNumber': 'P. IVA',
 
@@ -157,6 +159,20 @@ export const it = {
   'livePanel.textField': 'Testo',
   'livePanel.publish': 'Pubblica',
   'livePanel.preview': 'Anteprima del sito',
+  'page.daWordpressAdAstro.title': 'Da WordPress ad Astro, con il suo pannello',
+  'page.daWordpressAdAstro.description':
+    'Rifaccio il tuo sito WordPress in Astro: testi e foto li cambi ancora tu, da un pannello con l’anteprima. Il sito di oggi resta online fino al cambio.',
+  'pageView.title': 'Titolo',
+  'pageView.itemTitle': 'Titolo della voce',
+  'pageView.eyebrow': 'Occhiello',
+  'pageView.word': 'La parola grande',
+  'pageView.text': 'Testo',
+  'pageView.button': 'Pulsante',
+  'pageView.images': 'Immagini',
+  'pageView.yours': 'Lo cambi tu: provaci',
+  'pageView.mine': 'Lo sviluppo io',
+  'pageView.code': 'Questo lo sviluppo io',
+  'pageView.close': 'Torna al sito',
 } as const
 
 export type UIKey = keyof typeof it

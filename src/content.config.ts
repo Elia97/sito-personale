@@ -8,6 +8,7 @@ import { homepageCollectionSchema } from '@/lib/schemas/homepage'
 import { messageSentCollectionSchema } from '@/lib/schemas/message-sent'
 import { processCollectionSchema } from '@/lib/schemas/process'
 import { softwareCollectionSchema } from '@/lib/schemas/software'
+import { wordpressCollectionSchema } from '@/lib/schemas/wordpress'
 import { worksSchema } from '@/lib/schemas/works'
 
 const homepage = defineCollection({
@@ -83,6 +84,14 @@ const messageSent = defineCollection({
   }),
   schema: messageSentCollectionSchema,
 })
+const wordpress = defineCollection({
+  loader: glob({
+    pattern: '**/*.{yaml,yml}',
+    base: './src/content/wordpress',
+    generateId: ({ entry }) => entry.replace(/\.(yaml|yml)$/, ''),
+  }),
+  schema: wordpressCollectionSchema,
+})
 
 export const collections = {
   // INJECTION POINT per `pnpm gen:collection` (ts-morph): il generatore verifica questo
@@ -95,4 +104,5 @@ export const collections = {
   software,
   contactPage,
   messageSent,
+  wordpress,
 }

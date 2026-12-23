@@ -26,6 +26,15 @@ const linkClass =
       <div class="flex flex-col gap-5 md:gap-2">
         <p class="type-wordmark text-foreground">{SITE.name}</p>
         <p class="text-base text-muted-foreground">{t('site.description')}</p>
+        <nav aria-label={t('footer.pages')} class="text-base text-muted-foreground md:text-sm">
+          {
+            SITE.footer.map((link) => (
+              <NavLink href={link.href} class={linkClass}>
+                {t(link.key)}
+              </NavLink>
+            ))
+          }
+        </nav>
       </div>
 
       <div class="grid grid-cols-2 gap-6 text-base text-muted-foreground md:flex md:text-sm">

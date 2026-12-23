@@ -1,48 +1,42 @@
 ---
 import Button from '@/components/ui/button.astro'
 import Container from '@/components/ui/container.astro'
-import WorkFigure from '@/components/works/work-figure.astro'
+import ScreenFrame from '@/components/ui/screen-frame.astro'
 
 import type { AgenciesSections } from '@/lib/agencies'
-import { getWorks, pickWorks } from '@/lib/works'
 
-import { localizedHref } from '@/i18n/href'
+import { ctaHref } from '@/i18n/href'
 
 import '@/styles/agencies.css'
 
 type Props = AgenciesSections['panel']
 
-const { eyebrow, title, text, work: slug, linkLabel } = Astro.props
-const [work] = pickWorks(await getWorks(), [slug])
+const { eyebrow, title, text, link, image, phoneImage } = Astro.props
 ---
 
-{
-  work && (
-    <section class="dark relative overflow-hidden bg-ink py-18 text-foreground md:py-30">
-      <Container class="panel-stage relative grid gap-10 lg:items-center lg:gap-16">
-        <div class="relative z-raised flex flex-col gap-3 md:gap-4">
-          {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
-          <h2 class="type-heading heading-size-h2 text-balance text-foreground">{title}</h2>
-          <p class="text-lg text-muted-foreground">{text}</p>
-          <Button
-            as="a"
-            href={localizedHref(Astro.currentLocale, `/lavori/${work.id}`)}
-            variant="inverse"
-            size="lg"
-            shape="pill"
-            data-magnetic
-            class="w-full self-start md:w-auto md:px-8"
-          >
-            <span data-magnetic-label class="inline-block">
-              {linkLabel}
-            </span>
-          </Button>
-        </div>
-        <div class="relative">
-          <div class="ink-glow -inset-x-[35%] -inset-y-[45%]" aria-hidden="true" />
-          <WorkFigure {work} sizes="(width >= 64rem) 640px, 100vw" withPhoneView class="panel-figure" />
-        </div>
-      </Container>
-    </section>
-  )
-}
+<section class="dark relative overflow-hidden bg-ink py-18 text-foreground md:py-30">
+  <Container class="panel-stage relative grid gap-10 lg:items-center lg:gap-16">
+    <div class="relative z-raised flex flex-col gap-3 md:gap-4">
+      {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
+      <h2 class="type-heading heading-size-h2 text-balance text-foreground">{title}</h2>
+      <p class="text-lg text-muted-foreground">{text}</p>
+      <Button
+        as="a"
+        href={ctaHref(Astro.currentLocale, link.url)}
+        variant="inverse"
+        size="lg"
+        shape="pill"
+        data-magnetic
+        class="w-full self-start md:w-auto md:px-8"
+      >
+        <span data-magnetic-label class="inline-block">
+          {link.label}
+        </span>
+      </Button>
+    </div>
+    <div class="relative">
+      <div class="ink-glow -inset-x-[35%] -inset-y-[45%]" aria-hidden="true" />
+      <ScreenFrame {image} {phoneImage} sizes="(width >= 64rem) 640px, 100vw" class="panel-figure" />
+    </div>
+  </Container>
+</section>

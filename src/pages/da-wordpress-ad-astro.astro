@@ -1,0 +1,40 @@
+---
+import Contact from '@/components/agencies/contact.astro'
+import Hero from '@/components/companies/hero.astro'
+import Steps from '@/components/homepage/steps.astro'
+import Changes from '@/components/wordpress/changes.astro'
+import Limits from '@/components/wordpress/limits.astro'
+import Proof from '@/components/wordpress/proof.astro'
+
+import MainLayout from '@/layouts/main.astro'
+
+import { buildBreadcrumbList } from '@/lib/seo/json-ld'
+import { getWordpressSections } from '@/lib/wordpress'
+
+import { localizedHref } from '@/i18n/href'
+import { useTranslations } from '@/i18n/translate'
+
+// @gen:wordpress-imports (i generatori inseriscono i nuovi import SOPRA questa riga)
+
+const locale = Astro.currentLocale
+const t = useTranslations(locale)
+const title = t('page.daWordpressAdAstro.title')
+const description = t('page.daWordpressAdAstro.description')
+const content = await getWordpressSections(locale)
+const jsonLd = [
+  buildBreadcrumbList([
+    { name: t('nav.home'), url: localizedHref(locale, '/') },
+    { name: t('nav.wordpress'), url: localizedHref(locale, '/da-wordpress-ad-astro') },
+  ]),
+]
+---
+
+<MainLayout curtain={t('nav.wordpress')} {title} {description} canonicalPath="/da-wordpress-ad-astro" {jsonLd}>
+  <Hero {...content.hero} />
+  <Changes {...content.changes} />
+  <Limits {...content.limits} />
+  <Steps {...content.steps} />
+  <Proof {...content.proof} />
+  <Contact {...content.contact} />
+  {/* @gen:wordpress-sections */}
+</MainLayout>

@@ -20,6 +20,14 @@ describe('steps.astro', () => {
     expect(document.querySelector('[data-steps-status]')?.textContent?.trim()).toBe('Passo 1 di 3')
   })
 
+  it('lays four steps on four columns, and three on three', async () => {
+    const four = await renderToFragment(Steps, { props: { id: 'steps', items: [...items, items[0]] } })
+    const three = await renderToFragment(Steps, { props: { id: 'steps', items } })
+
+    expect(four.querySelector('[data-steps-viewport]')?.className).toContain('lg:grid-cols-4')
+    expect(three.querySelector('[data-steps-viewport]')?.className).toContain('md:grid-cols-3')
+  })
+
   it('names every panel after its tab', async () => {
     const document = await renderToFragment(Steps, { props: { id: 'home-steps', items } })
 

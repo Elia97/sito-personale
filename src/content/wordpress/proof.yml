@@ -1,0 +1,14 @@
+section: proof
+eyebrow: La prova
+title: Il sito che stai leggendo si aggiorna così
+text: 'I suoi testi passano dal pannello, che ho disegnato e sviluppato io. Il codice è pubblico: chi se ne intende può guardarci dentro.'
+viewLabel: Guarda questa pagina dal pannello
+link:
+  label: Guarda il codice
+  url: https://github.com/Elia97/pannello
+image:
+  src: /da-wordpress-ad-astro/desktop.webp
+  alt: 'Il pannello aperto sulla testata di questo sito: a sinistra il modulo, a destra l’anteprima'
+phoneImage:
+  src: /da-wordpress-ad-astro/phone.webp
+  alt: Il modulo della testata di questo sito nel pannello, da telefono

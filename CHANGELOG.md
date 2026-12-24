@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.2](https://github.com/Elia97/sito-personale/compare/v1.4.1...v1.4.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* **content:** «Chi sono» esce senza foto e con il testo nuovo ([#96](https://github.com/Elia97/sito-personale/issues/96)) ([a4977bc](https://github.com/Elia97/sito-personale/commit/a4977bcc52b47c85e1a27e1c4519dc43b3e21ac8))
+
 ## [1.4.1](https://github.com/Elia97/sito-personale/compare/v1.4.0...v1.4.1) (2026-12-24)
 
 

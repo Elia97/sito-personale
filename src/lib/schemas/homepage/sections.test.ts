@@ -77,7 +77,7 @@ describe('the homepage section schemas', () => {
     expect(stepsSectionSchema().safeParse({ ...valid.steps, items }).success).toBe(false)
   })
 
-  it('leave the photo of the about section optional, for the placeholder', () => {
+  it('leave the photo of the about section optional, since it stands on its text alone', () => {
     expect(aboutSectionSchema().safeParse(valid.about).success).toBe(true)
   })
 

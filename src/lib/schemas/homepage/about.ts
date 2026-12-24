@@ -9,7 +9,7 @@ export function aboutSectionSchema() {
     body: z.string().min(1).meta({ label: 'Testo', widget: 'textarea' }),
     image: imageSchema().optional().meta({
       label: 'Foto',
-      hint: 'Mezzo busto, 4:5; senza, al suo posto resta il riquadro vuoto',
+      hint: 'Mezzo busto, 4:5; senza, la sezione è di solo testo',
     }),
   })
 }

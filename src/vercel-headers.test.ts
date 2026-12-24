@@ -10,7 +10,7 @@ import { PANEL_ROUTE } from '@/lib/panel/route'
 type HeaderEntry = { key: string; value: string }
 type HeaderRule = { source: string; has?: unknown[]; headers: HeaderEntry[] }
 type Rewrite = { source: string; destination: string }
-type Redirect = { source: string; destination: string; permanent: boolean }
+type Redirect = { source: string; has?: unknown[]; destination: string; permanent: boolean }
 type VercelConfig = { headers: HeaderRule[]; rewrites: Rewrite[]; redirects: Redirect[] }
 
 const config = JSON.parse(
@@ -145,5 +145,21 @@ describe('vercel.json redirects', () => {
       destination: '/da-wordpress-ad-astro',
       permanent: true,
     })
+  })
+
+  it.each([
+    ['/chi-sono', '/'],
+    ['/progetti/:path*', '/lavori'],
+    ['/en', '/'],
+    ['/en/about', '/'],
+    ['/en/projects/:path*', '/lavori'],
+    ['/en/contact', '/contatti'],
+  ])('sends %s of the old portfolio to %s', (source, destination) => {
+    expect(config.redirects).toContainEqual({ source, destination, permanent: true })
+  })
+
+  it('leaves the old blog and dashboard to the 404', () => {
+    const sources = config.redirects.filter((rule) => !rule.has).map((rule) => rule.source)
+    expect(sources.filter((source) => /blog|smoothie|^\/en\/:/.test(source))).toEqual([])
   })
 })

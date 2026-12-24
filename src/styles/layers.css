@@ -1,6 +1,6 @@
 .layers {
   overflow: clip;
-  padding-block: 4.5rem;
+  padding-block: var(--section-space);
 }
 
 .layers-grid {
@@ -119,7 +119,6 @@ html:not(.js) {
     display: grid;
     align-items: center;
     min-height: 90svh;
-    padding-block: 7.5rem;
   }
   .layers-grid {
     grid-template: "head stage" auto "body stage" auto / 5fr 6fr;

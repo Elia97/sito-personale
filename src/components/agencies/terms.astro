@@ -14,84 +14,86 @@ const buttons = [
 ] as const
 ---
 
-<section data-terms class="terms dark relative bg-ink text-foreground">
-  <div data-terms-pin class="terms-pin relative flex flex-col overflow-hidden">
-    <Container
-      class="relative z-raised flex shrink-0 flex-col gap-4 md:flex-row md:flex-wrap md:items-end md:justify-between"
-    >
-      <div class="flex flex-col gap-3 md:gap-4">
-        {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
-        <h2 class="terms-title type-heading heading-size-h2 text-foreground">
-          <span class="terms-lit-front inline-block">{sides.front.title}</span>{' '}
-          <span class="terms-lit-back inline-block">{sides.back.title}</span>
-        </h2>
-      </div>
-      <fieldset class="flex shrink-0 gap-1 rounded-full border border-(--neutral-800) bg-(--neutral-900) p-1">
-        <legend class="sr-only">{sides.legend}</legend>
-        {
-          buttons.map(({ side, label }) => (
-            <button
-              type="button"
-              data-terms-side={side}
-              aria-pressed={side === 'front' ? 'true' : 'false'}
-              class="focus-ring type-control flex-1 whitespace-nowrap rounded-full px-5 py-2.5 text-(--neutral-400) text-sm hover:text-(--neutral-50) aria-pressed:bg-(--neutral-50) aria-pressed:text-(--neutral-900)"
-            >
-              {label}
-            </button>
-          ))
-        }
-      </fieldset>
-    </Container>
+<section class="terms dark bg-ink pb-[calc(var(--section-space)-var(--scene-foot))] text-foreground">
+  <div data-terms class="terms-track">
+    <div data-terms-pin class="terms-pin relative flex flex-col overflow-hidden pt-(--section-space) pb-(--scene-foot)">
+      <Container
+        class="relative z-raised flex shrink-0 flex-col gap-4 md:flex-row md:flex-wrap md:items-end md:justify-between"
+      >
+        <div class="flex flex-col gap-3 md:gap-4">
+          {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
+          <h2 class="type-heading heading-size-h2 text-foreground [--heading-h2-font-size:clamp(1.875rem,5vw,3.5rem)]">
+            <span class="terms-lit-front inline-block">{sides.front.title}</span>{' '}
+            <span class="terms-lit-back inline-block">{sides.back.title}</span>
+          </h2>
+        </div>
+        <fieldset class="flex shrink-0 gap-1 rounded-full border border-(--neutral-800) bg-(--neutral-900) p-1">
+          <legend class="sr-only">{sides.legend}</legend>
+          {
+            buttons.map(({ side, label }) => (
+              <button
+                type="button"
+                data-terms-side={side}
+                aria-pressed={side === 'front' ? 'true' : 'false'}
+                class="focus-ring type-control flex-1 whitespace-nowrap rounded-full px-5 py-2.5 text-(--neutral-400) text-sm hover:text-(--neutral-50) aria-pressed:bg-(--neutral-50) aria-pressed:text-(--neutral-900)"
+              >
+                {label}
+              </button>
+            ))
+          }
+        </fieldset>
+      </Container>
 
-    <div class="relative flex min-h-0 flex-1 flex-col items-center justify-center py-4 md:py-6">
-      <div class="terms-work absolute"></div>
-      <div class="terms-blur absolute inset-0 flex justify-center"><div class="terms-beam absolute"></div></div>
-      <div data-terms-set class="terms-set relative grid">
-        <div class="terms-floor absolute origin-top"><div class="terms-shadow absolute"></div></div>
-        <div class="terms-flat grid">
-          <span class="terms-strut absolute origin-left bottom-0"></span>
-          <span class="terms-strut absolute origin-left bottom-0"></span>
-          <span class="terms-edge absolute inset-y-0"></span>
-          <span class="terms-edge absolute inset-y-0"></span>
-          <div class="terms-side col-start-1 row-start-1 relative flex flex-col bg-(--neutral-50) text-(--neutral-900)">
-            <div
-              class="flex items-center justify-between gap-4 px-4 py-3 text-(--neutral-700) text-sm md:px-7 md:py-3.5"
-              aria-hidden="true"
-            >
-              <p class="type-heading text-(--neutral-900) text-base md:text-xl">{site.logo}</p>
-              <p class="md:hidden">{site.mobileMenu}</p>
-              <ul class="flex gap-6 max-md:hidden">
-                {site.menu.map((item) => <li>{item}</li>)}
-              </ul>
+      <div class="relative flex min-h-0 flex-1 flex-col items-center justify-center py-4 md:py-6">
+        <div class="terms-work absolute"></div>
+        <div class="terms-blur absolute inset-0 flex justify-center"><div class="terms-beam absolute"></div></div>
+        <div data-terms-set class="terms-set relative grid">
+          <div class="terms-floor absolute origin-top"><div class="terms-shadow absolute"></div></div>
+          <div class="terms-flat grid">
+            <span class="terms-strut absolute origin-left bottom-0"></span>
+            <span class="terms-strut absolute origin-left bottom-0"></span>
+            <span class="terms-edge absolute inset-y-0"></span>
+            <span class="terms-edge absolute inset-y-0"></span>
+            <div class="terms-side col-start-1 row-start-1 relative flex flex-col bg-(--neutral-50) text-(--neutral-900)">
+              <div
+                class="flex items-center justify-between gap-4 px-4 py-3 text-(--neutral-700) text-sm md:px-7 md:py-3.5"
+                aria-hidden="true"
+              >
+                <p class="type-heading text-(--neutral-900) text-base md:text-xl">{site.logo}</p>
+                <p class="md:hidden">{site.mobileMenu}</p>
+                <ul class="flex gap-6 max-md:hidden">
+                  {site.menu.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+              <p class="terms-page type-heading flex flex-1 items-center bg-(--neutral-300) px-4 py-5 md:px-7">
+                <span class="max-w-180">{site.title}</span>
+              </p>
+              <p class="px-4 py-3 text-(--neutral-700) text-xs md:px-7 md:py-3.5 md:text-sm" aria-hidden="true">
+                {site.footer}
+              </p>
+              <div class="terms-dim bg-black absolute inset-0"></div>
             </div>
-            <p class="terms-page type-heading flex flex-1 items-center bg-(--neutral-300) px-4 py-5 md:px-7">
-              <span class="max-w-180">{site.title}</span>
-            </p>
-            <p class="px-4 py-3 text-(--neutral-700) text-xs md:px-7 md:py-3.5 md:text-sm" aria-hidden="true">
-              {site.footer}
-            </p>
-            <div class="terms-dim bg-black absolute inset-0"></div>
-          </div>
-          <div class="terms-side col-start-1 row-start-1 terms-back relative grid text-(--neutral-900)">
-            <ul aria-labelledby="terms-back" class="terms-notes grid gap-2.5 p-2.5 md:grid-cols-2 md:gap-x-10 md:gap-y-6 md:p-3">
-              {
-                items.map((item) => (
-                  <li class="terms-note relative flex flex-col justify-center gap-0.5 bg-(--neutral-50) px-3.5 py-1 md:gap-2">
-                    <h3 class="type-heading md:text-xl">{item.title}</h3>
-                    <p class="terms-text text-(--neutral-500)">{item.text}</p>
-                  </li>
-                ))
-              }
-            </ul>
-            <div class="terms-dim bg-black absolute inset-0"></div>
+            <div class="terms-side col-start-1 row-start-1 terms-back relative grid text-(--neutral-900)">
+              <ul aria-labelledby="terms-back" class="terms-notes grid gap-2.5 p-2.5 md:grid-cols-2 md:gap-x-10 md:gap-y-6 md:p-3">
+                {
+                  items.map((item) => (
+                    <li class="terms-note relative flex flex-col justify-center gap-0.5 bg-(--neutral-50) px-3.5 py-1 md:gap-2">
+                      <h3 class="type-heading md:text-xl">{item.title}</h3>
+                      <p class="terms-text text-(--neutral-500)">{item.text}</p>
+                    </li>
+                  ))
+                }
+              </ul>
+              <div class="terms-dim bg-black absolute inset-0"></div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="relative grid shrink-0 text-center font-mono text-primary text-xs uppercase">
-      <p class="terms-caption col-start-1 row-start-1">{sides.front.caption}</p>
-      <p id="terms-back" class="terms-caption col-start-1 row-start-1">{sides.back.caption}</p>
+      <div class="relative grid shrink-0 text-center font-mono text-primary text-xs uppercase">
+        <p class="terms-caption col-start-1 row-start-1">{sides.front.caption}</p>
+        <p id="terms-back" class="terms-caption col-start-1 row-start-1">{sides.back.caption}</p>
+      </div>
     </div>
   </div>
 </section>

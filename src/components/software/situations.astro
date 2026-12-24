@@ -16,7 +16,7 @@ const t = useTranslations(Astro.currentLocale)
 const workTitles = Object.fromEntries((await getWorks()).map((work) => [work.id, work.data.title]))
 ---
 
-<section data-situations aria-labelledby="software-situations-title" class="bg-background py-14 md:py-30">
+<section data-situations aria-labelledby="software-situations-title" class="bg-background py-(--section-space)">
   <Container class="flex flex-col gap-6 md:gap-12">
     <div class="flex flex-col gap-2.5 md:gap-4">
       {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}

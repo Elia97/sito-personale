@@ -1,5 +1,5 @@
 .stack {
-  padding-block: 4.5rem;
+  padding-block: var(--section-space);
 }
 
 .stack-layers {
@@ -55,7 +55,6 @@ html:not(.js) .stack-choices {
     display: grid;
     align-items: center;
     min-height: 90svh;
-    padding-block: 7.5rem;
   }
   .stack-layers {
     margin-top: 2.5rem;

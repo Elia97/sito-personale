@@ -1,5 +1,5 @@
 .limits {
-  padding-block: 4rem 3.5rem;
+  padding-block: var(--section-space);
   overflow: clip;
   isolation: isolate;
   &::before {
@@ -133,7 +133,6 @@ html:not(.js) {
     display: grid;
     align-items: center;
     min-height: 100svh;
-    padding-block: 6.875rem 5rem;
   }
   .limits-grid {
     gap: 7rem;

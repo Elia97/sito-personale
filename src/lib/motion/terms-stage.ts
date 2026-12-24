@@ -132,8 +132,8 @@ function runStage(parts: StageParts, signal: AbortSignal): void {
       return
     }
     const distance = root.offsetHeight - pin.offsetHeight
-    const top = window.scrollY + root.getBoundingClientRect().top + distance * SCROLL_STOP[side]
-    window.scrollTo({ top, behavior: 'smooth' })
+    const start = window.scrollY + root.getBoundingClientRect().top - Number.parseFloat(getComputedStyle(pin).top)
+    window.scrollTo({ top: start + distance * SCROLL_STOP[side], behavior: 'smooth' })
   }
 
   window.addEventListener('scroll', follow, { passive: true, signal })

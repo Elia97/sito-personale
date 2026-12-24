@@ -58,6 +58,11 @@ head).
   Nel portfolio i valori sono quelli della griglia della grafica: margine di 1.5rem, poi 2rem da
   `md`; larghezza massima pari al breakpoint raggiunto fino a `lg`, e da `xl` 77rem, cioè 1232 px,
   così a 1440 il contenuto parte a 136 px. `src/styles/container.test.ts` verifica token e utility.
+- **La distanza fra le sezioni è un token.** `--section-space` di `tokens.css` è lo spazio sopra e sotto
+  ogni sezione, 72 px e da `md` 120. Si prende con `py-(--section-space)`, o con
+  `padding-block: var(--section-space)` in un foglio di `src/styles/`; una sezione attaccata a quella
+  prima lo prende da un lato solo. Restano fuori le testate delle pagine. `src/styles/section-space.test.ts`
+  lo verifica.
 - **La tipografia di controlli, etichette e badge è un token come i colori.** `tokens.css` porta tre
   ruoli, `--control-*` per `Button`, `--label-*` per `Label` di `field/` e `--badge-*` per `Badge`,
   ciascuno con `font-family`, `font-weight`, `text-transform` e `letter-spacing`
@@ -686,8 +691,11 @@ luce passa dietro i testi: `src/styles/contrast.test.ts` li prova sul suo punto 
 
 `terms.astro` è un fondale di teatro in CSS 3D: davanti il sito del cliente, sul retro le garanzie.
 `bindTermsStage()` (`src/lib/motion/terms-stage.ts`) scrive la posa in proprietà `--*`, e il disegno
-sta tutto in `src/styles/terms.css`. Porta tre fatti:
+sta tutto in `src/styles/terms.css`. Porta quattro fatti:
 
+- lo spazio della sezione è quello comune, ma da ferma la scena ha margini suoi, `--scene-top` e
+  `--scene-foot`, misurati sullo schermo: con la misura comune, su un telefono basso, il fondale non ci
+  starebbe. Il pin compensa sopra con `top`, e sotto la sezione aggiunge ciò che manca;
 - la sezione resta ferma solo con JavaScript, senza moto ridotto e se titolo, bottoni e fondale stanno
   nello schermo. Lo decide il CSS, così la pagina ha già la sua altezza quando il browser ripristina
   lo scorrimento; lo script toglie il blocco con `data-unpinned` quando i testi non ci stanno, e lì il

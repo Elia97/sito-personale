@@ -87,6 +87,14 @@ describe('bindTermsStage, while the section is pinned', () => {
       [{ top: 0, behavior: 'smooth' }],
     ])
   })
+
+  it('stops where the section is pinned when it sticks above the screen edge', () => {
+    open()
+    pin().style.top = '-12px'
+    button('front').click()
+
+    expect(scrollTo).toHaveBeenCalledWith({ top: 12, behavior: 'smooth' })
+  })
 })
 
 describe('bindTermsStage, while the section scrolls with the page', () => {

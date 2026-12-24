@@ -1,3 +1,8 @@
+.terms {
+  --scene-top: clamp(5.25rem, 12svh, 7rem);
+  --scene-foot: clamp(1.25rem, 4svh, 2.25rem);
+}
+
 .terms-pin {
   --a: -13;
   --b: 0;
@@ -7,7 +12,6 @@
   --dim: 0;
   --foot: 1;
   --wood: #a5875f;
-  padding-block: clamp(5.25rem, 12svh, 7rem) clamp(1.25rem, 4svh, 2.25rem);
   html:not(.js) & {
     --a: 180;
     --b: 1;
@@ -19,18 +23,14 @@
 }
 
 @media (height >= 35rem) and (prefers-reduced-motion: no-preference) {
-  .js .terms:not([data-unpinned]) {
+  .js .terms-track:not([data-unpinned]) {
     height: 320svh;
     & .terms-pin {
       position: sticky;
-      top: 0;
-      height: 100svh;
+      top: calc(var(--scene-top) - var(--section-space));
+      height: calc(100svh - var(--scene-top) + var(--section-space));
     }
   }
-}
-
-.terms-title {
-  --heading-h2-font-size: clamp(1.875rem, 5vw, 3.5rem);
 }
 
 .terms-lit-front {
@@ -170,8 +170,8 @@
 }
 
 @media (width >= 48rem) {
-  .terms-pin {
-    padding-top: clamp(6.25rem, 12svh, 7rem);
+  .terms {
+    --scene-top: clamp(6.25rem, 12svh, 7rem);
   }
   .terms-back {
     border-width: 1.375rem;

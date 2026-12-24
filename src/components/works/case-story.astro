@@ -1,7 +1,7 @@
 ---
 import Container from '@/components/ui/container.astro'
+import WorkStack from '@/components/works/work-stack.astro'
 
-import { cn } from '@/lib/utils'
 import type { Work } from '@/lib/works'
 
 import { useTranslations } from '@/i18n/translate'
@@ -16,13 +16,6 @@ const story = [
   { label: t('works.problem'), text: problem },
   { label: t('works.solution'), text: solution },
 ]
-const factList = [
-  { label: t('works.facts.sector'), value: facts.sector },
-  { label: t('works.facts.roles'), value: facts.roles },
-  { label: t('works.facts.stack'), value: facts.stack },
-  { label: t('works.facts.editors'), value: facts.editors },
-].filter((fact): fact is { label: string; value: string } => fact.value !== undefined)
-const factColumns = factList.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-4'
 ---
 
 <section class="py-14 md:py-24">
@@ -68,15 +61,21 @@ const factColumns = factList.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-4'
 
     <div>
       <h2 class="sr-only">{t('works.facts')}</h2>
-      <dl class={cn('grid gap-x-6 sm:grid-cols-2', factColumns)}>
-        {
-          factList.map((fact) => (
-            <div class="flex flex-col gap-1 py-4">
-              <dt class="font-mono text-primary text-xs uppercase">{fact.label}</dt>
-              <dd class="text-base text-foreground">{fact.value}</dd>
-            </div>
-          ))
-        }
+      <dl
+        class="grid gap-x-6 text-base text-foreground sm:grid-cols-2 md:grid-cols-3 [&_dt]:font-mono [&_dt]:text-primary [&_dt]:text-xs [&_dt]:uppercase"
+      >
+        <div class="flex flex-col gap-1 py-4">
+          <dt>{t('works.facts.sector')}</dt>
+          <dd>{facts.sector}</dd>
+        </div>
+        <div class="flex flex-col gap-2 py-4">
+          <dt>{t('works.facts.stack')}</dt>
+          <dd><WorkStack stack={facts.stack} /></dd>
+        </div>
+        <div class="flex flex-col gap-1 py-4">
+          <dt>{t('works.facts.editors')}</dt>
+          <dd>{facts.editors}</dd>
+        </div>
       </dl>
     </div>
   </Container>

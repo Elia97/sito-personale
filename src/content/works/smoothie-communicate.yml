@@ -1,4 +1,6 @@
 title: Smoothie Communicate
+client: Per l’agenzia e i suoi clienti
+role: Analisi tecnica e sviluppo; il disegno è dell’agenzia
 order: 0
 kind: Siti e software
 status: in corso
@@ -20,11 +22,16 @@ results:
     label: l’agenzia aggiorna il suo blog dal pannello
 facts:
   sector: Agenzia di comunicazione, Bassano del Grappa (VI) · dal 2026
-  stack: Astro e TypeScript, su Vercel; Keystatic come pannello dei contenuti
+  stack:
+    - Astro
+    - TypeScript
+    - Tailwind CSS
+    - React
+    - Keystatic
+    - Vercel
   editors: L’agenzia, dal pannello
 sites:
   title: In ordine di uscita
-  roles: "Il disegno è dell’agenzia; analisi tecnica e sviluppo sono miei."
   items:
     - service: Software
       name: ItaJourney

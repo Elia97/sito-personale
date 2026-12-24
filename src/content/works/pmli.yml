@@ -1,4 +1,6 @@
 title: PMLI
+client: Per Monoica
+role: Analisi, disegno e sviluppo
 order: 10
 draft: true
 kind: Software
@@ -14,8 +16,12 @@ results:
     label: di stampa dall’app, per un manuale nuovo che parte da uno che c’è
 facts:
   sector: Manuali di istruzioni per l’industria · 2026
-  roles: Per Monoica. Analisi, disegno e sviluppo sono miei.
-  stack: TypeScript, su Vercel; il database su Neon
+  stack:
+    - TypeScript
+    - Astro
+    - PostgreSQL
+    - Prisma
+    - Vercel
   editors: Chi lavora sui manuali, dall’app
 contact:
   title: Un lavoro fatto a mano che si ripete?

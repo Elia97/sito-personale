@@ -1,6 +1,7 @@
 ---
 import Breadcrumb from '@/components/ui/breadcrumb/breadcrumb.astro'
 import Container from '@/components/ui/container.astro'
+import WorkCredit from '@/components/works/work-credit.astro'
 import WorkFigure from '@/components/works/work-figure.astro'
 
 import type { ListEntry } from '@/lib/seo/json-ld'
@@ -26,6 +27,7 @@ const { title, kind, status, description, caption } = work.data
       <Breadcrumb items={breadcrumb.slice(1)} />
       <p class="type-eyebrow eyebrow-size text-primary">{kind} · {status}</p>
       <h1 class="type-heading-display heading-size-display text-balance text-foreground">{title}</h1>
+      <WorkCredit {work} class="md:text-lg" />
       <p class="text-lg text-muted-foreground md:text-xl">{description}</p>
     </div>
   </Container>

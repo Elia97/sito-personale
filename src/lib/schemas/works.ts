@@ -29,6 +29,11 @@ const siteSchema = z.strictObject({
 
 export const worksSchema = z.strictObject({
   title: z.string().min(1).meta({ label: 'Nome del lavoro' }),
+  client: z.string().min(1).meta({ label: 'Per chi', hint: 'Come «Per un committente diretto»' }),
+  role: z.string().min(1).meta({
+    label: 'Il tuo ruolo, in breve',
+    hint: 'Come «Analisi e sviluppo»; se il disegno è di altri, lo dice qui',
+  }),
   order: z
     .number()
     .int()
@@ -58,19 +63,16 @@ export const worksSchema = z.strictObject({
   facts: z
     .strictObject({
       sector: z.string().min(1).meta({ label: 'Settore e anno' }),
-      roles: z.string().min(1).optional().meta({
-        label: 'Committenza e ruoli',
-        widget: 'textarea',
-        hint: 'Senza, quando i ruoli stanno sopra i siti',
-      }),
-      stack: z.string().min(1).meta({ label: 'Tecnologie' }),
+      stack: z
+        .array(z.string().min(1))
+        .min(1)
+        .meta({ label: 'Tecnologie', hint: 'Una per voce, come «Astro»: quelle che il codice del lavoro usa' }),
       editors: z.string().min(1).meta({ label: 'Chi aggiorna i contenuti' }),
     })
     .meta({ label: 'I dati' }),
   sites: z
     .strictObject({
       title: z.string().min(1).meta({ label: 'Titolo' }),
-      roles: z.string().min(1).meta({ label: 'Committenza e ruoli', hint: 'Una volta sola, sopra le schede' }),
       items: z.array(siteSchema).min(1).meta({ label: 'Le schede', hint: 'In ordine di uscita' }),
     })
     .optional()

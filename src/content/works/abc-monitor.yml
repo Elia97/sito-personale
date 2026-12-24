@@ -1,4 +1,6 @@
 title: ABC Monitor
+client: Per un committente diretto
+role: Analisi e sviluppo
 order: 20
 kind: Software
 status: in uso
@@ -15,8 +17,11 @@ results:
     label: ogni settimana da marzo 2026, senza interventi a mano
 facts:
   sector: Permessi della North Carolina · 2026
-  roles: Per un committente diretto. Analisi e sviluppo sono miei.
-  stack: Uno scraper in Docker; l’invio con le API di Gmail
+  stack:
+    - Node.js
+    - Puppeteer
+    - Docker
+    - API di Gmail
   editors: "Nessuno: a richiesta il servizio dà anche il report completo dei
     permessi attivi"
 contact:

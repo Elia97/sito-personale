@@ -9,7 +9,7 @@ interface Props {
   sites: WorkSites
 }
 
-const { title, roles, items } = Astro.props.sites
+const { title, items } = Astro.props.sites
 const t = useTranslations(Astro.currentLocale)
 ---
 
@@ -17,7 +17,6 @@ const t = useTranslations(Astro.currentLocale)
   <div class="flex flex-col gap-2.5 md:gap-3">
     <p class="type-eyebrow eyebrow-size text-primary">{t('works.sites')}</p>
     <h2 class="type-heading heading-size-h1 text-foreground">{title}</h2>
-    <p class="text-base text-muted-foreground md:text-lg">{roles}</p>
   </div>
   <ul
     class="flex gap-4 max-md:-my-1 max-md:-ml-1 max-md:snap-x max-md:snap-mandatory max-md:scroll-pl-1 max-md:overflow-x-auto max-md:overscroll-x-contain max-md:py-1 max-md:pl-1 max-md:mr-[calc(var(--container-gutter)*-1)] max-md:pr-(--container-gutter) max-md:[scrollbar-width:none] md:grid md:grid-cols-3 md:gap-6"

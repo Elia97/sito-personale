@@ -27,7 +27,7 @@ export const it = {
   'legal.privacyPolicyTitle': 'Privacy Policy',
   'legal.cookiePolicyTitle': 'Cookie Policy',
   'legal.unavailable': 'Il documento non è al momento disponibile.',
-  'legal.hostedVersion': 'Puoi consultare la versione ufficiale, sempre aggiornata, alla pagina seguente.',
+  'legal.hostedVersion': 'Il documento completo, sempre aggiornato, è su iubenda, il servizio che lo ospita.',
   'legal.openOnIubenda': 'Apri il documento su iubenda',
 
   'error.404title': 'Questa pagina non c’è',

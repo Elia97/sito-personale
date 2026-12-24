@@ -18,11 +18,10 @@ const hostedUrl = iubendaHostedUrl(kind, Astro.currentLocale)
 
 <div>
   <Heading as="h1" size="h1">{title}</Heading>
-  <p class="mt-6 font-medium text-foreground">{t('legal.unavailable')}</p>
   {
-    hostedUrl && (
+    hostedUrl ? (
       <>
-        <p class="mt-2 text-muted-foreground">{t('legal.hostedVersion')}</p>
+        <p class="mt-6 font-medium text-foreground">{t('legal.hostedVersion')}</p>
         <a
           href={hostedUrl}
           target="_blank"
@@ -32,6 +31,8 @@ const hostedUrl = iubendaHostedUrl(kind, Astro.currentLocale)
           {t('legal.openOnIubenda')}
         </a>
       </>
+    ) : (
+      <p class="mt-6 font-medium text-foreground">{t('legal.unavailable')}</p>
     )
   }
 </div>

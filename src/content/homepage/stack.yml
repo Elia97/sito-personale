@@ -1,0 +1,40 @@
+section: stack
+eyebrow: Con che cosa lavoro
+title: Dall’interfaccia al database
+kinds:
+  siti: Siti
+  ecommerce: Ecommerce
+  software: Software
+layers:
+  - name: Quello che si vede
+    technologies:
+      - name: Astro
+        kinds: [siti, ecommerce, software]
+      - name: React
+        kinds: [software]
+      - name: Tailwind CSS
+        kinds: [siti, ecommerce, software]
+  - name: Quello che lo fa funzionare
+    technologies:
+      - name: TypeScript
+        kinds: [siti, ecommerce, software]
+      - name: Hono
+        kinds: [software]
+  - name: I pagamenti
+    technologies:
+      - name: Stripe
+        kinds: [ecommerce, software]
+      - name: PayPal
+        kinds: [ecommerce]
+  - name: I dati
+    technologies:
+      - name: PostgreSQL
+        kinds: [ecommerce, software]
+      - name: Drizzle
+        kinds: [ecommerce, software]
+  - name: Dove gira
+    technologies:
+      - name: Vercel
+        kinds: [siti, ecommerce, software]
+      - name: Docker
+        kinds: [software]

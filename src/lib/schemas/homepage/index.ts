@@ -5,6 +5,7 @@ import { ctaSectionSchema } from './cta'
 import { heroSectionSchema } from './hero'
 import { layersSectionSchema } from './layers'
 import { servicesSectionSchema } from './services'
+import { stackSectionSchema } from './stack'
 import { stepsSectionSchema } from './steps'
 import { worksSectionSchema } from './works'
 
@@ -19,5 +20,6 @@ export function homepageCollectionSchema() {
     ctaSectionSchema(),
     aboutSectionSchema(),
     layersSectionSchema(),
+    stackSectionSchema(),
   ])
 }

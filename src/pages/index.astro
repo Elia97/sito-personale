@@ -4,6 +4,7 @@ import Cta from '@/components/homepage/cta.astro'
 import Hero from '@/components/homepage/hero.astro'
 import Layers from '@/components/homepage/layers.astro'
 import Services from '@/components/homepage/services.astro'
+import Stack from '@/components/homepage/stack.astro'
 import Steps from '@/components/homepage/steps.astro'
 import Works from '@/components/homepage/works.astro'
 
@@ -26,6 +27,7 @@ const content = await getHomepageSections(Astro.currentLocale)
   <Services {...content.services} />
   <Layers {...content.layers} />
   <Works {...content.works} />
+  <Stack {...content.stack} />
   <Steps {...content.steps} />
   <About {...content.about} />
   <Cta {...content.cta} />

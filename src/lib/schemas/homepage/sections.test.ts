@@ -4,6 +4,7 @@ import { aboutSectionSchema } from '@/lib/schemas/homepage/about'
 import { ctaSectionSchema } from '@/lib/schemas/homepage/cta'
 import { layersSectionSchema } from '@/lib/schemas/homepage/layers'
 import { servicesSectionSchema } from '@/lib/schemas/homepage/services'
+import { stackSectionSchema } from '@/lib/schemas/homepage/stack'
 import { stepsSectionSchema } from '@/lib/schemas/homepage/steps'
 import { worksSectionSchema } from '@/lib/schemas/homepage/works'
 
@@ -24,6 +25,12 @@ const valid = {
     astro: { choice: 'Con Astro', text: 'Testo', panel: 'Il pannello', pages: 'Le pagine' },
     link: cta,
   },
+  stack: {
+    section: 'stack',
+    title: 'Dall’interfaccia al database',
+    kinds: { siti: 'Siti', ecommerce: 'Ecommerce', software: 'Software' },
+    layers: Array(3).fill({ name: 'I dati', technologies: [{ name: 'PostgreSQL', kinds: ['ecommerce', 'software'] }] }),
+  },
   works: { section: 'works', title: 'Per chi ho lavorato', items: [{ work: 'pmli', summary: 'Breve' }] },
   steps: {
     section: 'steps',
@@ -41,6 +48,7 @@ describe('the homepage section schemas', () => {
   it.each([
     ['services', servicesSectionSchema()],
     ['layers', layersSectionSchema()],
+    ['stack', stackSectionSchema()],
     ['works', worksSectionSchema()],
     ['steps', stepsSectionSchema()],
     ['about', aboutSectionSchema()],
@@ -77,6 +85,7 @@ describe('the homepage section schemas', () => {
     for (const schema of [
       servicesSectionSchema(),
       layersSectionSchema(),
+      stackSectionSchema(),
       worksSectionSchema(),
       stepsSectionSchema(),
       aboutSectionSchema(),
@@ -100,5 +109,17 @@ describe('the layers under the site', () => {
     expect(layersSectionSchema().safeParse(pileOf(6)).success).toBe(true)
     expect(layersSectionSchema().safeParse(pileOf(7)).success).toBe(false)
     expect(layersSectionSchema().safeParse(pileOf(2)).success).toBe(false)
+  })
+})
+
+describe('the stack', () => {
+  it('reject a technology that no kind of work lights, or that names an unknown one', () => {
+    const litBy = (kinds: string[]) => ({
+      ...valid.stack,
+      layers: Array(3).fill({ name: 'I dati', technologies: [{ name: 'PostgreSQL', kinds }] }),
+    })
+    expect(stackSectionSchema().safeParse(litBy(['siti'])).success).toBe(true)
+    expect(stackSectionSchema().safeParse(litBy([])).success).toBe(false)
+    expect(stackSectionSchema().safeParse(litBy(['app'])).success).toBe(false)
   })
 })

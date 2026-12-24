@@ -1,0 +1,142 @@
+.layers {
+  overflow: clip;
+  padding-block: 4.5rem;
+}
+
+.layers-grid {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1.75rem;
+}
+
+.layers-title {
+  overflow-wrap: anywhere;
+}
+
+.layers-stage {
+  height: 27.5rem;
+  perspective: 1800px;
+}
+
+.layers-pile {
+  --sheet-new: var(--neutral-900);
+  position: absolute;
+  top: 37%;
+  left: 50%;
+  width: 22.5rem;
+  height: 15.625rem;
+  margin: -7.8125rem 0 0 -11.25rem;
+  transform: rotateX(56deg) rotateZ(-36deg);
+  transform-style: preserve-3d;
+  .dark & {
+    --sheet-new: var(--neutral-700);
+  }
+}
+
+.layers-sheet {
+  position: absolute;
+  inset: 0;
+  padding: 1rem;
+  border-radius: 0.625rem;
+  background: #fff;
+  box-shadow: -10px 14px 24px rgb(30 20 10 / 0.14);
+  color: var(--neutral-950);
+  transform: translateZ(var(--z));
+}
+
+.layers-name {
+  position: absolute;
+  bottom: 0.625rem;
+  font-size: 1.0625rem;
+  line-height: calc(20 / 17);
+}
+
+.layers-old {
+  --z: calc(35px - var(--n) * 45px);
+  background: var(--neutral-300);
+  opacity: 0;
+  transform: translate3d(var(--away), -300px) rotateZ(calc(var(--turn) * 5));
+  &:nth-child(even) {
+    background: var(--neutral-400);
+  }
+  .js [data-under="wordpress"] & {
+    opacity: 1;
+    transform: translate3d(var(--shift, 0, 0), var(--z)) rotateZ(var(--turn));
+  }
+}
+
+.layers-new {
+  background: var(--sheet, var(--sheet-new));
+  color: var(--neutral-50);
+  .js [data-under="wordpress"] & {
+    opacity: 0;
+    transform: translateZ(-340px);
+  }
+}
+
+.layers-site-title {
+  display: block;
+  overflow: hidden;
+  width: 76%;
+  max-height: 5.0625rem;
+  font-size: 1.5625rem;
+  line-height: calc(27 / 25);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.layers-pane {
+  visibility: hidden;
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.layers-says {
+  overflow-wrap: anywhere;
+  & > * {
+    grid-area: 1 / 1;
+  }
+  .js [data-under="wordpress"] & :last-child,
+  .js [data-under="astro"] & :first-child {
+    visibility: hidden;
+  }
+}
+
+html:not(.js) {
+  & :is(.layers-open, .layers-pane, .layers-choices, .layers-says :first-child) {
+    display: none;
+  }
+}
+
+/* In una regola sola Lightning CSS fonde `scale` in `transform`, e nessuna regola dopo la cambia più. */
+@media (width < 64rem) {
+  .layers-pile {
+    scale: 0.72;
+  }
+}
+
+@media (width >= 64rem) {
+  .layers {
+    display: grid;
+    align-items: center;
+    min-height: 90svh;
+    padding-block: 7.5rem;
+  }
+  .layers-grid {
+    grid-template: "head stage" auto "body stage" auto / 5fr 6fr;
+    column-gap: 4rem;
+  }
+  .layers-head {
+    grid-area: head;
+    align-self: end;
+  }
+  .layers-body {
+    grid-area: body;
+  }
+  .layers-stage {
+    grid-area: stage;
+    height: 36.25rem;
+  }
+  .layers-pile {
+    top: 39%;
+  }
+}

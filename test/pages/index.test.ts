@@ -24,6 +24,12 @@ vi.mock('@/lib/homepage', () => {
         items: [{ kind: 'Software', name: 'PMLI', proof: 'Proof', title: 'Software', text: 'Text' }],
         closing: { text: 'Closing', button: cta },
       },
+      layers: {
+        title: 'Layers',
+        wordpress: { choice: 'WordPress', text: 'Text', layers: ['Theme', 'Plugin', 'Database'] },
+        astro: { choice: 'Astro', text: 'Text', panel: 'Panel', pages: 'Pages' },
+        link: cta,
+      },
       works: { title: 'Works', items: [{ work: 'pmli' }] },
       steps: {
         title: 'Steps',

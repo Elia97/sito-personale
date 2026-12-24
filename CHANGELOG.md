@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.0](https://github.com/Elia97/sito-personale/compare/v1.5.1...v1.6.0) (2026-12-24)
+
+
+### Features
+
+* **ops:** build e funzioni su Node 26, con @astrojs/vercel 12 ([#109](https://github.com/Elia97/sito-personale/issues/109)) ([1c165c6](https://github.com/Elia97/sito-personale/commit/1c165c6f17181243ea20cd6850c3c1194cc5a915))
+
+
+### Bug Fixes
+
+* **ops:** una release con codice sotto un titolo fix(content) aspetta il via ([#107](https://github.com/Elia97/sito-personale/issues/107)) ([fb8b333](https://github.com/Elia97/sito-personale/commit/fb8b3331dc2abfab984b2d8a304101c492f49714))
+
 ## [1.5.1](https://github.com/Elia97/sito-personale/compare/v1.5.0...v1.5.1) (2026-12-24)
 
 

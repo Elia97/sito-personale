@@ -1,5 +1,5 @@
 .problems {
-  padding-block: 4rem 3rem;
+  padding-block: var(--section-space);
   overflow: clip;
   isolation: isolate;
 }
@@ -120,7 +120,6 @@ html:not(.js) :is(.problems-hint, .problems-list, .problems-board) {
 @media (width >= 64rem) {
   .problems {
     min-height: 100svh;
-    padding-block: 6.875rem 5rem;
   }
   .problems-grid {
     grid-template-columns: 5fr 6fr;

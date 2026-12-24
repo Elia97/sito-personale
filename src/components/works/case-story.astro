@@ -18,7 +18,7 @@ const story = [
 ]
 ---
 
-<section class="py-14 md:py-24">
+<section class="py-(--section-space)">
   <Container class="flex flex-col gap-10 md:gap-12">
     {
       story.map((block) => (
@@ -31,7 +31,7 @@ const story = [
   </Container>
 </section>
 
-<section class="pb-14 md:pb-24">
+<section class="pb-(--section-space)">
   <Container class="flex flex-col gap-14 md:gap-24">
     <div class="flex flex-col gap-8 md:gap-10">
       <h2 class="type-eyebrow eyebrow-size text-primary">{t('works.result')}</h2>

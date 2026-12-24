@@ -15,7 +15,7 @@ const { eyebrow, title, text, example, demo } = Astro.props
 const t = useTranslations(Astro.currentLocale)
 ---
 
-<section class="dark relative overflow-hidden bg-ink py-14 text-foreground md:py-22">
+<section class="dark relative overflow-hidden bg-ink py-(--section-space) text-foreground">
   <Container class="live-panel-layout relative grid gap-8">
     <div class="flex max-w-190 flex-col gap-3 md:gap-4">
         {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}

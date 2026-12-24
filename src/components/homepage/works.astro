@@ -19,7 +19,7 @@ const works = pickWorks(
 const summaries = Object.fromEntries(items.flatMap((item) => (item.summary ? [[item.work, item.summary]] : [])))
 ---
 
-<section class="dark relative overflow-hidden bg-ink py-18 text-foreground md:py-30">
+<section class="dark relative overflow-hidden bg-ink py-(--section-space) text-foreground">
   <Container class="relative flex flex-col gap-10 md:grid md:grid-cols-[1fr_auto] md:items-end md:gap-x-12 md:gap-y-16">
     <div class="flex flex-col gap-2.5 md:gap-3">
       {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}

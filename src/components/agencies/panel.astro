@@ -14,7 +14,7 @@ type Props = AgenciesSections['panel']
 const { eyebrow, title, text, link, image, phoneImage } = Astro.props
 ---
 
-<section class="dark relative overflow-hidden bg-ink py-18 text-foreground md:py-30">
+<section class="dark relative overflow-hidden bg-ink py-(--section-space) text-foreground">
   <Container class="panel-stage relative grid gap-10 lg:items-center lg:gap-16">
     <div class="relative z-raised flex flex-col gap-3 md:gap-4">
       {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}

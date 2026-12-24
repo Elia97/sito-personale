@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.1](https://github.com/Elia97/sito-personale/compare/v1.5.0...v1.5.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **content:** le schermate del pannello mostrano eliazarantonello.dev ([#106](https://github.com/Elia97/sito-personale/issues/106)) ([6bf8278](https://github.com/Elia97/sito-personale/commit/6bf827888a508f88eb33799148fca623114e6bf4))
+* **seo:** la home su www porta all'indirizzo senza www ([#104](https://github.com/Elia97/sito-personale/issues/104)) ([9ef7b93](https://github.com/Elia97/sito-personale/commit/9ef7b93f0ddd90b4d76828b7548f1a879e80b59f))
+
 ## [1.5.0](https://github.com/Elia97/sito-personale/compare/v1.4.2...v1.5.0) (2026-12-24)
 
 

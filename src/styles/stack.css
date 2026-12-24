@@ -1,0 +1,92 @@
+.stack {
+  padding-block: 4.5rem;
+}
+
+.stack-layers {
+  margin-top: 2rem;
+}
+
+.stack-layer {
+  display: grid;
+  gap: 0.125rem;
+  padding-block: 0.875rem;
+}
+
+.stack-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1.125rem;
+  font-size: 1.75rem;
+  line-height: calc(36 / 28);
+  letter-spacing: -0.02em;
+}
+
+.stack-technology {
+  -webkit-text-stroke: 0.045em transparent;
+  paint-order: stroke fill;
+}
+
+.stack-off {
+  display: none;
+}
+
+.js
+  :is(
+    [data-stack="siti"] .stack-technology:not([data-lit-by~="siti"]),
+    [data-stack="ecommerce"] .stack-technology:not([data-lit-by~="ecommerce"]),
+    [data-stack="software"] .stack-technology:not([data-lit-by~="software"])
+  ) {
+  color: var(--background);
+  -webkit-text-stroke-color: var(--muted-foreground);
+  & .stack-off {
+    display: inline;
+  }
+  @media (forced-colors: active) {
+    color: GrayText;
+  }
+}
+
+html:not(.js) .stack-choices {
+  display: none;
+}
+
+@media (width >= 64rem) {
+  .stack {
+    display: grid;
+    align-items: center;
+    min-height: 90svh;
+    padding-block: 7.5rem;
+  }
+  .stack-layers {
+    margin-top: 2.5rem;
+  }
+  .stack-layer {
+    grid-template-columns: 13.75rem 1fr;
+    gap: 2rem;
+    align-items: baseline;
+  }
+  .stack-technologies {
+    gap: 0.25rem 1.75rem;
+    font-size: 2.375rem;
+    line-height: calc(46 / 38);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stack-technology {
+    transition:
+      color 450ms,
+      -webkit-text-stroke-color 450ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .stack-technology {
+    -webkit-text-stroke-width: 0;
+  }
+  .stack-choices [aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

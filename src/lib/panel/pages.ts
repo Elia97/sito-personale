@@ -15,6 +15,7 @@ import Cta from '@/components/homepage/cta.astro'
 import Hero from '@/components/homepage/hero.astro'
 import Layers from '@/components/homepage/layers.astro'
 import Services from '@/components/homepage/services.astro'
+import Stack from '@/components/homepage/stack.astro'
 import Steps from '@/components/homepage/steps.astro'
 import Works from '@/components/homepage/works.astro'
 import MessageSentSteps from '@/components/message-sent/steps.astro'
@@ -42,6 +43,7 @@ import { ctaSectionSchema } from '@/lib/schemas/homepage/cta'
 import { heroSectionSchema } from '@/lib/schemas/homepage/hero'
 import { layersSectionSchema } from '@/lib/schemas/homepage/layers'
 import { servicesSectionSchema } from '@/lib/schemas/homepage/services'
+import { stackSectionSchema } from '@/lib/schemas/homepage/stack'
 import { stepsSectionSchema } from '@/lib/schemas/homepage/steps'
 import { worksSectionSchema } from '@/lib/schemas/homepage/works'
 import { livePanelSectionSchema } from '@/lib/schemas/process/live-panel'
@@ -73,6 +75,12 @@ export const pages = definePanelPages({
         file: 'src/content/homepage/works.yml',
         schema: worksSectionSchema(),
         component: Works,
+      },
+      stack: {
+        title: 'Con che cosa lavoro, anche in Per le agenzie',
+        file: 'src/content/homepage/stack.yml',
+        schema: stackSectionSchema(),
+        component: Stack,
       },
       steps: {
         title: 'Come lavoro',

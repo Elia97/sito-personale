@@ -4,11 +4,13 @@ import Contact from '@/components/agencies/contact.astro'
 import Hero from '@/components/agencies/hero.astro'
 import Panel from '@/components/agencies/panel.astro'
 import Terms from '@/components/agencies/terms.astro'
+import Stack from '@/components/homepage/stack.astro'
 import Steps from '@/components/homepage/steps.astro'
 
 import MainLayout from '@/layouts/main.astro'
 
 import { getAgenciesSections } from '@/lib/agencies'
+import { getHomepageSections } from '@/lib/homepage'
 import { buildBreadcrumbList } from '@/lib/seo/json-ld'
 
 import { localizedHref } from '@/i18n/href'
@@ -21,6 +23,7 @@ const t = useTranslations(locale)
 const title = t('page.perLeAgenzie.title')
 const description = t('page.perLeAgenzie.description')
 const content = await getAgenciesSections(locale)
+const { stack } = await getHomepageSections(locale)
 const jsonLd = [
   buildBreadcrumbList([
     { name: t('nav.home'), url: localizedHref(locale, '/') },
@@ -33,6 +36,7 @@ const jsonLd = [
   <Hero {...content.hero} />
   <Terms {...content.terms} />
   <Steps {...content.steps} />
+  <Stack {...stack} />
   <Panel {...content.panel} />
   <CaseStudy {...content.caseStudy} />
   <Contact {...content.contact} />

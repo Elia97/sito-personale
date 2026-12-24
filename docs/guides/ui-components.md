@@ -725,6 +725,18 @@ pannello di prova che riscrive titolo e testo della sezione. Lo muove `bindLayer
   Astro scrive nell'HTML. Apertura, pannello e movimento, `src/styles/layers-open.css`, li collega lo
   script come foglio a parte: non bloccano il primo disegno e non pesano sul JavaScript della home.
 
+### Lo stack a strati, nella home e per le agenzie
+
+`homepage/stack.astro` elenca le tecnologie per strato, e tre bottoni accendono quelle di un tipo di lavoro.
+
+- **Il contenuto è uno solo**, `src/content/homepage/stack.yml`: `per-le-agenzie.astro` rende la stessa sezione
+  leggendola dalla home, e nel pannello si cambia da lì.
+- **Che cosa è acceso lo decide il CSS**: `bindStack()` scrive soltanto il tipo scelto in `data-stack`, e
+  `src/styles/stack.css` lo confronta con `data-lit-by` di ogni tecnologia. Un tipo nuovo in
+  `WORK_CATEGORIES` vuole la sua riga in quel foglio, e un test la chiede.
+- **Una tecnologia spenta non si riconosce solo dal colore**: restano i contorni delle lettere, e chi usa un
+  lettore di schermo sente «spenta» dopo il nome. Senza JavaScript sono tutte accese e i bottoni non ci sono.
+
 ### Le due interazioni di «Da WordPress ad Astro»
 
 - **Il filo** è `wordpress/limits.astro`: scelta una richiesta, `bindLimits()` calcola il percorso dai

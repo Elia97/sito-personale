@@ -1,0 +1,60 @@
+---
+import Container from '@/components/ui/container.astro'
+
+import type { HomepageSections } from '@/lib/homepage'
+import { WORK_CATEGORIES, type WorkCategory } from '@/lib/schemas/works'
+
+import { useTranslations } from '@/i18n/translate'
+
+import '@/styles/stack.css'
+
+type Props = HomepageSections['stack']
+
+const { eyebrow, title, kinds, layers } = Astro.props
+const t = useTranslations(Astro.currentLocale)
+const lit: WorkCategory = 'software'
+---
+
+<section data-stack={lit} aria-labelledby="stack-title" class="stack bg-background text-foreground">
+  <Container>
+    {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
+    <h2 id="stack-title" class="mt-2.5 type-heading heading-size-h2 text-balance md:mt-3">{title}</h2>
+    <div role="group" aria-label={t('stack.choices')} class="stack-choices mt-7 flex rounded-full bg-secondary p-1 md:inline-flex">
+      {
+        WORK_CATEGORIES.map((kind) => (
+          <button
+            type="button"
+            data-stack-choose={kind}
+            aria-pressed={kind === lit ? 'true' : 'false'}
+            class="focus-ring type-control h-11 flex-1 cursor-pointer whitespace-nowrap rounded-full px-3.5 transition-colors aria-pressed:bg-foreground aria-pressed:text-background md:px-6"
+          >
+            {kinds[kind]}
+          </button>
+        ))
+      }
+    </div>
+    <ul class="stack-layers">
+      {
+        layers.map((layer) => (
+          <li class="stack-layer">
+            <p class="text-muted-foreground">{layer.name}</p>
+            <ul class="stack-technologies type-heading">
+              {layer.technologies.map((technology) => (
+                <li class="stack-technology" data-lit-by={technology.kinds.join(' ')}>
+                  {technology.name}
+                  <span class="stack-off sr-only">({t('stack.off')})</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>
+
+<script>
+  import { bindStack } from '@/lib/motion/stack'
+
+  bindStack()
+</script>

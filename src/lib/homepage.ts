@@ -15,5 +15,6 @@ export async function getHomepageSections(locale?: string): Promise<HomepageSect
     cta: pick('cta'),
     about: pick('about'),
     layers: pick('layers'),
+    stack: pick('stack'),
   }
 }

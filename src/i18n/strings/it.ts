@@ -170,6 +170,8 @@ export const it = {
   'layers.typed': 'Cambia solo sul tuo schermo.',
   'layers.saved': 'Messo da parte: sul sito non si vede ancora.',
   'layers.published': 'Sul tuo sito andrebbe online dopo i controlli. Qui è una prova: chiudi, e torna com’era.',
+  'stack.choices': 'Accendi le tecnologie per tipo di lavoro',
+  'stack.off': 'spenta',
   'page.daWordpressAdAstro.title': 'Da WordPress ad Astro, con il suo pannello',
   'page.daWordpressAdAstro.description':
     'Rifaccio il tuo sito WordPress in Astro: testi e foto li cambi ancora tu, da un pannello con l’anteprima. Il sito di oggi resta online fino al cambio.',

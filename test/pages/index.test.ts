@@ -31,6 +31,11 @@ vi.mock('@/lib/homepage', () => {
         link: cta,
       },
       works: { title: 'Works', items: [{ work: 'pmli' }] },
+      stack: {
+        title: 'Stack',
+        kinds: { siti: 'Sites', ecommerce: 'Shops', software: 'Software' },
+        layers: [{ name: 'Layer', technologies: [{ name: 'React', kinds: ['software'] }] }],
+      },
       steps: {
         title: 'Steps',
         items: [

@@ -10,9 +10,9 @@
   },
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www\\.eliazarantonello\\.dev" }],
-      "destination": "https://eliazarantonello.dev/:path*",
+      "destination": "https://eliazarantonello.dev/$1",
       "permanent": true
     },
     { "source": "/lavori/pannello", "destination": "/da-wordpress-ad-astro", "permanent": true },

@@ -127,7 +127,6 @@ export const it = {
   'works.result': 'Il risultato',
   'works.facts': 'I dati',
   'works.facts.sector': 'Settore e anno',
-  'works.facts.roles': 'Committenza e ruoli',
   'works.facts.stack': 'Tecnologie',
   'works.facts.editors': 'Chi aggiorna i contenuti',
   'works.contactCta': 'Scrivimi di un lavoro come questo',

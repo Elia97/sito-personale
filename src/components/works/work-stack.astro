@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+import Badge from '@/components/ui/badge.astro'
+
+import { cn } from '@/lib/utils'
+
+interface Props extends HTMLAttributes<'ul'> {
+  stack: readonly string[]
+}
+
+const { stack, class: className, ...rest } = Astro.props
+---
+
+<ul class={cn('flex flex-wrap gap-2', className)} data-work-stack {...rest}>
+  {
+    stack.map((technology) => (
+      <li class="flex">
+        <Badge variant="outline">{technology}</Badge>
+      </li>
+    ))
+  }
+</ul>

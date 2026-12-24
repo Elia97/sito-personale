@@ -11,7 +11,10 @@ function fakeWork(id: string, data: Partial<Work['data']> = {}): Work {
       kind: 'Software',
       status: 'in uso',
       categories: ['software'],
+      client: 'Client',
+      role: 'Role',
       summary: `La frase di ${id}`,
+      facts: { stack: ['Astro'] },
       ...data,
     },
   } as unknown as Work

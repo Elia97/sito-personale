@@ -1,4 +1,6 @@
 title: Buondy
+client: Per il team di Buondy
+role: Analisi e sviluppo; i wireframe dell’ospite sono di Alice
 order: 30
 draft: true
 kind: Software
@@ -13,8 +15,13 @@ results:
     label: in cui l’ospite trova e prenota le esperienze
 facts:
   sector: Turismo ed esperienze del territorio · 2026
-  roles: Per il team di Buondy. I wireframe dell’ospite sono di Alice; analisi e sviluppo sono miei.
-  stack: "TypeScript: l’API in Hono con Drizzle, il back office in React, il marketplace in Astro"
+  stack:
+    - TypeScript
+    - Hono
+    - PostgreSQL
+    - Drizzle
+    - React
+    - Astro
   editors: Strutture e fornitori, dal back office
 contact:
   title: Un gestionale con più persone che lo usano?

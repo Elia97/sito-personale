@@ -5,7 +5,7 @@ allowBuilds:
   sharp: true
 minimumReleaseAgeExclude:
   - '@astrojs/vercel@11.0.1'
-  - '@elia97/officina@0.22.1 || 0.24.0 || 0.25.1 || 0.26.1'
+  - '@elia97/officina@0.22.1 || 0.24.0 || 0.25.1 || 0.26.1 || 0.26.4'
   - '@elia97/pannello@0.3.0 || 0.3.1 || 0.3.2 || 0.4.2'
 
 # TODO: togliere ogni override quando il pacchetto che lo tira dentro pubblica una release che

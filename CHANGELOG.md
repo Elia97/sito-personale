@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/Elia97/sito-personale/compare/v1.4.2...v1.5.0) (2026-12-24)
+
+
+### Features
+
+* **seo:** gli indirizzi del vecchio portfolio portano alle pagine nuove ([#99](https://github.com/Elia97/sito-personale/issues/99)) ([a1ff6c5](https://github.com/Elia97/sito-personale/commit/a1ff6c5f0cc6f288d32a5f00b50a8b2aa484b11e))
+
 ## [1.4.2](https://github.com/Elia97/sito-personale/compare/v1.4.1...v1.4.2) (2026-12-24)
 
 

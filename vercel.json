@@ -15,7 +15,13 @@
       "destination": "https://eliazarantonello.dev/:path*",
       "permanent": true
     },
-    { "source": "/lavori/pannello", "destination": "/da-wordpress-ad-astro", "permanent": true }
+    { "source": "/lavori/pannello", "destination": "/da-wordpress-ad-astro", "permanent": true },
+    { "source": "/chi-sono", "destination": "/", "permanent": true },
+    { "source": "/progetti/:path*", "destination": "/lavori", "permanent": true },
+    { "source": "/en", "destination": "/", "permanent": true },
+    { "source": "/en/about", "destination": "/", "permanent": true },
+    { "source": "/en/projects/:path*", "destination": "/lavori", "permanent": true },
+    { "source": "/en/contact", "destination": "/contatti", "permanent": true }
   ],
   "rewrites": [
     {

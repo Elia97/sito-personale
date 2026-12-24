@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.4.1](https://github.com/Elia97/sito-personale/compare/v1.4.0...v1.4.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **content:** l'immagine di ABC Monitor è l'email che il servizio manda ([#93](https://github.com/Elia97/sito-personale/issues/93)) ([f2860c8](https://github.com/Elia97/sito-personale/commit/f2860c89156b0c615fabb02150341d82e4e41e45))
+* **content:** le pagine legali dicono che il documento è su iubenda ([#94](https://github.com/Elia97/sito-personale/issues/94)) ([6f3cda3](https://github.com/Elia97/sito-personale/commit/6f3cda3b3c5c5899474057dfb1f5672e96780f2a))
+* **ui:** le sezioni di tutto il sito hanno la stessa distanza ([#91](https://github.com/Elia97/sito-personale/issues/91)) ([6ca7f4f](https://github.com/Elia97/sito-personale/commit/6ca7f4fe3c693c545a7e9deefdd4b8032a3b5474))
+
 ## [1.4.0](https://github.com/Elia97/sito-personale/compare/v1.3.0...v1.4.0) (2026-12-24)
 
 

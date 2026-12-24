@@ -11,23 +11,29 @@ const { eyebrow, title, body, image } = Astro.props
 
 <section class="bg-background py-(--section-space)">
   <Container class="flex flex-col gap-8 md:flex-row md:items-start md:gap-12">
-    <div class="aspect-[4/5] w-40 overflow-hidden rounded-md bg-secondary md:w-100">
-      {
-        image && (
+    {
+      image && (
+        <div class="aspect-[4/5] w-40 overflow-hidden rounded-md bg-secondary md:w-72 lg:w-100">
           <PanelImage
             src={image.src}
             alt={image.alt}
             widths={[320, 800]}
-            sizes="(min-width: 768px) 400px, 160px"
+            sizes="(min-width: 1024px) 400px, (min-width: 768px) 288px, 160px"
             class="size-full object-cover"
           />
-        )
-      }
-    </div>
-    <div class="flex max-w-150 flex-col gap-2.5 md:flex-1 md:gap-4">
-      {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
-      <h2 class="type-heading heading-size-h1 text-foreground">{title}</h2>
-      <p class="text-base text-muted-foreground md:text-lg">{body}</p>
+        </div>
+      )
+    }
+    <div class:list={['flex flex-col', image ? 'max-w-150 gap-2.5 md:flex-1 md:gap-4' : 'max-w-225 gap-6 md:gap-8']}>
+      <div class="flex flex-col gap-2.5 md:gap-3">
+        {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
+        <h2
+          class:list={['type-heading text-balance text-foreground', image ? 'heading-size-h1' : 'heading-size-h2']}
+        >
+          {title}
+        </h2>
+      </div>
+      <p class="max-w-170 text-pretty text-base text-muted-foreground md:text-lg">{body}</p>
     </div>
   </Container>
 </section>

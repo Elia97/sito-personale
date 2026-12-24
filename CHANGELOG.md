@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.4.0](https://github.com/Elia97/sito-personale/compare/v1.3.0...v1.4.0) (2026-12-24)
+
+
+### Features
+
+* **content:** lo stack a strati, nella home e per le agenzie ([#86](https://github.com/Elia97/sito-personale/issues/86)) ([ec7ca77](https://github.com/Elia97/sito-personale/commit/ec7ca7751dcbd6cfeaa7a810979079d1cd407af9))
+* **content:** nella home il pannello esce dagli strati del sito ([#83](https://github.com/Elia97/sito-personale/issues/83)) ([7156706](https://github.com/Elia97/sito-personale/commit/7156706ffb7cfd4d3a9e62450f0aafdbf9c4667e))
+* **content:** per chi, ruolo e tecnologie su ogni lavoro ([#85](https://github.com/Elia97/sito-personale/issues/85)) ([0ae2d54](https://github.com/Elia97/sito-personale/commit/0ae2d542489dc21c08a09ec496c189f8e107dd82))
+
 ## [1.3.0](https://github.com/Elia97/sito-personale/compare/v1.2.2...v1.3.0) (2026-12-23)
 
 

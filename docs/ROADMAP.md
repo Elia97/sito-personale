@@ -31,7 +31,7 @@
 |---|---|:-:|:-:|---|
 | 1 | Fondamenta | 1 | 0,5 | 🟢 **done** — [milestone #1](https://github.com/Elia97/sito-personale/milestone/1), issue #3–#9 |
 | 2 | Le pagine della grafica approvata | 1 | 5,5 | 🟢 **done** — [milestone #2](https://github.com/Elia97/sito-personale/milestone/2), issue #24–#32 e #36 |
-| 3 | Che cosa si mostra prima di pubblicare | 1 | 1,5 | 🟡 seeded — [milestone #3](https://github.com/Elia97/sito-personale/milestone/3), issue #72–#76 |
+| 3 | Che cosa si mostra prima di pubblicare | 1 | 1,5 | 🟢 **done** — [milestone #3](https://github.com/Elia97/sito-personale/milestone/3), issue #72–#76 |
 | | **TOTALE** | | **7,5** | |
 
 <!-- Legenda: 🔲 planned (non ancora seminata) · 🟡 seeded (issue aperte su GitHub) · 🟢 done (Milestone GitHub chiusa) -->

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { aboutSectionSchema } from '@/lib/schemas/homepage/about'
 import { ctaSectionSchema } from '@/lib/schemas/homepage/cta'
+import { layersSectionSchema } from '@/lib/schemas/homepage/layers'
 import { servicesSectionSchema } from '@/lib/schemas/homepage/services'
 import { stepsSectionSchema } from '@/lib/schemas/homepage/steps'
 import { worksSectionSchema } from '@/lib/schemas/homepage/works'
@@ -15,6 +16,13 @@ const valid = {
     title: 'Tre tipi di lavoro',
     items: [{ ...service, image: { src: '/lavori/pmli.webp', alt: 'La schermata' }, link: cta }, service],
     closing: { text: 'Non trovi il tuo?', button: cta },
+  },
+  layers: {
+    section: 'layers',
+    title: 'Lascia WordPress, non l’autonomia.',
+    wordpress: { choice: 'Con WordPress', text: 'Testo', layers: ['Tema', 'Plugin', 'Database'] },
+    astro: { choice: 'Con Astro', text: 'Testo', panel: 'Il pannello', pages: 'Le pagine' },
+    link: cta,
   },
   works: { section: 'works', title: 'Per chi ho lavorato', items: [{ work: 'pmli', summary: 'Breve' }] },
   steps: {
@@ -32,6 +40,7 @@ const valid = {
 describe('the homepage section schemas', () => {
   it.each([
     ['services', servicesSectionSchema()],
+    ['layers', layersSectionSchema()],
     ['works', worksSectionSchema()],
     ['steps', stepsSectionSchema()],
     ['about', aboutSectionSchema()],
@@ -67,6 +76,7 @@ describe('the homepage section schemas', () => {
   it('label every editable field for the content panel', () => {
     for (const schema of [
       servicesSectionSchema(),
+      layersSectionSchema(),
       worksSectionSchema(),
       stepsSectionSchema(),
       aboutSectionSchema(),
@@ -77,5 +87,18 @@ describe('the homepage section schemas', () => {
         .map(([key]) => key)
       expect(unlabelled).toEqual([])
     }
+  })
+})
+
+describe('the layers under the site', () => {
+  it('keep the pile of WordPress between three and six layers, the poses the sheet has', () => {
+    const { wordpress } = valid.layers
+    const pileOf = (count: number) => ({
+      ...valid.layers,
+      wordpress: { ...wordpress, layers: Array(count).fill('Plugin') },
+    })
+    expect(layersSectionSchema().safeParse(pileOf(6)).success).toBe(true)
+    expect(layersSectionSchema().safeParse(pileOf(7)).success).toBe(false)
+    expect(layersSectionSchema().safeParse(pileOf(2)).success).toBe(false)
   })
 })

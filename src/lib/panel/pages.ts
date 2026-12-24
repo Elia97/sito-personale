@@ -13,6 +13,7 @@ import ContactDetails from '@/components/contact/contact-details.astro'
 import About from '@/components/homepage/about.astro'
 import Cta from '@/components/homepage/cta.astro'
 import Hero from '@/components/homepage/hero.astro'
+import Layers from '@/components/homepage/layers.astro'
 import Services from '@/components/homepage/services.astro'
 import Steps from '@/components/homepage/steps.astro'
 import Works from '@/components/homepage/works.astro'
@@ -39,6 +40,7 @@ import { emailSectionSchema } from '@/lib/schemas/contact-page/email'
 import { aboutSectionSchema } from '@/lib/schemas/homepage/about'
 import { ctaSectionSchema } from '@/lib/schemas/homepage/cta'
 import { heroSectionSchema } from '@/lib/schemas/homepage/hero'
+import { layersSectionSchema } from '@/lib/schemas/homepage/layers'
 import { servicesSectionSchema } from '@/lib/schemas/homepage/services'
 import { stepsSectionSchema } from '@/lib/schemas/homepage/steps'
 import { worksSectionSchema } from '@/lib/schemas/homepage/works'
@@ -59,6 +61,12 @@ export const pages = definePanelPages({
         file: 'src/content/homepage/services.yml',
         schema: servicesSectionSchema(),
         component: Services,
+      },
+      layers: {
+        title: 'Il pannello',
+        file: 'src/content/homepage/layers.yml',
+        schema: layersSectionSchema(),
+        component: Layers,
       },
       works: {
         title: 'Lavori',

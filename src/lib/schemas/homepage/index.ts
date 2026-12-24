@@ -3,6 +3,7 @@ import { z } from 'astro/zod'
 import { aboutSectionSchema } from './about'
 import { ctaSectionSchema } from './cta'
 import { heroSectionSchema } from './hero'
+import { layersSectionSchema } from './layers'
 import { servicesSectionSchema } from './services'
 import { stepsSectionSchema } from './steps'
 import { worksSectionSchema } from './works'
@@ -17,5 +18,6 @@ export function homepageCollectionSchema() {
     stepsSectionSchema(),
     ctaSectionSchema(),
     aboutSectionSchema(),
+    layersSectionSchema(),
   ])
 }

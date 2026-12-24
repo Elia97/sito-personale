@@ -1,0 +1,134 @@
+---
+import Button from '@/components/ui/button.astro'
+import Container from '@/components/ui/container.astro'
+
+import type { HomepageSections } from '@/lib/homepage'
+import { LAYERS_TEXT_MAX, LAYERS_TITLE_MAX } from '@/lib/schemas/homepage/layers'
+
+import { ctaHref } from '@/i18n/href'
+import { useTranslations } from '@/i18n/translate'
+
+import '@/styles/layers.css'
+
+type Props = HomepageSections['layers']
+
+const { eyebrow, title, wordpress, astro, link } = Astro.props
+const t = useTranslations(Astro.currentLocale)
+const poses = [
+  '--turn: 2deg; --away: 320px, 160px',
+  '--turn: -2deg; --away: -320px, 0px',
+  '--turn: 3deg; --shift: -12px, 0px; --away: 240px, -200px',
+  '--turn: -1deg; --shift: 0px, -4px; --away: -200px, -220px',
+  '--turn: 3deg; --shift: 10px, 0px; --away: 300px, 60px',
+  '--turn: -3deg; --away: -260px, 120px',
+]
+---
+
+<section data-layers data-under="wordpress" aria-labelledby="layers-title" class="layers bg-background text-foreground">
+  <Container class="layers-grid grid">
+    <div class="layers-head">
+      {eyebrow && <p class="layers-eyebrow type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
+      <h2
+        id="layers-title"
+        data-layers-write="title"
+        data-field-label={t('layers.titleField')}
+        class="layers-title relative mt-2.5 type-heading heading-size-h1 text-balance md:mt-3"
+        >{title}</h2
+      >
+    </div>
+
+    <div class="layers-stage relative">
+      <div class="layers-pile" aria-hidden="true">
+        {
+          wordpress.layers.map((name, index) => (
+            <div class="layers-sheet layers-old" style={`--n: ${String(index)}; --delay: ${String((index + 1) * 45)}ms; ${poses[index] ?? ''}`}>
+              <span class="layers-name type-heading">{name}</span>
+            </div>
+          ))
+        }
+        <div class="layers-sheet layers-new" style="--z: -60px; --delay: 225ms">
+          <span class="layers-name type-heading">{astro.pages}</span>
+        </div>
+        <div class="layers-sheet layers-new layers-new-panel" style="--z: 15px; --delay: 135ms; --sheet: var(--brand-500)">
+          <span class="layers-name type-heading">{astro.panel}</span>
+        </div>
+        <div class="layers-sheet layers-site" style="--z: 90px">
+          <strong data-layers-write="title" class="layers-site-title type-heading">{title}</strong>
+          <svg width="263" height="72" class="mt-3">
+            <rect y="7" width="263" height="9" rx="4" fill="var(--neutral-200)"></rect>
+            <rect y="23" width="151" height="9" rx="4" fill="var(--neutral-200)"></rect>
+            <rect y="50" width="78" height="22" rx="11" fill="var(--brand-900)"></rect>
+          </svg>
+          <svg width="122" height="84" class="absolute right-4 bottom-4">
+            <rect width="122" height="84" rx="4" fill="var(--brand-300)"></rect>
+          </svg>
+        </div>
+      </div>
+
+      <button type="button" data-layers-open aria-expanded="false" aria-controls="layers-pane" class="layers-open group focus-ring absolute inset-0 grid cursor-pointer items-end justify-items-center rounded-xl">
+        <span class="type-control rounded-full bg-foreground px-5 py-2.5 text-background text-sm transition-colors group-hover:bg-brand group-hover:text-brand-foreground">{t('layers.open')}</span>
+      </button>
+
+      <form id="layers-pane" data-layers-pane aria-label={t('layers.pane')} inert class="layers-pane">
+        <div class="layers-pane-bar">
+          <p>{t('nav.home')} / <strong>{eyebrow ?? t('layers.pane')}</strong></p>
+          <button type="button" data-layers-close>{t('layers.close')}</button>
+        </div>
+        <div class="layers-fields grid">
+          <label>
+            {t('layers.titleField')}
+            <input type="text" autocomplete="off" maxlength={LAYERS_TITLE_MAX} data-layers-input="title" />
+          </label>
+          <label>
+            {t('layers.textField')}
+            <textarea rows="3" maxlength={LAYERS_TEXT_MAX} data-layers-input="text"></textarea>
+          </label>
+        </div>
+        <div class="layers-pane-foot">
+          <button type="submit" data-layers-save aria-disabled="true">{t('layers.save')}</button>
+          <button type="button" data-layers-publish aria-disabled="true">{t('layers.publish')}</button>
+          <p
+            data-layers-status
+            data-opened={t('layers.opened')}
+            data-typed={t('layers.typed')}
+            data-saved={t('layers.saved')}
+            data-published={t('layers.published')}
+            aria-live="polite"
+          >
+          </p>
+        </div>
+      </form>
+    </div>
+
+    <div class="layers-body flex flex-col items-start">
+      <div role="group" aria-label={t('layers.choices')} class="layers-choices flex w-full rounded-full bg-secondary p-1 md:w-auto">
+        <button type="button" data-layers-choose="wordpress" aria-pressed="true" class="focus-ring type-control h-11 flex-1 cursor-pointer whitespace-nowrap rounded-full px-3.5 transition-colors aria-pressed:bg-foreground aria-pressed:text-background md:px-6">
+          {wordpress.choice}
+        </button>
+        <button type="button" data-layers-choose="astro" aria-pressed="false" class="focus-ring type-control h-11 flex-1 cursor-pointer whitespace-nowrap rounded-full px-3.5 transition-colors aria-pressed:bg-foreground aria-pressed:text-background md:px-6">
+          {astro.choice}
+        </button>
+      </div>
+      <div class="layers-says mt-5 mb-7 grid max-w-130 text-lg text-muted-foreground">
+        <p>{wordpress.text}</p>
+        <p data-layers-write="text">{astro.text}</p>
+      </div>
+      <Button
+        as="a"
+        href={ctaHref(Astro.currentLocale, link.url)}
+        size="lg"
+        shape="pill"
+        data-magnetic
+        class="w-full md:w-auto"
+      >
+        <span data-magnetic-label class="inline-block">{link.label}</span>
+      </Button>
+    </div>
+  </Container>
+</section>
+
+<script>
+  import { bindLayers } from '@/lib/motion/layers'
+
+  bindLayers()
+</script>

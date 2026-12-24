@@ -2,6 +2,7 @@
 import About from '@/components/homepage/about.astro'
 import Cta from '@/components/homepage/cta.astro'
 import Hero from '@/components/homepage/hero.astro'
+import Layers from '@/components/homepage/layers.astro'
 import Services from '@/components/homepage/services.astro'
 import Steps from '@/components/homepage/steps.astro'
 import Works from '@/components/homepage/works.astro'
@@ -23,6 +24,7 @@ const content = await getHomepageSections(Astro.currentLocale)
 <MainLayout curtain={t('nav.home')} title={SITE.name} description={t('site.description')} jsonLd={[buildPerson(), buildWebSite()]}>
   <Hero {...content.hero} />
   <Services {...content.services} />
+  <Layers {...content.layers} />
   <Works {...content.works} />
   <Steps {...content.steps} />
   <About {...content.about} />

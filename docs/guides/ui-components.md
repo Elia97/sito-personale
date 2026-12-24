@@ -709,6 +709,22 @@ compongono nel disegno della frase scelta. Porta tre fatti:
 - ogni risposta porta anche la sua frase, nascosta con JavaScript: senza, l'elenco e i pezzi non ci
   sono, e si leggono le quattro frasi con la loro risposta.
 
+### Il pannello che esce dagli strati, nella home
+
+`homepage/layers.astro` mostra che cosa c'è sotto un sito, con WordPress e con Astro, e da lì apre un
+pannello di prova che riscrive titolo e testo della sezione. Lo muove `bindLayers()`.
+
+- **Lo stato di partenza lo decide il CSS**: con `html.js` la pila è quella di WordPress già al primo
+  disegno, senza JavaScript è quella di Astro e i comandi non ci sono.
+- **Quello che si scrive resta sullo schermo di chi scrive**: finisce in `textContent`, senza richieste e
+  senza salvare niente. Chiudi, Esc e un cambio di pila rimettono i testi del contenuto.
+- **Salva e Pubblica usano `aria-disabled`**, non `disabled`: un bottone che si spegne sotto il fuoco lo
+  perderebbe. Il pannello chiuso è `inert`, e lo è il bottone che lo apre finché è aperto.
+- **Gli strati di WordPress sono al massimo sei**, quante sono le pose scritte nel componente.
+- **Nella pagina c'è solo la pila ferma**, `src/styles/layers.css`: con `home.css` resta sotto i 4 KB che
+  Astro scrive nell'HTML. Apertura, pannello e movimento, `src/styles/layers-open.css`, li collega lo
+  script come foglio a parte: non bloccano il primo disegno e non pesano sul JavaScript della home.
+
 ### Le due interazioni di «Da WordPress ad Astro»
 
 - **Il filo** è `wordpress/limits.astro`: scelta una richiesta, `bindLimits()` calcola il percorso dai

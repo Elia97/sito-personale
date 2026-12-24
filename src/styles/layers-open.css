@@ -1,0 +1,196 @@
+.layers-title {
+  border-radius: 2px;
+  outline: 2px solid transparent;
+  outline-offset: 0.5rem;
+  &::before {
+    content: attr(data-field-label);
+    position: absolute;
+    top: -2.0625rem;
+    left: -0.625rem;
+    padding-inline: 0.625rem;
+    background: var(--brand-500);
+    color: var(--neutral-50);
+    font: 500 0.8125rem / 1.5rem var(--font-sans);
+    letter-spacing: normal;
+    opacity: 0;
+  }
+  [data-open] & {
+    outline-color: var(--brand-500);
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+[data-open] :is(.layers-eyebrow, .layers-open, .layers-new-panel) {
+  opacity: 0;
+}
+
+[data-open] .layers-pile {
+  opacity: 0.16;
+  translate: 0 2.5rem;
+  scale: 0.68;
+}
+
+.layers:not([data-open]):has(.layers-open:hover) .layers-site {
+  --z: 112px;
+}
+
+@media (width < 64rem) {
+  [data-open] .layers-stage {
+    height: 29.375rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .layers-title {
+    outline-offset: 0.75rem;
+    &::before {
+      top: -2.25rem;
+      left: -0.875rem;
+    }
+  }
+  [data-open] .layers-pile {
+    scale: 0.94;
+  }
+}
+
+.layers-pane {
+  --pane-ink: #18181b;
+  --pane-line: #e4e4e7;
+  visibility: visible;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow:
+    0 30px 70px -20px rgb(60 30 10 / 0.35),
+    0 0 0 1px rgb(0 0 0 / 0.06);
+  color: var(--pane-ink);
+  color-scheme: light;
+  .layers:not([data-open]) & {
+    visibility: hidden;
+    opacity: 0;
+    background: var(--brand-500);
+    transform: translateY(20px) rotateX(56deg) rotateZ(-36deg) scale(0.62);
+    & > * {
+      opacity: 0;
+    }
+  }
+  & button {
+    height: 2.75rem;
+    padding-inline: 1.125rem;
+    border-radius: 0.625rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    &[aria-disabled="true"] {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+  & :focus-visible {
+    outline: 2px solid var(--pane-ink);
+    outline-offset: 2px;
+  }
+}
+
+.layers-pane-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.5rem 0.25rem 1.5rem;
+  border-bottom: 1px solid var(--pane-line);
+  font-size: 0.875rem;
+}
+
+.layers-fields {
+  gap: 1.125rem;
+  padding: 1.5rem;
+  & label {
+    display: grid;
+    gap: 0.5rem;
+    font-weight: 500;
+    font-size: 0.9375rem;
+  }
+  & :is(input, textarea) {
+    width: 100%;
+    padding: 0.6875rem 0.75rem;
+    border: 1px solid #8e8e96;
+    border-radius: 0.625rem;
+    background: #fff;
+    font-weight: 400;
+    font-size: 1rem;
+    resize: none;
+  }
+}
+
+.layers-pane-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4.875rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--pane-line);
+  background: #fafafa;
+  & button {
+    border: 1px solid var(--pane-ink);
+  }
+  & [data-layers-save] {
+    background: var(--pane-ink);
+    color: #fff;
+  }
+  & p {
+    flex: 1 1 12rem;
+    color: #52525b;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .layers-title,
+  .layers-title::before,
+  .layers-eyebrow,
+  .layers-open {
+    transition:
+      opacity 300ms,
+      outline-color 300ms;
+  }
+  .layers-stage {
+    transition: height var(--duration-slower) var(--ease-emphasized);
+  }
+  .layers-pile {
+    transition:
+      opacity 500ms,
+      translate 900ms var(--ease-emphasized),
+      scale 900ms var(--ease-emphasized);
+  }
+  .layers-sheet {
+    transition:
+      transform 900ms var(--ease-emphasized) var(--delay, 0ms),
+      opacity 500ms var(--delay, 0ms);
+  }
+  [data-open] .layers-new-panel {
+    transition: opacity 100ms;
+  }
+  .layers-pane {
+    transition:
+      transform 900ms var(--ease-emphasized),
+      opacity 200ms,
+      background-color 500ms 250ms;
+    & > * {
+      transition: opacity 400ms 500ms;
+    }
+    .layers:not([data-open]) & {
+      transition:
+        transform 900ms var(--ease-emphasized),
+        opacity 250ms,
+        background-color 500ms 100ms,
+        visibility 0s 900ms;
+      & > * {
+        transition: opacity 250ms;
+      }
+    }
+  }
+}

@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.7.0](https://github.com/Elia97/sito-personale/compare/v1.6.0...v1.7.0) (2026-12-25)
+
+
+### Features
+
+* **ui:** la lista dei lavori sta solo nella pagina Lavori, non nella home ([#112](https://github.com/Elia97/sito-personale/issues/112)) ([e3da265](https://github.com/Elia97/sito-personale/commit/e3da265ab3cb134555c7200aba4d7e6a1857c9b2))
+
+
+### Bug Fixes
+
+* **ui:** fra due sezioni con lo stesso sfondo il vuoto non è più doppio ([#114](https://github.com/Elia97/sito-personale/issues/114)) ([1b3448a](https://github.com/Elia97/sito-personale/commit/1b3448ace4bcae1d4e862589e3416bc916b4eeb5))
+
 ## [1.6.0](https://github.com/Elia97/sito-personale/compare/v1.5.1...v1.6.0) (2026-12-24)
 
 

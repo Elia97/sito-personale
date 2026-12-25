@@ -12,7 +12,7 @@ const { title, subtitle, action, secondaryAction } = Astro.props
 const href = (url: string) => ctaHref(Astro.currentLocale, url)
 ---
 
-<section class="dark relative overflow-hidden bg-ink py-(--section-space) text-foreground">
+<section class="dark relative overflow-hidden bg-ink section-space text-foreground">
   <Container class="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
     <div class="flex max-w-160 flex-col gap-3">
       <h2 class="type-heading heading-size-h1 text-foreground">{title}</h2>

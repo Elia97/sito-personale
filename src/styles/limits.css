@@ -1,5 +1,4 @@
 .limits {
-  padding-block: var(--section-space);
   overflow: clip;
   isolation: isolate;
   &::before {

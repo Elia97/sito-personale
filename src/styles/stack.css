@@ -1,7 +1,3 @@
-.stack {
-  padding-block: var(--section-space);
-}
-
 .stack-layers {
   margin-top: 2rem;
 }
@@ -10,6 +6,9 @@
   display: grid;
   gap: 0.125rem;
   padding-block: 0.875rem;
+  &:last-child {
+    padding-bottom: 0;
+  }
 }
 
 .stack-technologies {
@@ -51,11 +50,6 @@ html:not(.js) .stack-choices {
 }
 
 @media (width >= 64rem) {
-  .stack {
-    display: grid;
-    align-items: center;
-    min-height: 90svh;
-  }
   .stack-layers {
     margin-top: 2.5rem;
   }

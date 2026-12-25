@@ -20,7 +20,7 @@ const items = Astro.props.items.map((item) => ({
 const href = (url: string) => ctaHref(Astro.currentLocale, url)
 ---
 
-<section class="bg-background py-(--section-space)" data-site-gallery>
+<section class="bg-background section-space" data-site-gallery>
   <Container class="flex flex-col gap-8 md:gap-14">
     <div class="flex flex-col gap-2.5 md:gap-3">
       {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}

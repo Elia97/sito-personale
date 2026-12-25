@@ -58,11 +58,13 @@ head).
   Nel portfolio i valori sono quelli della griglia della grafica: margine di 1.5rem, poi 2rem da
   `md`; larghezza massima pari al breakpoint raggiunto fino a `lg`, e da `xl` 77rem, cioè 1232 px,
   così a 1440 il contenuto parte a 136 px. `src/styles/container.test.ts` verifica token e utility.
-- **La distanza fra le sezioni è un token.** `--section-space` di `tokens.css` è lo spazio sopra e sotto
-  ogni sezione, 72 px e da `md` 120. Si prende con `py-(--section-space)`, o con
-  `padding-block: var(--section-space)` in un foglio di `src/styles/`; una sezione attaccata a quella
-  prima lo prende da un lato solo. Restano fuori le testate delle pagine. `src/styles/section-space.test.ts`
-  lo verifica.
+- **La distanza fra le sezioni sta in due token.** `--section-space` di `tokens.css` è lo spazio sopra e
+  sotto ogni sezione, 72 px e da `md` 120; `--section-gap` è il vuoto intero fra due sezioni con lo stesso
+  sfondo, 96 px e da `md` 160, perché lì il bordo non si vede e i due spazi si sommerebbero. Una sezione
+  prende la misura con la utility `section-space`, e una regola di `globals.css` accorcia lo spazio sopra
+  quando quella prima ha lo stesso sfondo: scure sono le sezioni con la classe `dark`. Dopo la testata, che
+  è la prima sezione della pagina, lo spazio resta intero. Una sezione attaccata a quella prima prende solo
+  `pb-(--section-space)`. `src/styles/section-space.test.ts` lo verifica.
 - **La tipografia di controlli, etichette e badge è un token come i colori.** `tokens.css` porta tre
   ruoli, `--control-*` per `Button`, `--label-*` per `Label` di `field/` e `--badge-*` per `Badge`,
   ciascuno con `font-family`, `font-weight`, `text-transform` e `letter-spacing`

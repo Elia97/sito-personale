@@ -22,6 +22,11 @@
   max-width: var(--container-max-width);
 }
 
+@utility section-space {
+  padding-top: var(--section-top, var(--section-space));
+  padding-bottom: var(--section-space);
+}
+
 @utility scale-press {
   scale: 0.99;
 }
@@ -130,6 +135,14 @@
   }
   body {
     @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  /* La prima sezione è la testata. Astro lascia lo script di un componente dov'è scritto, anche fra due sezioni. */
+  section:not(:first-child, .dark) + section:not(.dark),
+  section:not(:first-child, .dark) + script + section:not(.dark),
+  section.dark:not(:first-child) + section.dark,
+  section.dark:not(:first-child) + script + section.dark {
+    --section-top: calc(var(--section-gap) - var(--section-space));
   }
 
   /* `data-scroll-locked` lo gira lib/overlay/scroll-lock.ts. */

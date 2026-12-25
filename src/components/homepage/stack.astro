@@ -15,10 +15,10 @@ const t = useTranslations(Astro.currentLocale)
 const lit: WorkCategory = 'software'
 ---
 
-<section data-stack={lit} aria-labelledby="stack-title" class="stack bg-background text-foreground">
+<section data-stack={lit} aria-labelledby="stack-title" class="section-space bg-background text-foreground">
   <Container>
     {eyebrow && <p class="type-eyebrow eyebrow-size text-primary">{eyebrow}</p>}
-    <h2 id="stack-title" class="mt-2.5 type-heading heading-size-h2 text-balance md:mt-3">{title}</h2>
+    <h2 id="stack-title" class="mt-2.5 type-heading heading-size-h1 text-balance md:mt-3">{title}</h2>
     <div role="group" aria-label={t('stack.choices')} class="stack-choices mt-7 flex rounded-full bg-secondary p-1 md:inline-flex">
       {
         WORK_CATEGORIES.map((kind) => (

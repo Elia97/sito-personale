@@ -10,7 +10,6 @@ export async function getHomepageSections(locale?: string): Promise<HomepageSect
   return {
     hero: pick('hero'),
     services: pick('services'),
-    works: pick('works'),
     steps: pick('steps'),
     cta: pick('cta'),
     about: pick('about'),

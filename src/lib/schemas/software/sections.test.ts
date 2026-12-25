@@ -4,6 +4,7 @@ import { agenciesHeroSectionSchema } from '@/lib/schemas/agencies/hero'
 import { softwareCollectionSchema } from '@/lib/schemas/software'
 import { featuresSectionSchema } from '@/lib/schemas/software/features'
 import { situationsSectionSchema } from '@/lib/schemas/software/situations'
+import { worksSectionSchema } from '@/lib/schemas/software/works'
 
 const situations = {
   section: 'situations',
@@ -25,7 +26,16 @@ const features = {
   ],
 }
 
+const works = { section: 'works', title: 'Software già al lavoro', items: [{ work: 'abc-monitor', summary: 'Breve' }] }
+
 describe('the software section schemas', () => {
+  it('accept well-formed works, label them for the content panel and reject an unknown key', () => {
+    expect(worksSectionSchema().safeParse(works).success).toBe(true)
+    expect(worksSectionSchema().safeParse({ ...works, subtitile: 'typo' }).success).toBe(false)
+    const { section: _section, ...editable } = worksSectionSchema().shape
+    expect(Object.values(editable).map((field) => field.meta()?.label)).toEqual(['Occhiello', 'Titolo', 'I lavori'])
+  })
+
   it('accept well-formed situations and reject a work that does not exist', () => {
     expect(situationsSectionSchema().safeParse(situations).success).toBe(true)
     const items = [situations.items[0], { ...situations.items[1], work: 'abc-monitors' }]

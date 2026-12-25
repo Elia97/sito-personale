@@ -1,7 +1,7 @@
 import { imageSchema } from '@elia97/pannello'
 import { z } from 'astro/zod'
 
-import { ctaSchema } from '../common'
+import { ctaSchema, workSlugSchema } from '../common'
 
 const serviceSchema = z.strictObject({
   image: imageSchema().optional().meta({
@@ -20,6 +20,10 @@ const serviceSchema = z.strictObject({
     .meta({ label: 'La prova', hint: 'Come «Il caso ABC Monitor»; senza, la riga non si vede' }),
   title: z.string().min(1).meta({ label: 'Titolo' }),
   text: z.string().min(1).meta({ label: 'Testo', widget: 'textarea' }),
+  work: workSlugSchema.optional().meta({
+    label: 'Il caso con i siti',
+    hint: 'I nomi dei siti di quel caso si leggono sotto il testo; senza, la riga non si vede',
+  }),
   link: ctaSchema.optional().meta({ label: 'Collegamento', hint: 'Al caso o alla pagina del servizio' }),
 })
 
@@ -33,6 +37,7 @@ export function servicesSectionSchema() {
       .strictObject({
         text: z.string().min(1).meta({ label: 'Testo', widget: 'textarea' }),
         button: ctaSchema.meta({ label: 'Pulsante' }),
+        link: ctaSchema.optional().meta({ label: 'Collegamento accanto al pulsante' }),
       })
       .meta({ label: 'La riga in fondo' }),
   })

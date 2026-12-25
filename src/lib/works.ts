@@ -34,6 +34,10 @@ export function workBreadcrumb(work: Work, locale: string | undefined): ListEntr
   ]
 }
 
+export function siteNames(work: Work): string | undefined {
+  return work.data.sites?.items.map((site) => site.name.replaceAll(' ', '\u00a0')).join(' · ')
+}
+
 export function siteHost(url: string): string {
   return new URL(url).hostname.replace(/^www\./, '')
 }

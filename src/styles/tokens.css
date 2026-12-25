@@ -40,6 +40,7 @@
   --radius: 0.375rem;
 
   --section-space: 4.5rem;
+  --section-gap: 6rem;
   --container-gutter: 1.5rem;
   --container-max-width: none;
   @variant sm {
@@ -47,6 +48,7 @@
   }
   @variant md {
     --section-space: 7.5rem;
+    --section-gap: 10rem;
     --container-gutter: 2rem;
     --container-max-width: var(--breakpoint-md);
   }

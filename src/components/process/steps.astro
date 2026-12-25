@@ -13,7 +13,7 @@ const { title, items } = Astro.props
 
 <section data-steps-track aria-labelledby="process-steps-title" class="process-steps bg-background">
   <div data-steps-pin class="process-steps-pin">
-    <Container class="w-full py-(--section-space)">
+    <Container class="w-full section-space">
       <h2 id="process-steps-title" class="sr-only">{title}</h2>
       <Steps id="process-steps" {items} scroll />
     </Container>

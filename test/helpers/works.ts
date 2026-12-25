@@ -1,6 +1,6 @@
 import type { Work } from '@/lib/works'
 
-function fakeWork(id: string, data: Partial<Work['data']> = {}): Work {
+export function fakeWork(id: string, data: Partial<Work['data']> = {}): Work {
   return {
     id,
     collection: 'works',
@@ -19,5 +19,3 @@ function fakeWork(id: string, data: Partial<Work['data']> = {}): Work {
     },
   } as unknown as Work
 }
-
-export const HOME_WORKS = [fakeWork('pmli', { title: 'PMLI' })]

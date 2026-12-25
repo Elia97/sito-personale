@@ -6,7 +6,6 @@ import { layersSectionSchema } from '@/lib/schemas/homepage/layers'
 import { servicesSectionSchema } from '@/lib/schemas/homepage/services'
 import { stackSectionSchema } from '@/lib/schemas/homepage/stack'
 import { stepsSectionSchema } from '@/lib/schemas/homepage/steps'
-import { worksSectionSchema } from '@/lib/schemas/homepage/works'
 
 const cta = { label: 'Scrivimi', url: '/contatti' }
 const service = { kind: 'Software', name: 'PMLI', proof: 'Il caso PMLI', title: 'Gestionali', text: 'Testo' }
@@ -31,7 +30,6 @@ const valid = {
     kinds: { siti: 'Siti', ecommerce: 'Ecommerce', software: 'Software' },
     layers: Array(3).fill({ name: 'I dati', technologies: [{ name: 'PostgreSQL', kinds: ['ecommerce', 'software'] }] }),
   },
-  works: { section: 'works', title: 'Per chi ho lavorato', items: [{ work: 'pmli', summary: 'Breve' }] },
   steps: {
     section: 'steps',
     title: 'Prima capisco, poi stimo',
@@ -49,7 +47,6 @@ describe('the homepage section schemas', () => {
     ['services', servicesSectionSchema()],
     ['layers', layersSectionSchema()],
     ['stack', stackSectionSchema()],
-    ['works', worksSectionSchema()],
     ['steps', stepsSectionSchema()],
     ['about', aboutSectionSchema()],
     ['cta', ctaSectionSchema()],
@@ -65,6 +62,12 @@ describe('the homepage section schemas', () => {
   it('accept a service without a proof, when no published work shows it', () => {
     const { proof: _, ...unproven } = service
     expect(servicesSectionSchema().safeParse({ ...valid.services, items: [unproven] }).success).toBe(true)
+  })
+
+  it('accept a service that names the sites of a work, and reject a work that does not exist', () => {
+    const naming = (work: string) => ({ ...valid.services, items: [{ ...service, work }] })
+    expect(servicesSectionSchema().safeParse(naming('smoothie-communicate')).success).toBe(true)
+    expect(servicesSectionSchema().safeParse(naming('smoothie')).success).toBe(false)
   })
 
   it('accept at most three services', () => {
@@ -86,7 +89,6 @@ describe('the homepage section schemas', () => {
       servicesSectionSchema(),
       layersSectionSchema(),
       stackSectionSchema(),
-      worksSectionSchema(),
       stepsSectionSchema(),
       aboutSectionSchema(),
       ctaSectionSchema(),

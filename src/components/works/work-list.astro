@@ -6,25 +6,24 @@ import WorkCredit from '@/components/works/work-credit.astro'
 import WorkFigure from '@/components/works/work-figure.astro'
 import WorkStack from '@/components/works/work-stack.astro'
 
-import type { Work } from '@/lib/works'
+import { siteNames, type Work } from '@/lib/works'
 
 import { localizedHref } from '@/i18n/href'
 import { useTranslations } from '@/i18n/translate'
 
 interface Props {
   works: readonly Work[]
-  headingLevel?: 'h2' | 'h3'
-  summaries?: Readonly<Record<string, string>>
 }
 
-const { works, headingLevel: Heading = 'h2', summaries = {} } = Astro.props
+const { works } = Astro.props
 const t = useTranslations(Astro.currentLocale)
 ---
 
 <ul data-work-list class="flex flex-col gap-10 md:gap-0">
   {
     works.map((work, index) => {
-      const { title, kind, status, summary, categories, facts, sites } = work.data
+      const { title, kind, status, summary, categories, facts } = work.data
+      const sites = siteNames(work)
       const panelId = `work-${work.id}-panel`
       const open = index === 0
       return (
@@ -67,7 +66,7 @@ const t = useTranslations(Astro.currentLocale)
               <span class="hidden work-open:inline">{` · ${status}`}</span>
             </p>
 
-            <Heading class="type-heading-minor text-3xl/9 text-foreground md:col-start-1 md:row-start-2 work-open:type-heading work-open:heading-size-h1 work-open:lg:col-start-2 work-open:lg:row-start-3">
+            <h2 class="type-heading-minor text-3xl/9 text-foreground md:col-start-1 md:row-start-2 work-open:type-heading work-open:heading-size-h1 work-open:lg:col-start-2 work-open:lg:row-start-3">
               <button
                 type="button"
                 data-work-toggle
@@ -87,15 +86,15 @@ const t = useTranslations(Astro.currentLocale)
                   </span>
                 </span>
               </button>
-            </Heading>
+            </h2>
 
             <WorkCredit {work} class="md:col-start-1 md:row-start-3 work-open:lg:col-start-2 work-open:lg:row-start-4" />
 
             <div class="flex flex-col gap-1.5 text-muted-foreground text-sm md:col-start-2 md:row-span-3 md:row-start-1 md:text-base work-open:gap-4 work-open:text-base work-open:lg:col-start-2 work-open:lg:row-span-1 work-open:lg:row-start-5 work-open:lg:text-lg/7">
-              <p>{summaries[work.id] ?? summary}</p>
+              <p>{summary}</p>
               {sites && (
                 <p data-work-sites class="text-foreground text-sm">
-                  {sites.items.map((site) => site.name.replaceAll(' ', '\u00a0')).join(' · ')}
+                  {sites}
                 </p>
               )}
               <WorkStack stack={facts.stack} aria-label={t('works.facts.stack')} class="hidden work-open:flex" />

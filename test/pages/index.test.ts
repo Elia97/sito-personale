@@ -1,6 +1,5 @@
 import { renderToFragment } from '@test/container'
 import { SECOND_LOCALE_DESCRIPTION, twoLocaleManifest } from '@test/helpers/second-locale'
-import { HOME_WORKS } from '@test/helpers/works'
 import { describe, expect, it, vi } from 'vitest'
 
 import Homepage from '@/pages/index.astro'
@@ -10,10 +9,6 @@ vi.mock('@/i18n/ui', async (importOriginal) => {
   const { withSecondLocaleDictionary } = await import('@test/helpers/second-locale')
   return withSecondLocaleDictionary(await importOriginal())
 })
-vi.mock('@/lib/works', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/lib/works')>()),
-  getWorks: async () => HOME_WORKS,
-}))
 vi.mock('@/lib/homepage', () => {
   const cta = { label: 'Write', url: '/contatti' }
   return {
@@ -30,7 +25,6 @@ vi.mock('@/lib/homepage', () => {
         astro: { choice: 'Astro', text: 'Text', panel: 'Panel', pages: 'Pages' },
         link: cta,
       },
-      works: { title: 'Works', items: [{ work: 'pmli' }] },
       stack: {
         title: 'Stack',
         kinds: { siti: 'Sites', ecommerce: 'Shops', software: 'Software' },

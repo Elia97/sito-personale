@@ -10,6 +10,7 @@ items:
     proof: Il caso Smoothie Communicate
     title: Siti vetrina e aziendali
     text: Un sito completo e veloce, con un pannello da cui aggiorni testi e immagini da solo. Presenta l’azienda o un prodotto e porta richieste di contatto, anche con un catalogo.
+    work: smoothie-communicate
     link:
       label: Vedi i siti
       url: /lavori/smoothie-communicate
@@ -33,3 +34,6 @@ closing:
   button:
     label: Scrivimi
     url: /contatti
+  link:
+    label: Tutti i lavori
+    url: /lavori

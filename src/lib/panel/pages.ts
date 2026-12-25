@@ -17,7 +17,6 @@ import Layers from '@/components/homepage/layers.astro'
 import Services from '@/components/homepage/services.astro'
 import Stack from '@/components/homepage/stack.astro'
 import Steps from '@/components/homepage/steps.astro'
-import Works from '@/components/homepage/works.astro'
 import MessageSentSteps from '@/components/message-sent/steps.astro'
 import ProcessHero from '@/components/process/hero.astro'
 import LivePanel from '@/components/process/live-panel.astro'
@@ -45,10 +44,10 @@ import { layersSectionSchema } from '@/lib/schemas/homepage/layers'
 import { servicesSectionSchema } from '@/lib/schemas/homepage/services'
 import { stackSectionSchema } from '@/lib/schemas/homepage/stack'
 import { stepsSectionSchema } from '@/lib/schemas/homepage/steps'
-import { worksSectionSchema } from '@/lib/schemas/homepage/works'
 import { livePanelSectionSchema } from '@/lib/schemas/process/live-panel'
 import { featuresSectionSchema } from '@/lib/schemas/software/features'
 import { situationsSectionSchema } from '@/lib/schemas/software/situations'
+import { worksSectionSchema } from '@/lib/schemas/software/works'
 import { changesSectionSchema } from '@/lib/schemas/wordpress/changes'
 import { limitsSectionSchema } from '@/lib/schemas/wordpress/limits'
 import { proofSectionSchema } from '@/lib/schemas/wordpress/proof'
@@ -69,12 +68,6 @@ export const pages = definePanelPages({
         file: 'src/content/homepage/layers.yml',
         schema: layersSectionSchema(),
         component: Layers,
-      },
-      works: {
-        title: 'Lavori',
-        file: 'src/content/homepage/works.yml',
-        schema: worksSectionSchema(),
-        component: Works,
       },
       stack: {
         title: 'Con che cosa lavoro, anche in Per le agenzie',

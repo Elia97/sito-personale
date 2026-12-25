@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.1](https://github.com/Elia97/sito-personale/compare/v1.7.0...v1.7.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **ui:** la lavagna dei termini è un po' più piccola ([#116](https://github.com/Elia97/sito-personale/issues/116)) ([166bfe0](https://github.com/Elia97/sito-personale/commit/166bfe027eec891b8427fe3994e7febb4fe3b396))
+
 ## [1.7.0](https://github.com/Elia97/sito-personale/compare/v1.6.0...v1.7.0) (2026-12-25)
 
 

@@ -693,7 +693,7 @@ luce passa dietro i testi: `src/styles/contrast.test.ts` li prova sul suo punto 
 
 `terms.astro` è un fondale di teatro in CSS 3D: davanti il sito del cliente, sul retro le garanzie.
 `bindTermsStage()` (`src/lib/motion/terms-stage.ts`) scrive la posa in proprietà `--*`, e il disegno
-sta tutto in `src/styles/terms.css`. Porta quattro fatti:
+sta tutto in `src/styles/terms.css`, con il retro in `src/styles/terms-back.css`. Porta quattro fatti:
 
 - lo spazio della sezione è quello comune, ma da ferma la scena ha margini suoi, `--scene-top` e
   `--scene-foot`, misurati sullo schermo: con la misura comune, su un telefono basso, il fondale non ci

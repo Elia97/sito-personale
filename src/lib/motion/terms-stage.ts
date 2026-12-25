@@ -12,7 +12,7 @@ interface StagePose {
 type Side = 'front' | 'back'
 
 const SIDE_PROGRESS: Readonly<Record<Side, number>> = { front: 0, back: 1 }
-// Il lato dietro sta oltre l’ultima garanzia di src/styles/terms.css, intera a --p 0,81.
+// Il lato dietro sta oltre l’ultima garanzia di src/styles/terms-back.css, intera a --p 0,81.
 const SCROLL_STOP: Readonly<Record<Side, number>> = { front: 0, back: 0.88 }
 const FRONT_ANGLE = -13
 const TURN_ANGLE = 204
@@ -29,7 +29,7 @@ const turnAt = (progress: number): number => smoothstep((progress - 0.16) / 0.42
 
 export const sideAt = (progress: number): Side => (turnAt(progress) > 0.5 ? 'back' : 'front')
 
-/** I nomi sono le proprietà `--*` che legge src/styles/terms.css. */
+/** I nomi sono le proprietà `--*` che leggono terms.css e terms-back.css in src/styles/. */
 export function stageVars({ progress, x, y }: StagePose): Record<string, number> {
   const turn = turnAt(progress)
   const angle = FRONT_ANGLE + turn * TURN_ANGLE

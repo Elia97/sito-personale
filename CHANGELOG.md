@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.2](https://github.com/Elia97/sito-personale/compare/v1.7.1...v1.7.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* **ops:** una release dei contenuti con la CI già verde si unisce subito ([#119](https://github.com/Elia97/sito-personale/issues/119)) ([4ca21e4](https://github.com/Elia97/sito-personale/commit/4ca21e46f295e4749118db2b3179d46d1d0cf0ca))
+
 ## [1.7.1](https://github.com/Elia97/sito-personale/compare/v1.7.0...v1.7.1) (2026-12-25)
 
 

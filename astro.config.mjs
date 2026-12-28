@@ -128,6 +128,7 @@ export default defineConfig({
       }),
       // @elia97/pannello le legge da process.env, non da astro:env.
       PANEL_SESSION_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
+      PANEL_CONNECTOR_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
       PANEL_ALLOWED_EMAILS: envField.string({ context: 'server', access: 'secret', optional: true }),
       PANEL_EMAIL_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
       CLOUDINARY_URL: envField.string({ context: 'server', access: 'secret', optional: true }),

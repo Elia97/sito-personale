@@ -256,6 +256,7 @@ loro significato sta nel suo README.
 | Che cosa accende | Variabili |
 |---|---|
 | l'accesso con il link via email | `PANEL_SESSION_SECRET` (`openssl rand -base64 32`), `PANEL_ALLOWED_EMAILS`, `PANEL_EMAIL_FROM`, più `BREVO_API_KEY` del form di contatto |
+| il connettore per Claude, oltre alle variabili dell'accesso | `PANEL_CONNECTOR_SECRET` (`openssl rand -base64 32`), diverso da `PANEL_SESSION_SECRET`: senza, le sue rotte rispondono 404 |
 | il caricamento delle foto | `CLOUDINARY_URL`, dall'account Cloudinary del committente |
 | il salvataggio fuori da `astro dev` | `PANEL_GITHUB_APP_ID`, `PANEL_GITHUB_INSTALLATION_ID`, `PANEL_GITHUB_PRIVATE_KEY` (o `PANEL_GITHUB_PRIVATE_KEY_PATH` in locale), `PANEL_GITHUB_REPO`; `PANEL_BASE_BRANCH` e `PANEL_CONTENT_BRANCH` solo se diversi da `main` e `content/pannello` |
 
@@ -273,7 +274,9 @@ dall'account che possiede la repo:
    dell'installazione è `PANEL_GITHUB_INSTALLATION_ID`, l'*App ID* della pagina della App è
    `PANEL_GITHUB_APP_ID`.
 5. Le variabili su Vercel, in produzione e nelle preview, come **Plain**, e in `.env.example` i
-   loro nomi (`deploy-ops.md` § Variabili d'ambiente).
+   loro nomi (`deploy-ops.md` § Variabili d'ambiente). `PANEL_CONNECTOR_SECRET` va soltanto in
+   produzione, perché il connettore risponde all'indirizzo di `site`, e prima del deploy che lo
+   accende: Vercel dà una variabile nuova solo ai deploy successivi.
 
 Pubblica apre una PR dal ramo dei contenuti con l'unione automatica, e la rifiuta se il ruleset di
 `main` non chiede il controllo `ci`: è la regola che `scripts/bootstrap-github.sh` scrive, insieme

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/Elia97/sito-personale/compare/v1.7.3...v1.8.0) (2026-12-28)
+
+
+### Features
+
+* **panel:** il pannello passa alla 0.13.0, con il connettore per Claude ([#126](https://github.com/Elia97/sito-personale/issues/126)) ([e3356a8](https://github.com/Elia97/sito-personale/commit/e3356a8721cd54fa9640fda1602915371cb21c9d))
+
 ## [1.7.3](https://github.com/Elia97/sito-personale/compare/v1.7.2...v1.7.3) (2026-12-28)
 
 

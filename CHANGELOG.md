@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.1](https://github.com/Elia97/sito-personale/compare/v1.8.0...v1.8.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **content:** contenuti aggiornati dal pannello ([#128](https://github.com/Elia97/sito-personale/issues/128)) ([bb65013](https://github.com/Elia97/sito-personale/commit/bb65013c76236c6345e1b0739158cee9b00f3deb))
+
 ## [1.8.0](https://github.com/Elia97/sito-personale/compare/v1.7.3...v1.8.0) (2026-12-28)
 
 

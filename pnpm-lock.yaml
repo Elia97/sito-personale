@@ -22,8 +22,8 @@ importers:
         specifier: ^12.0.3
         version: 12.0.3(astro@7.5.1(@types/node@26.6.12)(@vercel/functions@3.11.3(ws@8.22.0))(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(supports-color@7.2.0)(ws@8.22.0)
       '@elia97/pannello':
-        specifier: ^0.4.2
-        version: 0.4.2(astro@7.5.1(@types/node@26.6.12)(@vercel/functions@3.11.3(ws@8.22.0))(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^0.12.1
+        version: 0.12.1(astro@7.5.1(@types/node@26.6.12)(@vercel/functions@3.11.3(ws@8.22.0))(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@lucide/astro':
         specifier: ^1.91.0
         version: 1.91.0(astro@7.5.1(@types/node@26.6.12)(@vercel/functions@3.11.3(ws@8.22.0))(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -478,8 +478,8 @@ packages:
       sharp:
         optional: true
 
-  '@elia97/pannello@0.4.2':
-    resolution: {integrity: sha512-btnGHlRMaWoBHOs7T14PPWpGG2W1H7v23FTt2ub9BKWL2DAWjFG633HHih3bC1aQbLag6HIpPu1kUQJjMf87BQ==}
+  '@elia97/pannello@0.12.1':
+    resolution: {integrity: sha512-+/IEwrv9lLRF50ssef/WQkSNheA2gNgEW90mBGORhvigDkC9917MZIlUUeCAL2q1GND5hsUQ3nu5+9U9dCplVA==}
     engines: {node: '>=24.0.0'}
     peerDependencies:
       astro: '>=7.0.0 <8.0.0'
@@ -3893,7 +3893,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@elia97/pannello@0.4.2(astro@7.5.1(@types/node@26.6.12)(@vercel/functions@3.11.3(ws@8.22.0))(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@elia97/pannello@0.12.1(astro@7.5.1(@types/node@26.6.12)(@vercel/functions@3.11.3(ws@8.22.0))(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       astro: 7.5.1(@types/node@26.6.12)(@vercel/functions@3.11.3(ws@8.22.0))(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       marked: 18.4.2

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.3](https://github.com/Elia97/sito-personale/compare/v1.7.2...v1.7.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **panel:** il pannello dei contenuti passa alla 0.12.1 ([#123](https://github.com/Elia97/sito-personale/issues/123)) ([e306fd6](https://github.com/Elia97/sito-personale/commit/e306fd6cbf5a0f1a125a44fabd28b5a2cfc9d042))
+
 ## [1.7.2](https://github.com/Elia97/sito-personale/compare/v1.7.1...v1.7.2) (2026-12-26)
 
 

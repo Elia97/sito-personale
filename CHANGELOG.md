@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.8.4](https://github.com/Elia97/sito-personale/compare/v1.8.3...v1.8.4) (2027-01-01)
+
+
+### Bug Fixes
+
+* **content:** la risposta automatica non dice più di aver letto il messaggio ([#139](https://github.com/Elia97/sito-personale/issues/139)) ([488f713](https://github.com/Elia97/sito-personale/commit/488f71306a0a45576557719c37bf9cd3972d0969))
+* **content:** le schermate del pannello mostrano la home nuova ([#141](https://github.com/Elia97/sito-personale/issues/141)) ([3791442](https://github.com/Elia97/sito-personale/commit/3791442c50b1d6b8fd197f10957754c7e587a16e))
+
 ## [1.8.3](https://github.com/Elia97/sito-personale/compare/v1.8.2...v1.8.3) (2027-01-01)
 
 

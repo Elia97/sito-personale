@@ -5,7 +5,7 @@ items:
   - title: Ti chiedo quello che manca
     text: Se mi serve qualcosa per capire il lavoro, te lo chiedo nella risposta.
   - title: Ti mando la stima
-    text: 'A giornate e scritta, prima di cominciare: sai quanto costa prima di decidere.'
+    text: 'Scritta, con le giornate e il costo, prima di cominciare. Poi decidi.'
 button:
   label: Intanto guarda i lavori
   url: /lavori

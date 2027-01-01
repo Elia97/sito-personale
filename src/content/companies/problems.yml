@@ -20,7 +20,7 @@ items:
     drawing: gestionale
     title: Un gestionale
     text: 'Un programma fatto per come lavori: i dati stanno in un posto solo, e i passaggi che si ripetono li fa lui.'
-    proof: 'ABC Monitor: i permessi nuovi arrivano da soli, ogni settimana per email.'
+    proof: 'ABC Monitor: i possibili clienti nuovi arrivano per email, ogni settimana.'
     linkLabel: Software su misura
     url: /software-su-misura
   - phrase: Qualcosa non va, ma non sappiamo che cosa ci serve.

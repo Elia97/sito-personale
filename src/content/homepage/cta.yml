@@ -1,6 +1,7 @@
 section: cta
-title: Hai un progetto da costruire?
-subtitle: 'Scrivimi: ti rispondo entro un giorno lavorativo.'
+title: Che cosa vorresti cambiare del tuo sito?
+subtitle: 'Scrivimelo con parole tue, anche se non sai da dove partire. Ti
+  rispondo entro un giorno lavorativo.'
 action:
   label: Scrivimi
   url: /contatti

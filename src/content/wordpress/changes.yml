@@ -1,10 +1,16 @@
 section: changes
 eyebrow: Che cosa cambia per te
-title: Per aggiornare il sito devi solo scrivere
+title: Entri, scrivi, pubblichi
 items:
   - title: Entri con un link
-    text: Ti arriva via email, e non c’è una password da ricordare.
+    text: "Ti arriva via email: nessuna password da ricordare."
   - title: Scrivi e vedi
-    text: Ogni sezione è un modulo, con l’anteprima accanto mentre scrivi.
+    text: Trovi solo quello che puoi cambiare, e la pagina accanto cambia mentre
+      scrivi.
   - title: Salvi, poi pubblichi
-    text: Salva mette da parte le modifiche. Pubblica le porta online, dopo i controlli.
+    text: Puoi salvare e tornarci domani. Il sito cambia solo dopo che premi
+      Pubblica.
+  - title: La pagina si apre subito
+    text: WordPress di solito la prepara quando qualcuno la apre, come un piatto
+      cucinato all’ordine. Qui è già in tavola. Lo strumento che lo fa si chiama
+      Astro.

@@ -8,8 +8,6 @@ items:
   - title: Porto contenuti e indirizzi
     text: Testi e foto passano nel sito nuovo. Gli indirizzi delle pagine restano, o
       rimandano a quelli nuovi.
-  - title: Lo provi
+  - title: Lo provi, poi si cambia
     text: Vedi il sito nuovo su un indirizzo di prova, e provi il pannello con i
-      tuoi testi.
-  - title: Il cambio
-    text: Il dominio passa al sito nuovo quando lo decidi tu.
+      tuoi testi. Il dominio passa al sito nuovo quando lo decidi tu.

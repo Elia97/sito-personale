@@ -3,9 +3,10 @@ eyebrow: Come lavoro
 title: Prima capisco il lavoro, poi lo stimo
 items:
   - title: Mi scrivi
-    text: Il tipo di lavoro, i tempi e due righe sul problema.
+    text: Che cosa ti serve e per quando. Bastano due righe.
   - title: Capisco il lavoro e ti mando la stima
-    text: 'Ti faccio le domande che servono, poi ti mando una stima a giornate, scritta: sai quanto costa prima di decidere.'
+    text: 'Ti faccio le domande che servono. Poi ti arriva una stima scritta, con le
+      giornate e il costo, e decidi.'
   - title: Disegno, sviluppo e consegno
     text: Vedi il lavoro mentre cresce, fino alla messa online.
 button:

@@ -5,18 +5,18 @@ order: 20
 kind: Software
 status: in uso
 categories: [ software ]
-summary: I permessi nuovi di un portale pubblico, ogni settimana per email.
-description: Un servizio che controlla da solo i permessi ABC della North Carolina.
-problem: I permessi nuovi stavano su un portale pubblico e andavano cercati a
-  mano, ogni settimana.
-solution: Un servizio che confronta i permessi con quelli della settimana prima,
-  trova i nuovi, i modificati e i rimossi, e manda un’email con i contatti
-  nuovi.
+summary: I nomi dei possibili clienti nuovi, ogni settimana per email.
+description: Trova possibili clienti per chi vende vino italiano negli Stati Uniti.
+problem: In North Carolina chi può vendere alcolici sta in un registro pubblico.
+  I nomi nuovi sono possibili clienti, ma andavano cercati a mano, ogni
+  settimana.
+solution: Un programma legge il registro ogni settimana, lo confronta con quello
+  della settimana prima e manda per email i nomi nuovi, con i contatti.
 results:
   - value: 1 email
     label: ogni settimana da marzo 2026, senza interventi a mano
 facts:
-  sector: Permessi della North Carolina · 2026
+  sector: Vendita di vino negli Stati Uniti · 2026
   stack:
     - Node.js
     - Puppeteer
@@ -30,5 +30,5 @@ contact:
 draft: false
 image:
   src: /lavori/abc-monitor/email-settimanale.webp
-  alt: "L’email settimanale di ABC Monitor, con dati d’esempio: cinque contatti nuovi
-    in una tabella, con attività, società, responsabile e telefono"
+  alt: "L’email settimanale di ABC Monitor, con dati d’esempio: cinque contatti
+    nuovi in una tabella, con attività, società, responsabile e telefono"

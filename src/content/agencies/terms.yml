@@ -12,16 +12,18 @@ sides:
     caption: Quello che ti garantisco, per iscritto
 site:
   logo: Logo del tuo cliente
-  menu: [Chi siamo, Servizi, Contatti]
+  menu: [ Chi siamo, Servizi, Contatti ]
   mobileMenu: Menu
   title: Il sito del tuo cliente, con il suo nome e basta
-  footer: © 2026 Il tuo cliente · Privacy · Cookie
+  footer: © Il tuo cliente · Privacy · Cookie
 items:
   - title: Il tuo cliente non mi vede
-    text: Parlo con te, non con il tuo cliente.
+    text: Parlo con te, non con il tuo cliente, e non lo contatto per conto mio.
   - title: Niente crediti sul suo sito
     text: Il mio nome non compare nel sito né nel suo piè di pagina.
   - title: Il codice nel tuo repository
     text: Lavoro nel repository che indichi tu, e alla consegna resta tuo.
   - title: La riservatezza
-    text: Quello che mi mostri del cliente resta fra noi. Un lavoro fatto per te lo mostro qui solo se non lo escludi.
+    text: Quello che mi mostri del cliente lo uso solo per il suo lavoro, e non lo
+      racconto a nessuno. Un lavoro fatto per te lo mostro qui solo se mi dici
+      di sì.

@@ -1,7 +1,9 @@
 section: hero
-eyebrow: Da WordPress ad Astro
-title: Cambi tecnologia, e il sito lo aggiorni ancora tu
-subtitle: 'Rifaccio il tuo sito WordPress in Astro: pagine già pronte, e nessun plugin da tenere aggiornato. Testi e foto li cambi dal suo pannello.'
+eyebrow: Se hai un sito in WordPress
+title: Continui ad aggiornarlo tu. Smetti di tenerlo in piedi.
+subtitle: 'Chi ha un sito in WordPress lo tiene per un buon motivo: entra e
+  cambia un testo quando vuole. Rifaccio il tuo sito tenendo questo, e togliendo
+  plugin e aggiornamenti.'
 button:
   label: Raccontami il tuo sito
   url: /contatti

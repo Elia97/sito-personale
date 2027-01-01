@@ -1,6 +1,7 @@
 section: contact
-title: Hai un sito in WordPress?
-text: 'Mandami l’indirizzo: ti rispondo entro un giorno lavorativo.'
+title: Mandami l’indirizzo del tuo sito
+text: 'Lo guardo e ti dico che cosa terrei. Se ti conviene restare dove sei, ti
+  dico anche quello. Ti rispondo entro un giorno lavorativo.'
 action:
   label: Scrivimi
   url: /contatti

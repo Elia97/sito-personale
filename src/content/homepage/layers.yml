@@ -1,9 +1,10 @@
 section: layers
 eyebrow: Il pannello
-title: Lascia WordPress, non l’autonomia.
+title: La comodità di WordPress, senza WordPress.
 wordpress:
   choice: Con WordPress
-  text: Per cambiare una frase tieni in piedi un tema, i plugin, un database e i loro aggiornamenti.
+  text: Entri e cambi una frase. Sotto, però, ci sono un tema, i plugin e un
+    database, e ogni aggiornamento può rompere qualcosa.
   layers:
     - Tema
     - Plugin
@@ -12,10 +13,11 @@ wordpress:
     - Aggiornamenti
     - Database
 astro:
-  choice: Con Astro
-  text: 'Le pagine sono già pronte, e sopra c’è solo il pannello: testi e foto li cambi tu, con l’anteprima accanto.'
+  choice: Con il mio pannello
+  text: 'Entri e cambi una frase, e la vedi sulla pagina mentre la scrivi. Di
+    plugin da aggiornare non ce ne sono.'
   panel: Il pannello
-  pages: Le pagine, già pronte
+  pages: Le pagine del sito
 link:
-  label: Come si passa ad Astro
+  label: Come si lascia WordPress
   url: /da-wordpress-ad-astro

@@ -4,8 +4,9 @@ role: Analisi tecnica e sviluppo; il disegno è dell’agenzia
 order: 0
 kind: Siti e software
 status: in corso
-categories: [siti, software]
-summary: "Da maggio 2026 sviluppo i siti dell’agenzia: il suo e quelli dei suoi clienti, cinque in tutto."
+categories: [ siti, software ]
+summary: "Da maggio 2026 sviluppo i siti dell’agenzia: il suo e quelli dei suoi
+  clienti, cinque in tutto."
 description: Da maggio 2026 sviluppo io i siti di Smoothie Communicate.
 image:
   src: /lavori/smoothie-communicate/agency-desktop.webp
@@ -13,8 +14,11 @@ image:
 phoneImage:
   src: /lavori/smoothie-communicate/agency-phone.webp
   alt: La home del sito di Smoothie Communicate, da telefono
-problem: "All’agenzia servivano siti veloci, fedeli al suo design, che il cliente aggiorna senza chiamare nessuno."
-solution: "Da maggio 2026 ogni sito nasce dallo stesso modello, fedele al design dell’agenzia, e ogni sito nuovo arriva con il suo pannello."
+problem: "All’agenzia servivano siti veloci, fedeli al suo design, che il
+  cliente aggiorna senza chiamare nessuno."
+solution: "Da maggio 2026 sviluppo i suoi siti e quelli dei suoi clienti,
+  seguendo il suo design. A fine anno è arrivato il pannello che ho fatto io, e
+  dal 2027 ogni sito nuovo nasce con quello."
 results:
   - value: "4"
     label: siti dei suoi clienti online, ognuno con il suo link qui sotto
@@ -27,7 +31,6 @@ facts:
     - TypeScript
     - Tailwind CSS
     - React
-    - Keystatic
     - Vercel
   editors: L’agenzia, dal pannello
 sites:
@@ -35,21 +38,24 @@ sites:
   items:
     - service: Software
       name: ItaJourney
-      text: Le prenotazioni dirette senza intermediari, con le disponibilità prese dal gestionale Hostaway.
+      text: Le prenotazioni dirette senza intermediari, con le disponibilità prese dal
+        gestionale Hostaway.
       url: https://itajourney.com
       image:
         src: /lavori/smoothie-communicate/itajourney.webp
         alt: La home di ItaJourney, da desktop
     - service: Sito
       name: ATC
-      text: Il catalogo dei prodotti con le schede tecniche e il configuratore guidato che porta richieste, in italiano e inglese.
+      text: Il catalogo dei prodotti con le schede tecniche e il configuratore guidato
+        che porta richieste, in italiano e inglese.
       url: https://atc.srl
       image:
         src: /lavori/smoothie-communicate/atc.webp
         alt: La home di ATC, da desktop
     - service: Sito
       name: Red Solutions
-      text: Il sito nuovo di una società di consulenza, con il blog Red Notes e la newsletter.
+      text: Il sito nuovo di una società di consulenza, con il blog Red Notes e la
+        newsletter.
       url: https://redsolutions.it
       image:
         src: /lavori/smoothie-communicate/redsolutions.webp
@@ -63,5 +69,6 @@ sites:
         alt: La home di Alberi di Mango, da desktop
 contact:
   title: Sei un’agenzia?
-  text: "Mandami il lavoro di un tuo cliente: ti rispondo entro un giorno lavorativo."
+  text: "Mandami il lavoro di un tuo cliente: ti rispondo entro un giorno
+    lavorativo."
   cta: Scrivimi come agenzia

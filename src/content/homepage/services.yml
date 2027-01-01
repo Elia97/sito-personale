@@ -1,6 +1,6 @@
 section: services
 eyebrow: Che cosa faccio
-title: Tre tipi di lavoro
+title: Che cosa posso fare per te
 items:
   - image:
       src: /lavori/smoothie-communicate/agency-desktop.webp
@@ -9,7 +9,8 @@ items:
     name: Smoothie Communicate
     proof: Il caso Smoothie Communicate
     title: Siti vetrina e aziendali
-    text: Un sito completo e veloce, con un pannello da cui aggiorni testi e immagini da solo. Presenta l’azienda o un prodotto e porta richieste di contatto, anche con un catalogo.
+    text: Dicono che cosa fai e portano richieste. Testi e foto li cambi tu, anche
+      la sera prima delle ferie.
     work: smoothie-communicate
     link:
       label: Vedi i siti
@@ -17,20 +18,24 @@ items:
   - kind: Ecommerce
     name: Il tuo negozio
     title: Ecommerce
-    text: Un negozio online fatto su misura, anche in più lingue, valute e mercati, con pagamenti e ordini collegati al gestionale.
+    text: Un negozio costruito su quello che vendi e su come lo spedisci, anche in
+      più lingue e valute. Se usi un gestionale, si può collegare.
     link:
       label: Scrivimi del tuo negozio
       url: /contatti
   - kind: Software
     name: ABC Monitor
     proof: Il caso ABC Monitor
-    title: Software e gestionali su misura
-    text: 'Quando il lavoro passa da fogli Excel e copie a mano: un gestionale fatto per la tua azienda lo mette in un posto solo.'
+    title: Software su misura
+    text: 'Chi vende vino italiano negli Stati Uniti cercava clienti nuovi in un
+      registro pubblico, a mano. Ora i nomi gli arrivano per email, ogni
+      settimana. Hai un lavoro così?'
     link:
       label: Scopri i gestionali
       url: /software-su-misura
 closing:
-  text: 'Non trovi un lavoro come il tuo? Scrivimi lo stesso: dimmi che cosa ti serve e ti dico se lo faccio.'
+  text: 'Non trovi un lavoro come il tuo? Scrivimi lo stesso: dimmi che cosa ti
+    serve e ti dico se lo faccio.'
   button:
     label: Scrivimi
     url: /contatti

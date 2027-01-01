@@ -4,7 +4,7 @@
     line-height: var(--heading-display-line-height);
   }
   .process-steps [data-steps-viewport] {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(var(--steps-count), 1fr);
   }
   .process-steps h3 {
     font-size: var(--text-2xl);
@@ -15,7 +15,7 @@
 @media (width >= 48rem) and (height >= 40rem) and (prefers-reduced-motion: no-preference) {
   .js .process-steps {
     --steps-stretch: 40svh;
-    height: calc(100svh - 6rem + 5 * var(--steps-stretch));
+    height: calc(100svh - 6rem + var(--steps-count) * var(--steps-stretch));
   }
   .js .process-steps-pin {
     position: sticky;

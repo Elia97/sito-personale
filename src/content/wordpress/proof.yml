@@ -1,14 +1,19 @@
 section: proof
 eyebrow: La prova
 title: Il sito che stai leggendo si aggiorna così
-text: 'I suoi testi passano dal pannello, che ho disegnato e sviluppato io. Il codice è pubblico: chi se ne intende può guardarci dentro.'
+text: 'Il pannello l’ho fatto io e lo uso per questo sito. Lo usa anche
+  un’agenzia di comunicazione, per scrivere il suo blog. Il codice è pubblico:
+  se conosci qualcuno del mestiere, fagli dare un’occhiata. Se usi Claude, puoi
+  anche chiedere a lui di cambiare un testo: lui prepara la modifica, e la
+  pubblichi tu.'
 viewLabel: Guarda questa pagina dal pannello
 link:
   label: Guarda il codice
   url: https://github.com/Elia97/pannello
 image:
   src: /da-wordpress-ad-astro/desktop.webp
-  alt: 'Il pannello aperto sulla testata di questo sito: a sinistra il modulo, a destra l’anteprima'
+  alt: 'Il pannello aperto sulla testata di questo sito: a sinistra il modulo, a
+    destra l’anteprima'
 phoneImage:
   src: /da-wordpress-ad-astro/phone.webp
   alt: Il modulo della testata di questo sito nel pannello, da telefono

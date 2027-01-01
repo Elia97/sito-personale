@@ -11,7 +11,12 @@ type Props = ProcessSections['steps']
 const { title, items } = Astro.props
 ---
 
-<section data-steps-track aria-labelledby="process-steps-title" class="process-steps bg-background">
+<section
+  data-steps-track
+  aria-labelledby="process-steps-title"
+  class="process-steps bg-background"
+  style={`--steps-count: ${String(items.length)}`}
+>
   <div data-steps-pin class="process-steps-pin">
     <Container class="w-full section-space">
       <h2 id="process-steps-title" class="sr-only">{title}</h2>

@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.8.4](https://github.com/Elia97/sito-personale/compare/v1.8.3...v1.8.4) (2027-01-01)
+
+
+### Bug Fixes
+
+* **content:** la risposta automatica non dice più di aver letto il messaggio ([#139](https://github.com/Elia97/sito-personale/issues/139)) ([488f713](https://github.com/Elia97/sito-personale/commit/488f71306a0a45576557719c37bf9cd3972d0969))
+* **content:** le schermate del pannello mostrano la home nuova ([#141](https://github.com/Elia97/sito-personale/issues/141)) ([3791442](https://github.com/Elia97/sito-personale/commit/3791442c50b1d6b8fd197f10957754c7e587a16e))
+
+## [1.8.3](https://github.com/Elia97/sito-personale/compare/v1.8.2...v1.8.3) (2027-01-01)
+
+
+### Bug Fixes
+
+* **content:** contenuti aggiornati dal pannello ([#137](https://github.com/Elia97/sito-personale/issues/137)) ([94d6e42](https://github.com/Elia97/sito-personale/commit/94d6e421249d3b12b7f94ce0e6e4376ceab2630a))
+
+## [1.8.2](https://github.com/Elia97/sito-personale/compare/v1.8.1...v1.8.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* **ui:** in Come lavoro le colonne seguono il numero dei passi ([#135](https://github.com/Elia97/sito-personale/issues/135)) ([43008e3](https://github.com/Elia97/sito-personale/commit/43008e389f6fcfbfe098457e987ad3fb90d9a5d0))
+
 ## [1.8.1](https://github.com/Elia97/sito-personale/compare/v1.8.0...v1.8.1) (2026-12-28)
 
 

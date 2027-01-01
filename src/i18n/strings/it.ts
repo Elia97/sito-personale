@@ -14,7 +14,7 @@ export const it = {
   'nav.companies': 'Per le aziende',
   'nav.process': 'Come lavoro',
   'nav.software': 'Software e gestionali su misura',
-  'nav.wordpress': 'Da WordPress ad Astro',
+  'nav.wordpress': 'Se hai WordPress',
   'nav.contact': 'Contatti',
   'nav.cta': 'Scrivimi',
 
@@ -96,12 +96,12 @@ export const it = {
   'email.audienceLabel': 'Chi è',
   'email.timingLabel': 'Quando serve',
   'email.messageLabel': 'Messaggio',
-  'email.autoreplyHeading': 'Grazie, ho letto il tuo messaggio.',
+  'email.autoreplyHeading': 'Grazie, il tuo messaggio è arrivato.',
   'email.autoreplySubject': 'Ho ricevuto la tua richiesta',
   'email.autoreplyBody':
-    'Ho ricevuto la tua richiesta e ti ricontatterò al più presto. Per qualsiasi urgenza puoi scrivermi a {email}.',
+    'Lo leggo di persona e ti rispondo entro un giorno lavorativo. Se è urgente, scrivimi a {email}.',
 
-  'site.description': 'Siti e software su misura, dall’analisi alla messa online.',
+  'site.description': 'Siti che aggiorni tu, ecommerce e software su misura, dall’analisi alla messa online.',
 
   'seo.defaultOgImageAlt': 'Elia Zarantonello, sviluppatore web — eliazarantonello.dev',
 
@@ -144,7 +144,7 @@ export const it = {
     'Parti dal problema: ti dico se serve un sito, un ecommerce o un gestionale. Codice, dati e dominio restano alla tua azienda.',
   'page.comeLavoro.title': 'Come lavoro, e quanto costa un sito web',
   'page.comeLavoro.description':
-    'Quanto costa un sito o un gestionale su misura: come arrivo alla stima a giornate, scritta prima di cominciare, e che cosa succede dopo.',
+    'Quanto costa un sito o un gestionale su misura: come arrivo a una stima scritta, con le giornate e il costo, e che cosa succede dopo.',
   'page.contatti.title': 'Contatti · scrivimi del tuo progetto',
   'page.contatti.description': 'Bastano due righe sul lavoro e sui tempi: ti rispondo entro un giorno lavorativo.',
   'page.contattiInviato.title': 'Il messaggio è arrivato',
